@@ -1,0 +1,7 @@
+{"elevenlabs":[{"generation_id":"rmxsiiAQuNhqK7M6Dfhy","model":"eleven_v4","voice":"Akun English-KGZ","credits":379,"status":"completed","duration_s":53.68,"used_before":143044,"used_after":143423,"limit":154257}],
+"higgsfield":{"checked":"2026-12-25, Asia/Bishkek","plan":"ultra","balance":1263.92,"spent":0,"jobs":[],"unlimited":"none available",
+"source":"estimate_video_cost / estimate_image_cost, no jobs submitted",
+"trail_4s_9x16":{"wan3_0":{"480p":3,"720p":6,"1080p":12},"wan2_7":{"720p":6},"happy_wan":{"480p":4,"1080p":16},"kling3_0_turbo":{"720p":6,"1080p":8},"seedance_2_6_flash":{"720p":6,"1080p":12},"seedance_2_5_flash":{"480p":8,"720p":20},"animation_studio_video":{"480p":4,"1080p":10}},
+"wan3_0_720p_other":{"3s":4.5,"8s":12,"14s":21},
+"image_9x16":{"z_image":0.15,"seedream_5_0_flash_2k":0.5,"seedream_v4_5":1,"nano_banana_2_2k":2},
+"options":{"A":[0,0],"B":[1.0,1.5],"V":[6.5,12.5],"G":[40,61]}}}
