@@ -106,7 +106,7 @@ def s1(t):
     for a,e in act: f=sparks(f,t,tip,a,e,cam)
     if any(a<=t<=e for a,e in act):
         x,y=tip(t); cx,cy,z,dx,dy=cam; f=tipglow(f,(x-cx)*z+W/2,(y-cy)*z+H/2)
-    for ls,s,cs,y,a,e in(([['Ал МЫНУ','чийген'],104,[ORG,CREAM],250,-1,2.5]),(['Чарчы'],96,[CREAM],1370,t_sq[1]+.05,t_ln[0]+.2),(['Сызык'],96,[CREAM],1370,t_ln[1],t_tk[0][0]+.25),(['Сызыкчалар'],96,[CREAM],1370,b-.05,C1+.05)): f=lab(f,ls,s,cs,500,y,a,e,t)
+    for ls,s,cs,y,a,e in(([['Ал МЫНУ','чийген'],104,[ORG,CREAM],250,-1,2.5]),(['Чарчы'],96,[CREAM],1370,t_sq[1]+.05,t_ln[0]+.2),(['Сызык'],96,[CREAM],1370,t_ln[1]-.1,t_tk[0][0]+.22),(['Сызыкчалар'],96,[CREAM],1370,w('сызыкчалар',0)-.02,C1+.05)): f=lab(f,ls,s,cs,500,y,a,e,t)
     return f
 def warp(b,quad,rect):
     x0,y0,x1,y1=rect; M=cv2.getPerspectiveTransform(np.float32([[x0,y0],[x1,y0],[x1,y1],[x0,y1]]),np.float32(quad)); return cv2.warpPerspective(b,M,(W,H),flags=cv2.INTER_AREA)
