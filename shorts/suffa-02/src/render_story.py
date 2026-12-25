@@ -66,7 +66,7 @@ def s6(t):
     return f
 def s7(t): return T(clip('story/n6',min(4.95,t-C7+.1)).astype(np.float32),['Жылдар өттү…'],100,[CREAM],540,190,w('Жылдар'),w('атасы',2)-.05,t)
 def s8(t):
-    f=clip('story/n7',t-C8+.3).astype(np.float32); f=f+swirl(t,150*ss(w('Эми',3),T_END,t),540,1050,1.05,.7)
+    f=clip('story/n7',t-C8-.45).astype(np.float32); f=f+swirl(t,90*ss(w('Эми',3),T_END,t),540,1050,1.1,.55)
     f=T(f,SAY,88,[CREAM,ORG,CREAM],540,95,w('Эми',3)-.05,w('балам',1,True)+.25,t); return T(f,['Сиз да байкап','көрүңүз'],108,[CREAM,ORG],540,140,w('балам',1,True)+.25,T_END-.03,t)
 SC=[(s1,C2,.40,.10),(s2,C3,.22,.05),(s3,C4,.05,0),(s4,C5,.36,.5),(s5,C6,.40,.4),(s6,C7,.45,.1),(s7,C8,.50,.35),(s8,99,0,0)]
 def frame(t):
