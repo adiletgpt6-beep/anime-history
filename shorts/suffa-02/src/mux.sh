@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # usage: src/mux.sh voice.mp3   -> out/Suffa-02-KG.mp4 (no speed change, no music, no paid calls)
-set -euo pipefail; cd "$(dirname "$0")/.."; V="$1"; M=out/Suffa-02-KG-silent.mp4; T=51.4167
+set -euo pipefail; cd "$(dirname "$0")/.."; V="$1"; M=out/Suffa-02-KG-silent.mp4; T=51.416667
 BR=$(python3 -c "print(int((28_000_000*8/$T-192_000)/1000))"); BR=$(( BR>3800 ? 3800 : BR ))
 # one constant gain (natural dynamics kept): target -15 LUFS, true peak never above -1.5 dBTP
 G=$(ffmpeg -hide_banner -i "$V" -af loudnorm=print_format=json -f null - 2>&1 | python3 -c "import sys,json;s=sys.stdin.read();d=json.loads(s[s.rindex('{'):s.rindex('}')+1]);print(round(min(-15-float(d['input_i']),-1.5-float(d['input_tp'])),2))")
