@@ -9,8 +9,8 @@ while 1:
     if not ok: break
     t=i/30; i+=1
     if t>=2.2:
-        x,y=np.interp(t,K[:,0],K[:,1]),np.interp(t,K[:,0],K[:,2]); box=np.zeros(f.shape[:2],np.uint8); cv2.fillPoly(box,[cv2.boxPoints(((x,y),(62+t,19+t*.4),-13)).astype(np.int32)],255)
+        x,y=np.interp(t,K[:,0],K[:,1]),np.interp(t,K[:,0],K[:,2]); box=np.zeros(f.shape[:2],np.uint8); cv2.fillPoly(box,[cv2.boxPoints(((x,y),(51+t*.3,11.5+t*.15),-13)).astype(np.int32)],255)
         g=f[...,1].astype(int); med=np.median(g[(box>0)&(g<112)]) if ((box>0)&(g<112)).any() else 80
-        m=((box>0)&(g>med+11)).astype(np.uint8)*255; m=cv2.dilate(m,np.ones((3,3),np.uint8))&box; f=cv2.inpaint(f,m,4,cv2.INPAINT_TELEA)
+        m=((box>0)&(g>med+9)).astype(np.uint8)*255; m=cv2.dilate(m,np.ones((3,3),np.uint8))&box; f=cv2.inpaint(f,m,3,cv2.INPAINT_TELEA)
     p.stdin.write(f.tobytes())
 p.stdin.close(); p.wait()
