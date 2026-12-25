@@ -8,7 +8,7 @@ for i,x in enumerate(W):
     for q in W[i+1:]:
         rest+=q[0]!='—'
         if q[0][-1] in '.?!…': break
-    brk=x[0]in('саллам,',)
+    brk=x[0]in('саллам,','Мединада,','окуп,','чыгарып,')
     hold=any(q[0]=='саллаллаху' for q in cur) and not brk          # the blessing is never split
     if x[0][-1] in '.?!…' or brk or not hold and (n>=4 and rest>1 and nxt!='—' and x[0]!='—') or not hold and n>=6 and nxt!='—': cues.append(cur);cur=[]
 f=lambda t:'%02d:%02d:%02d,%03d'%(t//3600,t//60%60,int(t%60),round(t%1*1000)%1000)
