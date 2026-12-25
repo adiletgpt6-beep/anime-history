@@ -1,4 +1,6 @@
-# Промпты Higgsfield (ещё не запускались)
+# Промпты Higgsfield
+**Запущено:** картинка тропы (Seedream 5.0 Flash, 7ded54b2) и её оживление (Wan 3.0, 480p, 4 с, 6750b020). Стол не генерировался.
+
 **Тропа, 9:16:** Vertical 9:16, original hand-drawn 2D anime background. A narrow sunlit ochre trail starts at middle left, crosses the frame toward the right and disappears beyond a distant sandstone ridge. Strong simple silhouette of the ridge, painted mineral textures, restrained ink outlines, cool teal shadows, amber late afternoon light. Low camera glides gently forward along the trail, foreground stones shift slightly against the still distant cliffs, a faint wisp of dust drifts across the ground. Keep the trail shape stable and legible. Empty landscape, no people, no buildings, no letters, no logos, no sound.
 
 **Стол, 9:16:** Portrait composition, overhead view of a contemporary spiral sketchbook on a walnut drawing desk, blank warm ivory paper filling the frame, binding visible on the far left. Original cinematic hand-drawn anime, fine ink edges, restrained cel shadows, matte pigments. Locked camera. A soft leaf shadow moves only across the upper corner. Keep the central page perfectly blank, flat and stable. No hands, text, symbols or camera shake.

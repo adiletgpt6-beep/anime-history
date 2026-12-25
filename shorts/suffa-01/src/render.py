@@ -3,7 +3,7 @@ import sys,os,json,subprocess,math,numpy as np,cv2,cairocffi as cairo
 HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.join(HERE,'..'); sys.path.insert(0,HERE)
 import art
 from PIL import ImageFont,Image,ImageDraw
-W,H,FPS=1080,1920,24; T_END=54.625
+W,H,FPS=1080,1920,24; T_END=50.5; YL=1320
 INK,GREEN,ORG='#1F2A37','#0F6B5C','#B8431F'
 c01=lambda h:tuple(int(h[i:i+2],16)/255 for i in(1,3,5))
 def ss(a,b,x):
@@ -56,7 +56,10 @@ t_go=(w('Адамдын',2)-.10,w('Адамдын',2)+.50); t_back=(w('узун'
 t_tks=w('сызыкчалар',1); t_syn=w('сыноолор',0); t_bir=w('Биринен',0); t_eki=w('экинчисине',0); t_bol=w('болот',0,True)
 t_1400=w('Миң',0); t_clear=w('түшүндүргөн',1,True); t_look=w('Эми',0); t_k1=w('Келерки',0); t_k2=w('бул',1)
 # ---- camera keyframes: t, centre x, centre y, zoom (holds between moves) ----
-CAM=[(-1,392,905,1.62),(0,392,905,1.62),(1.5,420,935,1.50),(2.5,420,935,1.50),(4.7,560,935,1.28),(5.4,540,935,1.30),(6.2,450,935,1.52),(7.5,450,935,1.52),(9.9,540,930,.70),(15.2,540,915,.73),(18.6,540,915,.75),(21.0,530,930,1.02),(27.6,530,935,1.06),(29.3,690,935,1.30),(30.5,694,935,1.31),(32.2,712,935,1.31),(32.7,722,935,1.31),(35.4,722,935,1.31),(36.5,440,935,1.42),(41.0,452,935,1.46),(42.5,540,935,.79),(46.3,540,935,.81),(48.2,540,935,1.06),(53.0,540,935,1.09),(54.7,540,935,1.12)]
+PCY=935-(YL-960)/1.31
+CAM=[(-1,392,905,1.62),(0,392,905,1.62),(1.5,420,935,1.50),(2.5,420,935,1.50),(4.7,560,935,1.28),(5.4,540,935,1.30),(6.2,450,935,1.52),(7.5,450,935,1.52),(9.9,540,930,.70),(15.2,540,915,.73),(18.6,540,915,.75),(21.0,530,930,1.02),(27.6,530,935,1.06),(29.3,690,935,1.30),(30.5,694,935,1.31),(32.45,722,PCY,1.31),(35.4,722,PCY,1.31),(36.5,440,935,1.42),(41.0,452,935,1.46),(42.5,540,935,.79),(46.3,540,935,.81),(48.2,540,935,1.06),(53.0,540,935,1.09),(54.7,540,935,1.12)]
+_o=json.load(open(ROOT+'/config/words_take1.json'))['words']   # camera was timed on take 1; carry it over word by word
+CAM=[(k[0] if k[0]<=0 else T_END if k[0]>54.6 else float(np.interp(k[0],[0]+[x[1] for x in _o]+[_o[-1][2]],[0]+[x[1] for x in WD]+[WD[-1][2]])),)+k[1:] for k in CAM]
 def cam(t):
     for k,q in zip(CAM[:-1],CAM[1:]):
         if t<=q[0]: s=ss(k[0],q[0],t); return [k[i]+(q[i]-k[i])*s for i in(1,2,3)]
@@ -234,17 +237,42 @@ def frame(t):
         rel=np.arange(W)-x0; land=T[:,np.clip(np.abs(rel),0,W-1)]          # mirrored bleed under the torn wash edge
         a=min(1,(1-p)*6); m=np.clip((XX-(x0+40+(EDGE_N[:,None]*.8+EDGE_N2)*a-90*(1-a)))/14,0,1)
         # drawn line continues across the seam and turns into the trail
-        z=1.31; yl=960; xl=(911-722)*z+W/2-s; xr=x0+170; ln=np.zeros((H,W),np.uint8)
+        z=1.31; yl=YL; xl=(911-722)*z+W/2-s; xr=x0+60; ln=np.zeros((H,W),np.uint8)
         if xr>xl: 
             pts=np.array([[xl-8,yl-7],[xr,yl-7],[xr,yl+7],[xl-8,yl+7]]); cv2.fillPoly(ln,[np.round(pts*16).astype(np.int32)],255,cv2.LINE_AA,4)
-        fade=np.clip((x0+170-XX)/130,0,1); lm=(ln/255.*fade)[...,None]
+        fade=np.clip((x0+60-XX)/50,0,1); lm=(ln/255.*fade)[...,None]
         wash=np.clip((XX-(x0-30+(EDGE_N[:,None]*.8+EDGE_N2)*a))/60,0,1)*(1-m)
         o=base*(1-.30*wash[...,None]*np.array([.55,.8,1.])*a); o=o*(1-m[...,None])+land*m[...,None]; o=o*(1-lm)+ImageC(ORG)*lm
         fr=np.clip(o,0,255).astype(np.uint8)
     return fr
+CLIP=None
+def load_clip():
+    """gen/trail.mp4 (Wan 3.0) if present, otherwise the still key image"""
+    global CLIP
+    f=ROOT+'/gen/trail.mp4'; CLIP=[]
+    if os.path.exists(f):
+        v=cv2.VideoCapture(f); fps=v.get(cv2.CAP_PROP_FPS)
+        while len(CLIP)<fps*3.2:
+            ok,x=v.read()
+            if not ok: break
+            CLIP.append(x)
+        CLIP=(CLIP,fps)
+    else: CLIP=([cv2.imread(ROOT+'/gen/trail_key.jpg')],24)
+# bend of the trail (screen px) at the start / end of the used part: measured on the clip
+TRK=json.load(open(ROOT+'/config/trail_track.json'))
 def trailcrop(t):
-    """shift so the trail's left end sits exactly on the ink line (y=960)"""
-    L=trail(t); u=(t-t_go[0])/(t_back[1]-t_go[0]); k=1+.10*u*.70*1.6; y=950+k*(1060-950); d=int(round(y-960)); return L[d:d+H]
+    if CLIP is None: load_clip()
+    fr,fps=CLIP; k=min(len(fr)-1,max(0,int(round((t-t_go[0])*fps)))); im=fr[k]; h,wd=im.shape[:2]
+    hh=int(round(wd*16/9)); y0=max(0,(h-hh)//2); T=cv2.resize(im[y0:y0+hh],(W,H),interpolation=cv2.INTER_LANCZOS4)
+    T=cv2.addWeighted(T,1.45,cv2.GaussianBlur(T,(0,0),2.2),-.45,0)
+    u=t-t_go[0]; bx=np.interp(u,TRK['t'],TRK['x']); by=np.interp(u,TRK['t'],TRK['y'])
+    al=max(1-ss(t_go[1]+.05,t_go[1]+.60,t),ss(t_back[0]-.35,t_back[0],t))
+    if al>.003:                                  # ink line runs over the sand and dissolves into the lit trail
+        n=70; q=np.linspace(0,1,n); X=q*(bx+26); Y=YL+(by-YL)*(q*q*(3-2*q)); wt=(7+np.sin(q*9)*.8)+7*q**2
+        m=np.zeros((H,W),np.uint8); poly=np.r_[np.c_[X,Y-wt],np.c_[X,Y+wt][::-1]]; cv2.fillPoly(m,[np.round(poly*16).astype(np.int32)],255,cv2.LINE_AA,4)
+        g=np.clip((bx+26-XX)/(bx*.55),0,1)*al; c=ImageC(ORG)*g[...,None]+np.array([176,222,250],np.float32)*(1-g[...,None]); a=(m/255.*np.clip((bx+26-XX)/60,0,1)*al)[...,None]
+        T=np.clip(T*(1-a)+c*a,0,255).astype(np.uint8)
+    return T
 if __name__=='__main__':
     if sys.argv[1]=='--stills':
         for s in sys.argv[2:]: cv2.imwrite(f'{ROOT}/build/s_{float(s):05.2f}.jpg',frame(float(s)))

@@ -3,10 +3,8 @@
 
 ## Сборка без платных запросов
     pip install cairocffi opencv-python-headless numpy pillow
-    mkdir -p build out
-    python3 src/render.py out/Suffa-01-KG-draft-silent.mp4   # картинка, 1080x1920, 24 fps
-    python3 src/make_srt.py                                  # субтитры из config/words.json
-    src/mux.sh путь/к/голосу.mp3                             # готовый MP4 с голосом
+    # положить клип тропы в gen/trail.mp4 (задание 6750b020 в Higgsfield)
+    src/build.sh путь/к/голосу.mp3    # картинка, субтитры и out/Suffa-01-KG.mp4
     python3 src/render.py --stills 1.5 34                    # отдельные кадры в build/
 
 - `config/words.json` — тайминги слов из ответа ElevenLabs; к ним привязаны все штрихи и титры
