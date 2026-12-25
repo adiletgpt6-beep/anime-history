@@ -89,7 +89,7 @@ def sg(t):
     f=T(f,['Бүгүн байкап','көрүңүзчү'],100,[CREAM]*2,540,175,CG+.05,w('Бир',4)+1.35,t); f=T(f,['Китепти','жабыңыз'],110,[CREAM,ORG],540,175,w('Китепти')-.04,a0-.02,t)
     return T(f,['Кыйынбы?'],128,[CREAM],540,235,w('Кыйынбы')-.04,CH+.12,t)
 def sh(t):
-    u=t-CH; f=clip('h',min(4.95,u*1.15+.35)).astype(np.float32); P=[]
+    u=t-CH; f=clip('h',min(4.95,u+1.5)).astype(np.float32); P=[]
     for i,(a,b,c,d) in enumerate(rng2[:240]):
         v=(t*(.16+.22*b)+a)%1; th=6.28*(c+v*1.2); r=(1-v)*900+120; P.append((700+math.cos(th)*r*.8,1180+math.sin(th)*r*.75,1.4+2.6*d,.75*math.sin(math.pi*v)*ss(.1,1.0,u)))
     f+=dots(P)*.8; f,_=zoom(np.clip(f,0,255).astype(np.uint8),600,1050,1+.06*ss(CH,T_END,t)); f=f.astype(np.float32)
