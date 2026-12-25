@@ -10,3 +10,11 @@
     src/mux.sh голос.mp3                          # out/Suffa-02-KG.mp4
 
 Пророк ﷺ обозначен только столбом света, без фигуры, лица и рук.
+
+## Версия «История» (основная)
+Одна история: мальчик Айбек, дедушка и закрытая книга. Герои вымышлены, факты те же (аль-Бухари, 95; опыт 2006 года).
+
+    # клипы n1,n2,n3,n6,n7.mp4 и k3b.png, k5.png в gen/story по id из config/costs.json; gen/e.mp4 и gen/f.mp4 из первой версии
+    python3 src/render_story.py out/Suffa-02-KG-story-silent.mp4
+    python3 src/make_srt_story.py
+    src/mux_story.sh голос.mp3

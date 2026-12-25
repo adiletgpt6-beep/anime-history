@@ -6,6 +6,14 @@
    "voice": "Akun English-KGZ",
    "credits": 427,
    "duration_s": 50.48
+  },
+  {
+   "generation_id": "Os0oxievxekoW0jua0yI",
+   "model": "eleven_v4",
+   "voice": "Akun English-KGZ",
+   "credits": 440,
+   "duration_s": 58.64,
+   "for": "story version"
   }
  ],
  "higgsfield": {
@@ -116,6 +124,90 @@
     "credits": 3.75,
     "for": "h"
    }
-  ]
+  ],
+  "story": {
+   "ceiling": 59,
+   "balance_before": 1162.42,
+   "total": 44.0,
+   "jobs": [
+    {
+     "id": "1bfb99c1-0530-424d-8418-08ce975ffc5f",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "n2 key"
+    },
+    {
+     "id": "192f16f0-454e-4b40-94a5-21754ce387cf",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "n1 key"
+    },
+    {
+     "id": "0990551c-53d2-4455-8a8f-3745004b14b2",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "n3 start"
+    },
+    {
+     "id": "fa2cbd3a-d7ab-4eeb-a6d0-a653cce3828f",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "n3 end, k3b.png"
+    },
+    {
+     "id": "d8f83001-a90f-443c-aa73-6199fc2df8a2",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "k5.png jars"
+    },
+    {
+     "id": "c066f32e-0b55-44f8-91dc-529acd471151",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "n6 key"
+    },
+    {
+     "id": "a8a43c11-cb57-4b08-bbe1-761386cd7608",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "n7 key"
+    },
+    {
+     "id": "d96db09f-35c7-4947-9c52-3a7551e4484b",
+     "model": "wan3_0 480p, audio off",
+     "seconds": 8,
+     "credits": 6,
+     "for": "n1"
+    },
+    {
+     "id": "e0faf902-8ad1-487f-a5d7-c661fe21b6f0",
+     "model": "wan3_0 480p, audio off",
+     "seconds": 8,
+     "credits": 6,
+     "for": "n2"
+    },
+    {
+     "id": "d3234080-908b-4252-804a-840dbda262d7",
+     "model": "wan3_0 480p, audio off",
+     "seconds": 9,
+     "credits": 6.75,
+     "for": "n3"
+    },
+    {
+     "id": "8edccf5c-f5b2-4365-b6d6-ece9f6cf6a4d",
+     "model": "wan3_0 480p, audio off",
+     "seconds": 5,
+     "credits": 3.75,
+     "for": "n6"
+    },
+    {
+     "id": "ee0c707f-3859-48c5-ba7a-0a49f85aa6b3",
+     "model": "wan3_0 480p, audio off",
+     "seconds": 10,
+     "credits": 7.5,
+     "for": "n7"
+    }
+   ]
+  }
  }
 }
