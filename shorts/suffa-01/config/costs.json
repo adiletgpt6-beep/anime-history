@@ -109,6 +109,103 @@
    ]
   },
   "balance_after": 1260.42,
-  "approved": "option V, Wan 480p"
+  "approved": "option V, Wan 480p",
+  "v2": {
+   "approved_ceiling": 59,
+   "quoted_total": 43.25,
+   "jobs": [
+    {
+     "id": "347970ed-f6d6-487a-82c4-37a4a5cdc096",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "s2 key"
+    },
+    {
+     "id": "00a397ca-9267-440f-bc6f-95db703cad08",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "s1 key"
+    },
+    {
+     "id": "06a7bcf3-ec2a-4404-91dc-8c7f71b60c79",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "s3 key"
+    },
+    {
+     "id": "1de33bd3-14a9-464f-bbd1-d4c8f053545b",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "s5 key"
+    },
+    {
+     "id": "3be543a2-26c5-4758-a65f-a88f669d7fdd",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "s7 start"
+    },
+    {
+     "id": "4551f591-66ca-4684-a9bc-a2c8363fd5a7",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "s8 key"
+    },
+    {
+     "id": "838bfc90-b343-482e-bc74-e498f02569da",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "s7 end"
+    },
+    {
+     "id": "abb39776-ba1b-4c86-b83a-7b7ff8c8f1c2",
+     "model": "wan3_0 480p, audio off",
+     "seconds": 7,
+     "credits": 5.25,
+     "for": "s1"
+    },
+    {
+     "id": "adf5a11e-8df9-4d6a-b7e9-0384a6c74118",
+     "model": "wan3_0 480p, audio off",
+     "seconds": 7,
+     "credits": 5.25,
+     "for": "s2"
+    },
+    {
+     "id": "5d4be03c-a57a-402b-a447-81e8e09da852",
+     "model": "wan3_0 480p, audio off",
+     "seconds": 6,
+     "credits": 4.5,
+     "for": "s3"
+    },
+    {
+     "id": "d00f4fa2-a87f-425d-9087-7bb8ec4baf16",
+     "model": "wan3_0 480p, audio off",
+     "seconds": 4,
+     "credits": 3,
+     "for": "s5"
+    },
+    {
+     "id": "84c0d6f3-20db-47c9-bf4e-2f8eada7470e",
+     "model": "wan3_0 480p, audio off",
+     "seconds": 6,
+     "credits": 4.5,
+     "for": "s6 (not used)"
+    },
+    {
+     "id": "bdba9038-9142-4258-a8a9-92414f77f323",
+     "model": "wan3_0 480p, audio off",
+     "seconds": 5,
+     "credits": 3.75,
+     "for": "s7"
+    },
+    {
+     "id": "ac8db903-3eba-462b-b18b-25464de16afa",
+     "model": "wan3_0 480p, audio off",
+     "seconds": 4,
+     "credits": 3,
+     "for": "s8"
+    }
+   ]
+  }
  }
 }
