@@ -24,7 +24,7 @@ def sa(t):
     f=T(f,['40% же 61%?'],116,[ORG],540,215,-1,2.75,t); return T(f,['Эмне үчүн?'],116,[CREAM],540,330,w('Эмне')-.04,CB+.1,t)
 def sb(t):
     f=full('b',t-CB+.1,[(0,540,960,1.0),(9,540,960,1.0)]); f=T(f,['2006-жыл'],116,[CREAM],540,230,CB+.1,w('топторго')+.2,t)
-    return T(f,['Кайра-кайра','окуу'],104,[ORG,CREAM],540,200,w('кайра-кайра',1)-.7,CC+.02,t)
+    return T(f,['Кайра-кайра','окуу'],104,[ORG,CREAM],540,120,w('кайра-кайра',1)-.7,CC+.02,t)
 def sc(t):
     f=clip('c',t-CC+.1).astype(np.float32); u3=[w('үч'),w('жолу',1)+.05,w('жатка')+.1]; P=[]
     for j,s in enumerate(u3):
@@ -75,7 +75,7 @@ def sf(t):
 def curve(q):
     rec=[0,.24,.50,.77]; k=[5.2,3.0,1.7,1.0]; i=max(j for j in range(4) if q>=rec[j]); return .30+.70*math.exp(-k[i]*(q-rec[i])*1.6)
 def sg(t):
-    f=clip('g',t-CG+.1).astype(np.float32); a0,a1=w('Анан'),w('бериңиз')+.25; al=win(t,a0-.1,w('Кыйынбы')+.02,.25)
+    f=clip('g',t-CG+.1).astype(np.float32); a0,a1=w('Анан',1),w('бериңиз')+.25; al=win(t,a0-.1,w('Кыйынбы')+.02,.25)
     if al>0:
         X=lambda q:120+800*q; Y=lambda v:500-330*v; q1=min(1,max(0,(t-a0)/(a1-a0))); b,s=surf(); c=cairo.Context(s); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)
         c.set_source_rgba(.75,.83,.88,.55); c.set_line_width(4); c.move_to(X(0),Y(1.06)); c.line_to(X(0),Y(0)); c.line_to(X(1.03),Y(0)); c.stroke()
@@ -86,7 +86,7 @@ def sg(t):
             if q1>=r: u=(q1-r)*(a1-a0); g=tipglow(g,X(r),Y(1),24,1.0+1.6*math.exp(-3*u),(110,190,255))
         if q1<1: g=tipglow(g,*pts[-1],34,1.1)
         g=text(g,['Шарттуу схема'],44,[CREAM],760,520,.8); f=f*(1-al)+g*al
-    f=T(f,['Бүгүн байкап','көрүңүзчү'],100,[CREAM]*2,540,175,CG+.05,w('Бир',3)+1.35,t); f=T(f,['Китепти','жабыңыз'],110,[CREAM,ORG],540,175,w('Китепти')-.04,a0-.02,t)
+    f=T(f,['Бүгүн байкап','көрүңүзчү'],100,[CREAM]*2,540,175,CG+.05,w('Бир',4)+1.35,t); f=T(f,['Китепти','жабыңыз'],110,[CREAM,ORG],540,175,w('Китепти')-.04,a0-.02,t)
     return T(f,['Кыйынбы?'],128,[CREAM],540,235,w('Кыйынбы')-.04,CH+.12,t)
 def sh(t):
     u=t-CH; f=clip('h',min(4.95,u*1.15+.35)).astype(np.float32); P=[]
