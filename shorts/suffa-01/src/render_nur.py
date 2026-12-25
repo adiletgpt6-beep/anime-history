@@ -1,5 +1,5 @@
 """Suffa 01, version 2 "Nur". Same voice, same word timings, same drawing geometry as render.py.
-Clips (Wan 3.0, 480p) are read from gen/v2/: s1 sand, s2 companions + light, s3 faces, s5 path, s6 storm, s7 night->city, s8 modern desk; gen/trail.mp4 trail.
+Clips (Wan 3.0, 480p) are read from gen/v2/: s1 sand, s2 companions + light, s3 faces, s5 path, s7 night->city, s8 modern desk; gen/trail.mp4 trail.
 usage: render_nur.py OUT.mp4 [first last] | --stills t..."""
 import sys,os,math,subprocess,numpy as np,cv2,cairocffi as cairo
 from PIL import Image,ImageDraw
@@ -7,7 +7,7 @@ HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE)
 import render as R
 from render import W,H,FPS,ss,win,c01,stroke,P_SQ,P_LN,P_TK,at,w,t_sq,t_ln,t_tk,EDGE,TICKS
 G=os.path.join(HERE,'..','gen'); T_END=R.T_END
-CREAM,GRN,ORG,INK='#FFF0CC','#86E8BE','#FF9A4A','#1F2A37'
+CREAM,GRN,ORG,INK='#FFF0CC','#3DE8A0','#FF9A4A','#1F2A37'
 bgr=lambda h:np.array([int(h[i:i+2],16) for i in(5,3,1)],np.float32)
 C1,C2,C3,C5,CT,C6,C7,C8,C9=w('Бул',0)-.05,w('Пайгамбарыбыз',0),w('Чарчынын',0)-.02,w('Адамдын',2)-.32,w('өмүрүнөн',0)-.05,w('Ал',2)-.02,w('Миң',0)-.04,w('түшүндүргөн',1,True)+.03,w('Келерки',0)-.05
 # ---------- clips ----------
@@ -60,8 +60,8 @@ def lit(fr,b,glow=1.0,groove=.5):
     if a.any():
         sh=cv2.GaussianBlur(np.roll(a,(5,4),(0,1)),(0,0),4).astype(np.float32)[...,None]/255; f*=1-groove*sh
         f=f*(1-a[...,None].astype(np.float32)/255)+b[...,:3]
-        q=cv2.resize(b[...,:3],(W//4,H//4),interpolation=cv2.INTER_AREA).astype(np.float32); g=cv2.GaussianBlur(q,(0,0),4)*1.5+cv2.GaussianBlur(q,(0,0),15)*2.3
-        f+=cv2.resize(g,(W,H))*glow*np.array([.45,.72,.95],np.float32)
+        q=cv2.resize(b[...,:3],(W//4,H//4),interpolation=cv2.INTER_AREA).astype(np.float32); g=cv2.GaussianBlur(q,(0,0),4)*1.0+cv2.GaussianBlur(q,(0,0),15)*1.75
+        f+=cv2.resize(g,(W,H))*glow*np.array([.50,.80,.92],np.float32)
     return f
 RN=np.random.default_rng(21); N=900; SP=np.c_[RN.normal(0,1,N),RN.normal(0,1,N),RN.uniform(.35,1,N),RN.uniform(1.5,4.2,N)]
 def sparks(f,t,tip,t0,t1,cam=None,rate=70,spd=95,col=(120,205,255)):
@@ -111,7 +111,7 @@ def s1(t):
 def warp(b,quad,rect):
     x0,y0,x1,y1=rect; M=cv2.getPerspectiveTransform(np.float32([[x0,y0],[x1,y0],[x1,y1],[x0,y1]]),np.float32(quad)); return cv2.warpPerspective(b,M,(W,H),flags=cv2.INTER_AREA)
 def s2(t):
-    u=t-C1; f=clip('v2/s2',u+.25).astype(np.float32); b=warp(lines(t,done=True,lw=13),[(372,1196),(722,1196),(846,1420),(236,1420)],(130,640,950,1230)); f=lit(f,b,.55*(1+.8*math.exp(-1.6*max(0,u))),.35)
+    u=t-C1; f=clip('v2/s2',u+.25).astype(np.float32); b=warp(lines(t,done=True,lw=13),[(372,1196),(722,1196),(846,1420),(236,1420)],(130,640,950,1230)); f=lit(f,b,.75*(1+.8*math.exp(-1.6*max(0,u))),.95)
     f,_=zoom(np.clip(f,0,255).astype(np.uint8),540,1010,1+.07*ss(C1-.3,C2+.3,t)); f=f.astype(np.float32)
     return lab(f,['Сахих аль-Бухари • 6417'],66,[CREAM],540,1490,w('Имам',0)-.1,w('айтылат',0,True)-.02,t)
 def s3(t): f,_=zoom(clip('v2/s3',t-C2+.1),480,850,1.10+.03*ss(C2,C3,t)); return f.astype(np.float32)
@@ -134,12 +134,17 @@ def s5(t):
     fl=ss(.72,1.1,u); return tipglow(f,VX,VY,170,2.2*fl)
 def trail(t): f,_=zoom(clip('trail',t-CT+.5),540,960,1+.05*ss(CT,C6,t)); return f.astype(np.float32)*np.array([.80,.90,1.0],np.float32)
 def s6(t):
-    sh=sum(hit(t,i) for i in range(6)); dx,dy=13*sh*math.sin(t*61),10*sh*math.sin(t*47+1); im,cam=zoom(clip('v2/s6',t-C6+.75),500,950,1.12+.02*sh,dx,dy); f=im.astype(np.float32)*VIG*(.82+.16*sh)
-    f=lit(f,lines(t,cam,done=True),.9+.9*sh)
+    sh=sum(hit(t,i) for i in range(6)); dx,dy=13*sh*math.sin(t*61),10*sh*math.sin(t*47+1); im,cam=zoom(clip('v2/s1',(t-C6)*1.05+.3),500,950,1.12+.02*sh,dx,dy); f=im.astype(np.float32)*VIG*(np.array([.62,.74,.86],np.float32)*(1+.14*sh))
+    f=gust(f,t,.75,1500,0,.55); f=lit(f,lines(t,cam,done=True),1.0+.9*sh); f=gust(f,t,1.0,2600,1,.30+.38*min(1,sh))
     for i in range(6):
         if 0<t-HITS[i]<1: a,b=TICKS[i]; m=((a[0]+b[0])/2,(a[1]+b[1])/2); f=sparks(f,t,lambda q:m,HITS[i],HITS[i]+.18,cam,rate=170,spd=230,col=(70,150,255))
     return lab(f,['Сыноолор'],94,[CREAM],420,676,R.t_syn-.05,C7+.05,t,cam)
-STAR=[P for P in(P_SQ,P_LN)]
+SN=[np.clip((R.art.noise(H//4,3000,520/4*(1+i),34/(1+i),301+i,5)-.53)*6.5,0,1) for i in(0,1)]
+def gust(f,t,amp,speed,i,op):
+    """wind-driven sand streaks, drawn locally so that no accidental shapes appear"""
+    u=t-C6+.5; x=(np.arange(W//4)-int(u*speed/4))%3000; m=SN[i][:,x]*np.clip(ss(C6-.2,C6+.5,t)*(.72+.28*math.sin(u*5.1+i*2)),0,1)
+    m=cv2.warpAffine(m,np.float32([[1,0,0],[-.16,1,22]]),(W//4,H//4),borderMode=cv2.BORDER_REFLECT); m=cv2.resize(m,(W,H),interpolation=cv2.INTER_LINEAR)[...,None]*op*amp
+    return f*(1-m)+np.array([118,186,236],np.float32)*m
 def s7(t):
     """the same drawing hangs in the sky as a constellation while 1400 years pass"""
     u=t-C7; f=clip('v2/s7',u*5/(C8-C7+.35)).astype(np.float32); cam=(540,960,1,0,-20); f=lit(f,(lines(t,cam,done=True,lw=4.2)*(.35+.5*ss(0,.9,u))).astype(np.uint8),.8,0)
