@@ -134,7 +134,7 @@ def s5(t):
     fl=ss(.72,1.1,u); return tipglow(f,VX,VY,170,2.2*fl)
 def trail(t): f,_=zoom(clip('trail',t-CT+.5),540,960,1+.05*ss(CT,C6,t)); return f.astype(np.float32)*np.array([.80,.90,1.0],np.float32)
 def s6(t):
-    sh=sum(hit(t,i) for i in range(6)); dx,dy=13*sh*math.sin(t*61),10*sh*math.sin(t*47+1); im,cam=zoom(clip('v2/s6',t-C6+.25),500,950,1.12+.02*sh,dx,dy); f=im.astype(np.float32)*VIG*(.82+.16*sh)
+    sh=sum(hit(t,i) for i in range(6)); dx,dy=13*sh*math.sin(t*61),10*sh*math.sin(t*47+1); im,cam=zoom(clip('v2/s6',t-C6+.75),500,950,1.12+.02*sh,dx,dy); f=im.astype(np.float32)*VIG*(.82+.16*sh)
     f=lit(f,lines(t,cam,done=True),.9+.9*sh)
     for i in range(6):
         if 0<t-HITS[i]<1: a,b=TICKS[i]; m=((a[0]+b[0])/2,(a[1]+b[1])/2); f=sparks(f,t,lambda q:m,HITS[i],HITS[i]+.18,cam,rate=170,spd=230,col=(70,150,255))
