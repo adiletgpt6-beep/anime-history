@@ -16,9 +16,9 @@ for a,b,s,fi,fo in [(0,23.95,END-26.0,.25,1.6),(36.6,47.5,0.0,1.2,1.0),(46.9,60.
     n=int((b-a)*SR); x=m[int(s*SR):int(s*SR)+n].copy(); n=len(x); t=np.arange(n)/SR
     x*=10**((LV-lufs(x))/20)                      # same loudness as voice, lowered by the envelope below
     g=np.clip(t/fi,0,1)*np.clip((n/SR-t)/fo,0,1); mus[int(a*SR):int(a*SR)+n]+=x*np.sin(g*np.pi/2)[:,None]**2
-t=np.arange(N)/SR; db=np.full(N,-19.0); e=[0]+[w[2] for w in W]; s=[w[1] for w in W]+[T]
+t=np.arange(N)/SR; db=np.full(N,-15.0); e=[0]+[w[2] for w in W]; s=[w[1] for w in W]+[T]
 for x,y in zip(e,s):
-    if y-x>.85: db[(t>x+.1)&(t<y-.2)]=-13.0          # breathe in the pauses
+    if y-x>.85: db[(t>x+.1)&(t<y-.2)]=-10.0          # breathe in the pauses
 k=int(.35*SR); c=np.cumsum(np.r_[np.full(k,db[0]),db]); db=(c[k:]-c[:-k])/k; db=np.roll(db,-k//2); db[-k:]=db[-k-1]
 mus*=(10**(db/20))[:,None]; y=v+mus; pk=np.abs(y).max(); y*=min(1,10**(-1.6/20)/pk)
 print('voice LUFS',LV,'mix LUFS',lufs(y),'peak',round(20*np.log10(np.abs(y).max()),2),'music rms in hadith',float(np.abs(mus[int(24*SR):int(36.55*SR)]).max()))

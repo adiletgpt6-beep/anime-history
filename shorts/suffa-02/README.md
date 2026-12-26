@@ -18,3 +18,7 @@
     python3 src/render_story.py out/Suffa-02-KG-story-silent.mp4
     python3 src/make_srt_story.py
     src/mux_story.sh голос.mp3
+
+## Версия с музыкой
+`python3 src/mix_music.py music.mp3` → `out/Suffa-02-KG-story-music.mp4`. Трек: Owl Nest – A Long Life (CreatorMix.com), файл в git не хранится.
+Музыка на 15 dB тише голоса, в паузах на 10 dB; в сцене Медины и хадиса музыки нет. Версия без музыки: `out/Suffa-02-KG-story.mp4`.
