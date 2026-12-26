@@ -7,7 +7,11 @@ CUT=[.30,7.60,14.00,21.60,27.30,33.95,44.05,48.35]; T=57.25
 SEC={'kg':[0,'Чоң','Биринчисинде','«Мединада','Пайгамбарыбыз,','Окшош','Жылдар','Бирок'],'ru':[0,'Рядом','В','«Так','Пророк,','Похожий','Прошли','Но']}[L]
 # extra breath before these words: (word, occurrence, seconds)
 ADD={'kg':[('Үчүнчүсүндө…',0,.15),('баарын',0,.35),('«Эми',1,.45)],'ru':[('А',1,.15),('рассказал',0,.35),('«А',1,.45)]}[L]
-W=[w for w in json.load(open(f'config/raw_words_{L}.json')) if not(w[0][0]=='[' or w[0][-1]==']')]
+W=[]; tag=False
+for w in json.load(open(f'config/raw_words_{L}.json')):   # drop [voice direction] words
+    tag=tag or w[0][0]=='['
+    if not tag: W.append(w)
+    if w[0][-1]==']': tag=False
 a=np.frombuffer(sp.run(['ffmpeg','-v','error','-i',RAW,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32)
 def idx(x,n=0): return x if isinstance(x,int) else [i for i,w in enumerate(W) if w[0]==x][n]
 sec=[idx(s) for s in SEC]; add={idx(x,n):d for x,n,d in ADD}; assert sec==sorted(sec),sec
