@@ -30,6 +30,14 @@
    "credits": 392,
    "duration_s": 48.64,
    "for": "v3 ru"
+  },
+  {
+   "generation_id": "1ylJamp5RE4sXv2aqHIz",
+   "model": "eleven_v4",
+   "voice": "Rafaga 68sMPAsdt7bCNPLgaEmA",
+   "credits": 459,
+   "duration_s": 55.2,
+   "for": "v3 en"
   }
  ],
  "higgsfield": {

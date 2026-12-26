@@ -1,10 +1,10 @@
 """usage: make_srt_v3.py LANG -> out/Suffa-02-LANG.srt (spoken text, synchronous)"""
 import json,os,sys
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); L=sys.argv[1]; W=json.load(open(f'{R}/config/words_v3_{L}.json'))['words']
-BL={'саллаллаху','алейхи','ва','салляллаху'}; cues=[]; cur=[]
+BL={'саллаллаху','алейхи','ва','салляллаху','peace','blessings','be','upon'}; cues=[]; cur=[]
 for i,x in enumerate(W):
-    cur.append(x); n=sum(q[0]!='—' for q in cur); e=x[0][-1]; rest=next((k for k,q in enumerate(W[i+1:],1) if q[0][-1] in '.?!…»'),0)
-    if e in '.?!…»' or (x[0] not in BL and (e==',' and n>=4 and rest>1 or n>=7 and rest>2 and x[0]!='—' and len(x[0])>3)): cues.append(cur); cur=[]
+    cur.append(x); n=sum(q[0]!='—' for q in cur); e=x[0][-1]; rest=next((k for k,q in enumerate(W[i+1:],1) if q[0][-1] in '.?!…»”'),0)
+    if e in '.?!…»”' or (x[0] not in BL and (e==',' and n>=4 and rest>1 or n>=7 and rest>2 and x[0]!='—' and len(x[0])>3)): cues.append(cur); cur=[]
 if cur: cues.append(cur)
 i=0                                              # very short sentences join the next one
 while i<len(cues)-1:

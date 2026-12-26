@@ -24,7 +24,7 @@
 - Сахабы скромные, слушают, не кланяются. Никакой сгенерированной арабской вязи и букв.
 - Без музыки. Речь не ускорять, только паузы.
 - Картинки: Nano Banana 2, 2K, 9:16. Видео: Wan 3.0, 480p, без звука. Перед тратой кредитов назвать сумму и дождаться согласия.
-- Голоса (ElevenLabs, eleven_v4): кыргызский — Akun English-KGZ `p905PZ9Zc5QRyD6WKLNc`; русский — Sergei `6RkJJz0pswOH4InYva25`.
+- Голоса (ElevenLabs, eleven_v4): кыргызский — Akun English-KGZ `p905PZ9Zc5QRyD6WKLNc`; русский — Sergei `6RkJJz0pswOH4InYva25`; английский — Rafaga `68sMPAsdt7bCNPLgaEmA`.
 
 ## Новый язык для готового ролика (Short 02)
 1. Озвучить перевод, сохранить тайминги слов в `config/raw_words_XX.json`.

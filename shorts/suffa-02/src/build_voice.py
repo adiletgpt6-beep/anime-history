@@ -3,10 +3,10 @@ Puts every section of the narration on the common start times below (only pauses
 so one picture track fits all languages. New language: add its section-start words to SEC."""
 import sys,os,json,subprocess as sp,numpy as np
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); L,RAW=sys.argv[1:3]; SR=48000
-CUT=[.30,7.60,14.00,21.60,27.30,33.95,44.05,48.35]; T=57.25
-SEC={'kg':[0,'Чоң','Биринчисинде','«Мединада','Пайгамбарыбыз,','Окшош','Жылдар','Бирок'],'ru':[0,'Рядом','В','«Так','Пророк,','Похожий','Прошли','Но']}[L]
+CUT={'en':[.30,7.55,14.30,21.65,27.65,34.95,44.65,48.50]}.get(L,[.30,7.60,14.00,21.60,27.30,33.95,44.05,48.35]); T=57.25   # longer languages get their own cuts
+SEC={'kg':[0,'Чоң','Биринчисинде','«Мединада','Пайгамбарыбыз,','Окшош','Жылдар','Бирок'],'ru':[0,'Рядом','В','«Так','Пророк,','Похожий','Прошли','Но'],'en':[0,('His',0),('The',0),'“This',('The',2),'Scientists','Years',('But',1)]}[L]
 # extra breath before these words: (word, occurrence, seconds)
-ADD={'kg':[('Үчүнчүсүндө…',0,.15),('баарын',0,.35),('«Эми',1,.45)],'ru':[('А',1,.15),('рассказал',0,.35),('«А',1,.45)]}[L]
+ADD={'kg':[('Үчүнчүсүндө…',0,.15),('баарын',0,.35),('«Эми',1,.45)],'ru':[('А',1,.15),('рассказал',0,.35),('«А',1,.45)],'en':[('“Now',1,.35)]}[L]
 W=[]; tag=False
 for w in json.load(open(f'config/raw_words_{L}.json')):   # drop [voice direction] words
     tag=tag or w[0][0]=='['
@@ -14,7 +14,7 @@ for w in json.load(open(f'config/raw_words_{L}.json')):   # drop [voice directio
     if w[0][-1]==']': tag=False
 a=np.frombuffer(sp.run(['ffmpeg','-v','error','-i',RAW,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32)
 def idx(x,n=0): return x if isinstance(x,int) else [i for i,w in enumerate(W) if w[0]==x][n]
-sec=[idx(s) for s in SEC]; add={idx(x,n):d for x,n,d in ADD}; assert sec==sorted(sec),sec
+sec=[idx(*s) if isinstance(s,tuple) else idx(s) for s in SEC]; add={idx(x,n):d for x,n,d in ADD}; assert sec==sorted(sec),sec
 def cut(i):
     """quietest point in the gap before word i"""
     if i==0: return 0
