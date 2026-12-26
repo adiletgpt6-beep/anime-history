@@ -23,9 +23,9 @@ out=np.zeros(int(T*SR),np.float32); O=[]; pts=sorted(set(sec)|set(add)); shift=0
 for n,i in enumerate(pts):
     c0=cut(i); j=pts[n+1] if n+1<len(pts) else len(W); c1=cut(j) if j<len(W) else len(a)/SR
     shift=CUT[sec.index(i)]-W[i][1] if i in sec else shift+add[i]
+    if O: c0=max(c0,O[-1][2]+.03-shift); assert c0<=W[i][1]-.04,('section too long before',W[i],O[-1])
     x=a[int(c0*SR):int(c1*SR)].copy(); f=int(.012*SR); x[:f]*=np.linspace(0,1,f); x[-f:]*=np.linspace(1,0,f); s=int((c0+shift)*SR)
     if s<0: x=x[-s:]; s=0
-    if O: assert c0+shift>=O[-1][2]-.03,(W[i],c0+shift,O[-1])
     out[s:s+len(x)]+=x[:len(out)-s]; O+=[[w[0],round(w[1]+shift,3),round(w[2]+shift,3)] for w in W[i:j]]
     if i in sec and i: print(W[i][0],'pause before',round(O[-(j-i)][1]-O[-(j-i)-1][2],2))
 print('ends',O[-1]); json.dump({'cut':CUT,'end':T,'words':O},open(f'config/words_v3_{L}.json','w'),ensure_ascii=False)
