@@ -14,6 +14,22 @@
    "credits": 440,
    "duration_s": 58.64,
    "for": "story version"
+  },
+  {
+   "generation_id": "O4EseLyLi8YffG8hFwYJ",
+   "model": "eleven_v4",
+   "voice": "Akun English-KGZ",
+   "credits": 420,
+   "duration_s": 48.8,
+   "for": "v3 kg"
+  },
+  {
+   "generation_id": "uqgKqvMzmVelCBmi15iO",
+   "model": "eleven_v4",
+   "voice": "Sergei 6RkJJz0pswOH4InYva25",
+   "credits": 392,
+   "duration_s": 48.64,
+   "for": "v3 ru"
   }
  ],
  "higgsfield": {
@@ -206,6 +222,133 @@
      "seconds": 10,
      "credits": 7.5,
      "for": "n7"
+    }
+   ]
+  },
+  "v3_universal": {
+   "ceiling": 75,
+   "balance_before": 1118.42,
+   "total": 69.0,
+   "jobs": [
+    {
+     "id": "3a939311-7fff-477b-8f02-9733864c4bd0",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "k2 draft"
+    },
+    {
+     "id": "c0838bd6-4785-4f1a-a8a1-8aa6d9412fe9",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "k2 key, style anchor"
+    },
+    {
+     "id": "302b960b-d8a9-4fea-bd5b-49549e544d93",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "n2 start"
+    },
+    {
+     "id": "1c0dded2-d279-4bcc-a0d8-a7f1b8214eae",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "n1 start"
+    },
+    {
+     "id": "4ca8b95b-ce43-4e1f-a8f9-4026dda21d36",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "n3 start"
+    },
+    {
+     "id": "e9b46c50-7149-465c-ba17-2bb13bedaf8f",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "n3 end, k3b.png"
+    },
+    {
+     "id": "dde7b8e3-89d3-419b-a96a-4a5854993cb5",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "n6 start"
+    },
+    {
+     "id": "8b1a914e-3b2c-4460-80b5-a2b42bcd834a",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "n7 start"
+    },
+    {
+     "id": "c21f5f55-1ab7-47d8-a99d-59fac94f5539",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "n7 end"
+    },
+    {
+     "id": "1d1459f7-b855-423d-ab3c-3cf9ec082838",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "k5.png jars"
+    },
+    {
+     "id": "66f1554b-e3c9-4491-95f4-2187309e31ae",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "e start"
+    },
+    {
+     "id": "5d9573db-2c0e-46c8-a8f1-50fff3c8f4c3",
+     "model": "nano_banana_2 2k",
+     "credits": 2,
+     "for": "f start (lamp removed locally -> media c77f9dc9-21a5-4f43-9a6b-d1d5cf650a12)"
+    },
+    {
+     "id": "d61c4efc-06f8-4e45-87f9-7be3b9733b6e",
+     "model": "wan3_0 480p, audio off",
+     "credits": 6,
+     "for": "n1"
+    },
+    {
+     "id": "bd70466c-abca-42de-a34b-cc3e1064a240",
+     "model": "wan3_0 480p, audio off",
+     "credits": 5.25,
+     "for": "n2"
+    },
+    {
+     "id": "d2333df2-70d5-4a00-8d17-21e207c87ed8",
+     "model": "wan3_0 480p, audio off",
+     "credits": 3.75,
+     "for": "n6"
+    },
+    {
+     "id": "fe29f7a7-929e-4a2d-97fb-466d23c369fa",
+     "model": "wan3_0 480p, audio off",
+     "credits": 4.5,
+     "for": "e"
+    },
+    {
+     "id": "eb85895d-9e87-4d0d-96b3-61f51849a4c8",
+     "model": "wan3_0 480p, audio off",
+     "credits": 6,
+     "for": "n3"
+    },
+    {
+     "id": "382bb80f-0e3d-4a4c-9c1a-7cff3b92c2b0",
+     "model": "wan3_0 480p, audio off",
+     "credits": 7.5,
+     "for": "n7"
+    },
+    {
+     "id": "7bc3c742-7b08-4da8-a1fd-dfa646e4c76f",
+     "model": "wan3_0 480p, audio off",
+     "credits": 6,
+     "for": "f, rejected: light drifted"
+    },
+    {
+     "id": "dc2c3843-47f5-4f16-a7a4-c276614ffc1e",
+     "model": "wan3_0 480p, audio off",
+     "credits": 6,
+     "for": "f"
     }
    ]
   }
