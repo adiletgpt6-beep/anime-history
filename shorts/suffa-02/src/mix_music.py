@@ -9,7 +9,7 @@ def lufs(x):
     s=sp.run(['ffmpeg','-hide_banner','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','loudnorm=print_format=json','-f','null','-'],input=x.astype(np.float32).tobytes(),capture_output=True).stderr.decode()
     return float(json.loads(s[s.rindex('{'):s.rindex('}')+1])['input_i'])
 m=rd(sys.argv[1]); v=np.zeros((N,2),np.float32); r=rd(SRC)[:N]; v[:len(r)]=r
-W=json.load(open('config/words_story.json')); LV=lufs(v); mus=np.zeros((N,2),np.float32)
+W=json.load(open('config/words_story.json')); W=W if isinstance(W,list) else W['words']; LV=lufs(v); mus=np.zeros((N,2),np.float32)
 END=len(m)/SR
 # (video start, video end, track start, fade in, fade out)
 for a,b,s,fi,fo in [(0,23.95,END-26.0,.25,1.6),(36.6,47.5,0.0,1.2,1.0),(46.9,60.5,END-14.6,1.0,1.4)]:
