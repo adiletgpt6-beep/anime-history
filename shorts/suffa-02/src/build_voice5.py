@@ -45,7 +45,7 @@ out=voice+tone*(1-mask)
 wn=np.random.default_rng(9).normal(0,1,len(out)); X=np.fft.rfft(wn); fr=np.fft.rfftfreq(len(out),1/SR); X*=1/np.sqrt(np.maximum(fr,60))*(fr<6000)*(fr>40); air=np.fft.irfft(X,len(out)); out=out+(air/np.sqrt((air**2).mean())*10**(-66/20)).astype(np.float32)
 # isolated short ticks inside pauses (mouth clicks) are faded out
 k=int(.005*SR); e=np.array([np.abs(out[i:i+k]).max() for i in range(0,len(out)-k,k)]); sp_=np.ones(len(e),bool)
-for q in O: sp_[int((q[1]-.06)*200):int((q[2]+.10)*200)]=False
+for q in O: sp_[max(0,int((q[1]-.28)*200)):int((q[2]+.28)*200)]=False   # never touch word onsets, tails and breaths next to words
 bad=np.where(sp_&(e>10**(-50/20)))[0]; print('ticks in pauses (s):',sorted({round(b*.005,2) for b in bad})[:40])
 for b in bad:
     x0,x1=max(0,b*k-k),min(len(out),(b+2)*k); out[x0:x1]*=1-.92*np.hanning(x1-x0)

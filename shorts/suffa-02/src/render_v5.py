@@ -2,7 +2,7 @@
 usage: render_v5.py OUT.mp4 [first last]  |  render_v5.py --stills t...      cues: config/cues_v5.json
 Media gen/v3: n1 n2 n3 f n6 n7 .mp4, k5.png;  gen/v5: d1 d2 .mp4 (ids in config/costs.json)"""
 import sys,os,json,math,subprocess,importlib.util,numpy as np,cv2
-HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.join(HERE,'..')
+HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.join(HERE,'..'); os.makedirs(HERE+'/../../suffa-01/build',exist_ok=True); os.makedirs(ROOT+'/build',exist_ok=True)
 sp=importlib.util.spec_from_file_location('s02base',HERE+'/render.py'); S=importlib.util.module_from_spec(sp); sp.loader.exec_module(S)
 from render_nur import W,H,FPS,ss,win,zoom,text,CREAM,ORG
 S.N.G=ROOT+'/gen/v3'; clip=S.clip; dots=S.dots
