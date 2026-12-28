@@ -46,7 +46,7 @@ def s34(t):
     f=V.s34(t); a=ss(C3+.1,C3+.5,t); z=1+.03*ss(C3,C5,t); f1=win(t,Q['first']-.1,Q['second']-.05,.25); f2=win(t,Q['second']-.1,C5-.1,.25)
     w=4*CW+3*GX; T=(img('k2',90,1600,1360,654,w,200),img('k3',0,1590,1536,738,w,200))
     for s,x0 in enumerate(XS): f=put(f,T[s],int(540+(x0-540)*z),int(1000+(150-1000)*z),a,22)
-    f=text(f,['='],150,[CREAM],540,520,win(t,Q['tie']-.05,Q['four'][0],.2)); d=np.ones(W,np.float32); r=ss(480,600,X); d=1-.62*f1*r-.62*f2*(1-r); return f*d[None,:,None]
+    f=text(f,['='],150,[CREAM],540,520,win(t,Q['tie']-.05,Q['four'][0],.2)); d=np.ones(W,np.float32); r=np.interp(X,[480,600],[0,1]); d=1-.62*f1*r-.62*f2*(1-r); return f*d[None,:,None]
 # 5: one word on the path: it fades while we forget and lights up again when we recall it
 _K=[]
 def word(f,l,x,y,s,al):
