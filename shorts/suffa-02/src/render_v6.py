@@ -95,6 +95,7 @@ def lit(side,i,t):
     lost=ORD[4:9] if side==0 else ORD[4:5]; a,b=Q['j1'] if side==0 else Q['j2']
     if i in lost: k=lost.index(i); u=a+(b-a)*(k+.5)/len(lost); return 1-ss(u-.14,u+.22,t)
     return 1.
+DOTY=300
 def s34(t):
     B=board(); f=B['bg'].copy(); four=Q['four']                          # four nights pass over the board
     if four[0]<t<four[1]+.5: ph=(t-four[0])/(four[1]-four[0])*4; day=.5-.5*math.cos(2*math.pi*min(4,ph)); f=f*(1+.55*day)+hexb(26,52,92)*.5*day
@@ -117,13 +118,14 @@ def s34(t):
     a=win(t,four[0]-.1,Q['j1'][0]+.3,.3); k=min(4,max(0,int((t-four[0])/(four[1]-four[0])*4)+1))
     if a>.004:
         for i in range(4):
-            x=540+(i-1.5)*120; m=np.zeros((H//2,W//2),np.uint8); cv2.circle(m,(int(x*4),300*4),34*4,255,-1 if i<k else 5,cv2.LINE_AA,3); m=cv2.resize(m,(W,H)).astype(np.float32)[...,None]/255*a; f=f*(1-m)+(hexb(90,190,250) if i<k else hexb(170,150,125))*m
+            x=540+(i-1.5)*120; m=np.zeros((H//2,W//2),np.uint8); cv2.circle(m,(int(x*4),DOTY*4),34*4,255,-1 if i<k else 5,cv2.LINE_AA,3); m=cv2.resize(m,(W,H)).astype(np.float32)[...,None]/255*a; f=f*(1-m)+(hexb(90,190,250) if i<k else hexb(170,150,125))*m
     return push(f,540,1000,1+.03*ss(C3,C5,t))
 # ---------- 5 the path of memory ----------
 PTS=np.array([[440,1920],[590,1820],[710,1710],[775,1620],[785,1560],[750,1500],[650,1460],[520,1430],[430,1400],[400,1375],[450,1345],[600,1312],[730,1270],[820,1215],[850,1165],[825,1120],[740,1085],[600,1060],[470,1030],[405,995],[410,965],[480,937],[600,912],[675,888],[660,868],[560,848],[555,838],[640,818]],np.float32)
 YS=np.linspace(0,1,H,dtype=np.float32)[:,None]
 def along(u):
     d=np.r_[0,np.cumsum(np.hypot(*np.diff(PTS,axis=0).T))]; d/=d[-1]; return np.interp(u,d,PTS[:,0]),np.interp(u,d,PTS[:,1])
+CARD=None                                                               # v7 puts a word card above the path
 def s5(t):
     f=slow('e',(t-C5)%4.95,4.95); g=f/255; warm=np.clip((g[...,2]-g[...,0])*2.6+.12,0,1); warm=cv2.GaussianBlur(cv2.resize(warm,(W//4,H//4),interpolation=cv2.INTER_AREA),(0,0),2.2); warm=cv2.resize(np.clip(warm*1.5,0,1),(W,H))
     F0,F1=Q['forget']; p=1-.90*ss(F0,F1-.55,t); P=[]; HL=[]; full=np.full((H,1),p,np.float32)
@@ -139,6 +141,7 @@ def s5(t):
     ex=np.clip(k-1,0,.4); f=f+ex*hexb(70,150,215)*1.1; bl=cv2.GaussianBlur(cv2.resize((warm*np.clip(full-.55,0,1)).astype(np.float32),(W//8,H//8)),(0,0),7); f=f+cv2.resize(bl,(W,H))[...,None]*hexb(35,115,205)*.8
     if P: f=f+dots(P)
     if HL: f=halo(f,HL)
+    if CARD: f=CARD(f)
     return push(f,560,1150,1.02+.09*ss(C5,C6,t))
 # ---------- 6 Medina ----------
 def s6(t):
