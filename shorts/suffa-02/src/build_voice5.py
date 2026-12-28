@@ -2,8 +2,8 @@
 Phrases are laid on common scene times (pauses only, speech speed never changes). Joins are inaudible: cuts sit in the middle of
 quiet gaps, 70 ms cosine crossfades, and every pause is filled with the recording's own room tone instead of digital silence."""
 import sys,os,json,subprocess as sp,numpy as np
-os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); L,RAW=sys.argv[1:3]; SR=48000; T=66.5
-CUT=[.30,7.20,14.10,19.75,24.40,32.10,41.80,53.60,57.60]
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); L,RAW=sys.argv[1:3]; SR=48000; T=67.5
+CUT=[.30,7.20,14.10,19.75,24.40,33.10,42.80,54.60,58.60]
 SEC={'ru':[0,('Рядом',0),('В',0),('Во',0),('На',0),('«Пророк,',0),('Похожее',0),('Прошли',0),('Но',1)]}[L]
 ADD={'ru':[('рассказал',0,.35),('«А',1,.40)]}[L]
 W=[]; tag=False

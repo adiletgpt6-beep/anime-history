@@ -43,8 +43,8 @@ def s4(t):
     f=push(clip('d2',t-C4+.15),600,1050,1+.05*ss(C4,C5,t)); f=f+swirl(t,70*ss(Q['half']-.4,Q['half']+.7,t),700,1050,.95,.75)
     al=win(t,C4+.05,C5-.05,.3); f=days(f,2,al,C4+.05,t); return timer(f,t,Q['m2'][0],Q['m2'][1],540,360,96,al)
 def s5(t):
-    j=Q['joy']; u=t-C5; v=2.3+(5.1-2.3)*u/(j-C5) if t<j else 5.1+(t-j)*1.0; f=clip('n3',min(8.0,max(2.0,v))).astype(np.float32); f=push(f,540,1000,1+.05*ss(j,C6,t))
-    f=f+swirl(t,40+240*ss(j-.1,j+1.2,t),540,980,1.05,.7); return days(f,3,win(t,C5+.05,C6-.1,.3),C5+.05,t)
+    j=Q['joy']; u=t-C5; v=2.3+(5.1-2.3)*u/(j-C5) if t<j else 5.1+(t-j)*1.35; f=clip('n3',min(8.0,max(2.0,v))).astype(np.float32); f=push(f,540,1000,1+.05*ss(j,C6,t))
+    f=f+swirl(t,40+240*ss(j-.1,j+1.2,t),540,980,1.05,.7); return days(f,3,win(t,C5+.05,j+.55,.3),C5+.05,t)
 def s6(t):
     f=clip('f',(t-C6+.4)%8.0).astype(np.float32); ov=0; g=Q['const']
     for k in range(6):                             # calm, even ripples of light: little, but constant
