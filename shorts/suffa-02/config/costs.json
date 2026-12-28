@@ -46,6 +46,14 @@
    "credits": 480,
    "duration_s": 57.2,
    "for": "v5 ru"
+  },
+  {
+   "generation_id": "rMtgYqNK4qDRz7weP6sP",
+   "model": "eleven_v4",
+   "voice": "Sergei",
+   "credits": 431,
+   "duration_s": 56.8,
+   "for": "v6 ru"
   }
  ],
  "higgsfield": {
@@ -391,6 +399,74 @@
      "id": "50c39756-2d62-43cd-9fd3-d9e38f56218d",
      "credits": 3.75,
      "for": "d2"
+    }
+   ]
+  },
+  "v6_science": {
+   "ceiling": 40,
+   "balance_before": 1037.17,
+   "balance_after": 1005.92,
+   "total": 31.25,
+   "jobs": [
+    {
+     "id": "f1da8c60-16f4-4752-8bc4-9bfcfc0a790d",
+     "credits": 2,
+     "for": "a key"
+    },
+    {
+     "id": "1b41dfe4-de31-4c44-a4d0-3e97a5e0c65e",
+     "credits": 2,
+     "for": "b key, b.png"
+    },
+    {
+     "id": "b9437183-7469-4ded-b5d5-a06e79373224",
+     "credits": 2,
+     "for": "c key"
+    },
+    {
+     "id": "3bbed2b5-012d-4259-b555-dd04a7d66d84",
+     "credits": 2,
+     "for": "e key"
+    },
+    {
+     "id": "b577e181-3941-410e-9665-e71a8f2495f6",
+     "credits": 2,
+     "for": "g key"
+    },
+    {
+     "id": "51b5b0f2-e3c0-43b4-8068-6561bfd98da5",
+     "credits": 2,
+     "for": "h.png lamps lit"
+    },
+    {
+     "id": "654d0fd2-3a2e-4912-a10f-06c16e39e15e",
+     "credits": 2,
+     "for": "h0.png lamps unlit"
+    },
+    {
+     "id": "fd3b2129-e64a-4bf8-821f-a7391bb05239",
+     "credits": 3.75,
+     "for": "a.mp4"
+    },
+    {
+     "id": "39294892-aeb4-435e-b1c7-cfe1e93a7a70",
+     "credits": 3,
+     "for": "b.mp4"
+    },
+    {
+     "id": "13f9ef51-7b47-42f5-bef4-e0998ee5a1fa",
+     "credits": 3,
+     "for": "c.mp4"
+    },
+    {
+     "id": "83d57019-6d8a-4900-b47b-14dab71039a1",
+     "credits": 3.75,
+     "for": "e.mp4"
+    },
+    {
+     "id": "fb794f1a-016d-4695-9791-7782adcd3f13",
+     "credits": 3.75,
+     "for": "g.mp4"
     }
    ]
   }

@@ -32,3 +32,9 @@
 Порядок: русский на проверку → английский (основная дорожка канала) → остальные. Времена сцен общие (`CUT` в `src/build_voice5.py`), перевод укладывать в них, речь не ускорять.
 `build_voice5.py XX raw.mp3` → `make_cues5.py ru` → `render_v5.py silent.mp4` → `T=67.5 BR=3350 mux_v3.sh silent.mp4 build/voice5_XX.wav out.mp4` → `make_srt_v3.py XX v5`.
 Стыки голоса: разрез в середине тихой паузы, плавный переход 70 мс, общий тихий фон.
+
+## Версия 6 «Полчаса или три по десять?» (основная с 29.12)
+Канал «Ислам и наука»: научное объяснение, один рассказчик, без Юсуфа и дедушки, без музыки. Текст и источники: `config/script_v6_ru.txt`. В кадре только цифры, таймеры и рисунки на карточках: одна картинка для всех языков.
+Файлы `gen/v6`: a b c e g .mp4, b h h0 .png по id из `config/costs.json` (v6_science); f.mp4 — сцена Медины из v3.
+`build_voice6.py XX raw.mp3` → `make_cues6.py ru` → `render_v6_parts.sh build/silent6.mp4` → `T=63.4 BR=3400 mux_v3.sh build/silent6.mp4 build/voice6_XX.wav out/Suffa-02-v6-XX.mp4` → `make_srt_v3.py XX v6`.
+Новый язык: сохранить тайминги в `config/raw_words6_XX.json`, добавить язык в `SEC` и `ADD` (`src/build_voice6.py`); времена сцен `CUT` общие, картинку заново не считать.
