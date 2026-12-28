@@ -38,3 +38,7 @@
 Файлы `gen/v6`: a b c e g .mp4, b h h0 .png по id из `config/costs.json` (v6_science); f.mp4 — сцена Медины из v3.
 `build_voice6.py XX raw.mp3` → `make_cues6.py ru` → `render_v6_parts.sh build/silent6.mp4` → `T=63.4 BR=3400 mux_v3.sh build/silent6.mp4 build/voice6_XX.wav out/Suffa-02-v6-XX.mp4` → `make_srt_v3.py XX v6`.
 Новый язык: сохранить тайминги в `config/raw_words6_XX.json`, добавить язык в `SEC` и `ADD` (`src/build_voice6.py`); времена сцен `CUT` общие, картинку заново не считать.
+
+## Версия 7 «слово в кадр» (основная с 29.12)
+Замечание Марал эже: смысл слов и картинки должен совпадать посекундно. Голос, субтитры и времена сцен из v6, картинка: `src/render_v7.py` (берёт общие части из `render_v6.py`).
+Сборка: `R=render_v7 src/render_v6_parts.sh build/silent7.mp4` → `T=63.4 BR=3400 src/mux_v3.sh build/silent7.mp4 build/voice6_XX.wav out/Suffa-02-v7-XX.mp4`. Новые файлы `gen/v6`: k1 k2 k3 k6 .mp4, k2 k3 p1 p2 p3 .png (v7_match в `config/costs.json`).

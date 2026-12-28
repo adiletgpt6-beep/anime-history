@@ -469,6 +469,69 @@
      "for": "g.mp4"
     }
    ]
+  },
+  "v7_match": {
+   "ceiling": 30,
+   "balance_before": 1005.92,
+   "balance_after": 982.17,
+   "total": 23.75,
+   "jobs": [
+    {
+     "id": "48b47618-c642-4775-94ee-b6a8e78f6762",
+     "credits": 2,
+     "for": "k1 key"
+    },
+    {
+     "id": "bc5132db-1851-47e5-89e4-1056097d7528",
+     "credits": 2,
+     "for": "k2 key (upper wall evened locally -> media 40f71129-5b7b-4b7a-8ece-9c613c8dbc60 = k2.png)"
+    },
+    {
+     "id": "643dd5ab-5add-49b1-b99b-e75a90e587f1",
+     "credits": 2,
+     "for": "k3.png"
+    },
+    {
+     "id": "488c96e3-4e01-41ef-8388-8b81231e4aad",
+     "credits": 2,
+     "for": "k6 key"
+    },
+    {
+     "id": "763711b1-4390-4074-9134-6b7b839d902a",
+     "credits": 2,
+     "for": "p1.png"
+    },
+    {
+     "id": "dc87cf4c-0d1b-4512-8886-9b6b2787777a",
+     "credits": 2,
+     "for": "p2.png"
+    },
+    {
+     "id": "e21e4abf-8ca6-4c41-b198-3367368013ee",
+     "credits": 2,
+     "for": "p3.png"
+    },
+    {
+     "id": "6435b01e-9d39-4e12-860a-7a43d62c0b33",
+     "credits": 3,
+     "for": "k1.mp4"
+    },
+    {
+     "id": "9a899841-5bd9-425c-ba4e-659d82de0e9e",
+     "credits": 2.25,
+     "for": "k2.mp4"
+    },
+    {
+     "id": "3b0e62ae-0527-410c-8941-1efd8d687413",
+     "credits": 2.25,
+     "for": "k3.mp4"
+    },
+    {
+     "id": "ba158690-357d-40a0-8992-1b193f87712f",
+     "credits": 2.25,
+     "for": "k6.mp4"
+    }
+   ]
   }
  }
 }
