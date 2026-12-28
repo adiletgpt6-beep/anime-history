@@ -38,6 +38,14 @@
    "credits": 459,
    "duration_s": 55.2,
    "for": "v3 en"
+  },
+  {
+   "generation_id": "dL4vBpUJZfMYCwpAO06z",
+   "model": "eleven_v4",
+   "voice": "Sergei",
+   "credits": 480,
+   "duration_s": 57.2,
+   "for": "v5 ru"
   }
  ],
  "higgsfield": {
@@ -357,6 +365,32 @@
      "model": "wan3_0 480p, audio off",
      "credits": 6,
      "for": "f"
+    }
+   ]
+  },
+  "v5_spacing": {
+   "ceiling": 20,
+   "total": 12.25,
+   "jobs": [
+    {
+     "id": "b2c0dffd-3f7c-4410-8f53-ab26727ba455",
+     "credits": 2,
+     "for": "d1 key"
+    },
+    {
+     "id": "7d4e1422-6d90-4375-964a-5f008151ab21",
+     "credits": 2,
+     "for": "d2 key"
+    },
+    {
+     "id": "c701d9a7-c3fe-46f4-8147-d3efbbbdc423",
+     "credits": 4.5,
+     "for": "d1"
+    },
+    {
+     "id": "50c39756-2d62-43cd-9fd3-d9e38f56218d",
+     "credits": 3.75,
+     "for": "d2"
     }
    ]
   }

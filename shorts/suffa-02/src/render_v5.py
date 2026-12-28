@@ -28,7 +28,7 @@ def days(f,cur,al,t0,t):
         m=np.zeros((H//2,W//2),np.uint8); cv2.circle(m,(x*4,y*4),int(r*4),255,-1 if on else 4,cv2.LINE_AA,3); m=cv2.resize(m,(W,H)).astype(np.float32)/255
         sh=np.clip(cv2.GaussianBlur(m,(0,0),14),0,1)*.45*al; f=f*(1-sh[...,None])+hexb([38,26,14])*sh[...,None]
         col=hexb([60,130,232]) if now else hexb([205,232,245]); f=f*(1-(m*al*(.96 if on else .75))[...,None])+col*(m*al*(.96 if on else .75))[...,None]
-        f=text(f,[str(i+1)],84,[(28,30,46) if False else CREAM if now else ORG],x,y-62,al) if on else text(f,[str(i+1)],84,[CREAM],x,y-62,al*.75)
+        f=text(f,[str(i+1)],84,[CREAM if now else '#4A3626'],x,y-62,al) if on else text(f,[str(i+1)],84,[CREAM],x,y-62,al*.75)
     return f
 def timer(f,t,a,b,x,y,size,al,total=10):
     """a clock that runs down from total:00 while the narrator names the minutes"""

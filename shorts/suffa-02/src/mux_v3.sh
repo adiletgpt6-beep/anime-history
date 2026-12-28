@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # usage: mux_v3.sh silent.mp4 voice.wav|none out.mp4   (constant gain to -16 LUFS + peak limiter, no speed change, no music)
-set -euo pipefail; cd "$(dirname "$0")/.."; M="$1"; V="$2"; O="$3"; T=57.25; BR=3750; P=build/p_$(basename "$O" .mp4)
+set -euo pipefail; cd "$(dirname "$0")/.."; M="$1"; V="$2"; O="$3"; T=${T:-57.25}; BR=${BR:-3750}; P=build/p_$(basename "$O" .mp4)
 ffmpeg -v error -y -i "$M" -c:v libx264 -b:v ${BR}k -pass 1 -passlogfile $P -preset slow -pix_fmt yuv420p -an -f null /dev/null
 X="-c:v libx264 -b:v ${BR}k -pass 2 -passlogfile $P -preset slow -pix_fmt yuv420p -movflags +faststart"
 if [ "$V" = none ]; then ffmpeg -v error -y -i "$M" $X -an "$O"; else
