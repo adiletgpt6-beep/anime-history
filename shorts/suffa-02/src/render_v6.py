@@ -9,13 +9,20 @@ from render_nur import W,H,FPS,ss,win,zoom,text,CREAM,ORG
 S.N.G=ROOT+'/gen/v6'; clip=S.clip; dots=S.dots
 Q=json.load(open(ROOT+'/config/cues_v6.json')); T_END=Q['end']; FR=round(T_END*FPS); _,C2,C3,C4,C5,C6,C7,C8=[c-.04 for c in Q['cut']]; C2b=Q['others']-.12
 hexb=lambda *c:np.array(c,np.float32)
-def slow(n,u,last):
-    """clip at any speed, neighbouring frames blended so slow motion stays smooth"""
-    u=min(max(u,0),last); k=u*24; i=math.floor(k); a=k-i; f=clip(n,i/24).astype(np.float32); return f if a<.02 else f*(1-a)+clip(n,min(last,(i+1)/24)).astype(np.float32)*a
+def slow(n,u,last,mix=True):
+    """clip at any speed; neighbouring frames are blended in slow motion unless something small moves fast (it would leave a double image)"""
+    u=min(max(u,0),last); k=u*24 if mix else round(u*24); i=math.floor(k); a=k-i; f=clip(n,i/24).astype(np.float32); return f if a<.02 else f*(1-a)+clip(n,min(last,(i+1)/24)).astype(np.float32)*a
 def push(im,cx,cy,z): f,_=zoom(np.clip(im,0,255).astype(np.uint8),cx,cy,z); return f.astype(np.float32)
 def still(n,_i={}):
     if n not in _i: im=cv2.imread(f'{ROOT}/gen/v6/{n}.png'); hh=int(im.shape[1]*16/9); hh=min(hh,im.shape[0]); w=int(hh*9/16); y=(im.shape[0]-hh)//2; x=(im.shape[1]-w)//2; _i[n]=cv2.resize(im[y:y+hh,x:x+w],(W,H),interpolation=cv2.INTER_AREA)
     return _i[n]
+def halo(f,L):
+    """soft round lights: x, y, radius, strength, colour"""
+    ov=np.zeros((H//4,W//4,3),np.float32)
+    for x,y,rad,a,c in L:
+        rq=rad/4; x0,x1=max(0,int(x/4-3*rq)),min(W//4,int(x/4+3*rq)+1); y0,y1=max(0,int(y/4-3*rq)),min(H//4,int(y/4+3*rq)+1)
+        if x1>x0 and y1>y0: yy,xx=np.mgrid[y0:y1,x0:x1].astype(np.float32); ov[y0:y1,x0:x1]+=(np.exp(-((xx-x/4)**2+(yy-y/4)**2)/rq**2)*a)[...,None]*hexb(*c)
+    return f+cv2.resize(ov,(W,H))
 def clock(m,s=0): return f'{m}:{s:02d}'
 def run(total,a,b,t): s=int(round(total*60*(1-ss(a,b,t)))); return clock(s//60,s%60)
 def shade(f,y,h,al):
@@ -24,11 +31,11 @@ def shade(f,y,h,al):
     g=np.exp(-((np.arange(H)-y)/h)**2).astype(np.float32)[:,None,None]*al; return f*(1-g)+hexb(38,26,14)*g
 # ---------- 1 question ----------
 def s1(t):
-    f=push(slow('a',t*.70,4.95),560,1130,1.02+.10*ss(0,C2,t))
-    f=text(f,['30:00'],150,[CREAM],290,330,win(t,Q['h1']-.05,C2+.1,.3)); return text(f,['3 × 10:00'],104,[ORG],740,900,win(t,Q['h2']-.05,C2+.1,.3))
+    f=push(slow('a',t*.50,4.95),540,1130,1+.03*ss(0,C2,t))
+    f=text(f,['30:00'],150,[CREAM],290,205,win(t,Q['h1']-.05,C2+.1,.3)); return text(f,['3 × 10:00'],104,[ORG],740,900,win(t,Q['h2']-.05,C2+.1,.3))
 # ---------- 2 experiment ----------
 def s2(t):
-    f=push(slow('b',(t-C2)*.72+.05,3.95),560,1080,1+.05*ss(C2,C2b,t)); a=win(t,Q['w20']-.05,Q['one']-.05,.25); f=text(f,['20'],260,[CREAM],540,300,a)
+    f=push(slow('b',(t-C2)*.72+.05,3.95,False),560,1080,1+.05*ss(C2,C2b,t)); a=win(t,Q['w20']-.05,Q['one']-.05,.25); f=text(f,['20'],260,[CREAM],540,300,a)
     return text(f,[run(30,Q['r1'][0],Q['r1'][1],t)],190,[CREAM],540,330,win(t,Q['one']+.1,C2b+.1,.3))
 def days(f,xs,y,r,cur,al,t,t0):
     if al<=.004: return f
@@ -38,7 +45,7 @@ def days(f,xs,y,r,cur,al,t,t0):
         f=text(f,[str(i+1)],int(r*1.2),[CREAM],x,y-r*.90,al*(1 if on else .75))
     return f
 def s2b(t):
-    D=Q['d3']; f=push(slow('c',(t-C2b)*.95+.05,3.95),560,1000,1+.05*ss(C2b,C3,t)); al=win(t,C2b+.1,C3+.05,.25); f=shade(f,300,260,.42*al)
+    D=Q['d3']; f=push(slow('c',t-C2b+.05,3.95,False),560,1000,1+.05*ss(C2b,C3,t)); al=win(t,C2b+.1,C3+.05,.25); f=shade(f,300,260,.30*al)
     k=sum(t>=x for x in D); n=max(0,k-1); f=days(f,(340,540,740),215,66,k,al,t,D)       # every day has its own short session
     return text(f,[run(10,D[n],D[n]+.55,t) if k else '10:00'],150,[CREAM],540,330,al)
 # ---------- 3-4 what is left in memory ----------
@@ -119,18 +126,19 @@ def along(u):
     d=np.r_[0,np.cumsum(np.hypot(*np.diff(PTS,axis=0).T))]; d/=d[-1]; return np.interp(u,d,PTS[:,0]),np.interp(u,d,PTS[:,1])
 def s5(t):
     f=slow('e',(t-C5)%4.95,4.95); g=f/255; warm=np.clip((g[...,2]-g[...,0])*2.6+.12,0,1); warm=cv2.GaussianBlur(cv2.resize(warm,(W//4,H//4),interpolation=cv2.INTER_AREA),(0,0),2.2); warm=cv2.resize(np.clip(warm*1.5,0,1),(W,H))
-    F0,F1=Q['forget']; p=1-.86*ss(F0,F1,t); P=[]; full=np.full((H,1),p,np.float32)
+    F0,F1=Q['forget']; p=1-.90*ss(F0,F1-.55,t); P=[]; HL=[]; full=np.full((H,1),p,np.float32)
     for (a,b),lv in zip(Q['walk'],(.62,1.30)):                          # each recall walks the whole path and leaves it brighter
         u=ss(a,b,t)*1.02
         if t>a:
             hx,hy=along(min(1,u)); full=full+(lv-full)*np.clip((YS*H-hy+30)/60,0,1)*min(1,(t-a)/.3) if u<1 else np.full((H,1),lv,np.float32)
             if u<1.0:
-                z=.35+.65*(hy-800)/1120; P+=[(hx,hy,46*z,1.0),(hx,hy,110*z,.55)]
+                z=.35+.65*(hy-800)/1120; HL+=[(hx,hy,34*z,1.3,(200,235,255)),(hx,hy,110*z,.75,(60,150,240))]
                 for q in range(1,16): x,y=along(max(0,u-.012*q)); P.append((x+18*z*math.sin(q*2.1+t*7),y-10*z*math.cos(q*1.7+t*6),(16-q*.7)*z,.8*(1-q/16)))
     k=(warm*full)[...,None]; w=warm[...,None]; dim=f*hexb(.62,.44,.30)*.55+hexb(52,34,20)*.45                      # an overgrown, almost unlit track
     f=f*(1-w)+(dim*w)*(1-np.clip(full,0,1)[...,None])+f*w*np.clip(full,0,1)[...,None]
     ex=np.clip(k-1,0,.4); f=f+ex*hexb(70,150,215)*1.1; bl=cv2.GaussianBlur(cv2.resize((warm*np.clip(full-.55,0,1)).astype(np.float32),(W//8,H//8)),(0,0),7); f=f+cv2.resize(bl,(W,H))[...,None]*hexb(35,115,205)*.8
     if P: f=f+dots(P)
+    if HL: f=halo(f,HL)
     return push(f,560,1150,1.02+.09*ss(C5,C6,t))
 # ---------- 6 Medina ----------
 def s6(t):
@@ -141,21 +149,22 @@ def s6(t):
     if not np.isscalar(ov): f=f+cv2.resize(ov.astype(np.float32),(W,H))[...,None]*hexb(95,170,225)*.8
     return push(f,560,1050,1+.06*ss(C6,C7,t))
 # ---------- 7 little by little ----------
-def s7(t): return push(slow('g',(t-C7+.1)*.63,4.95),545,1250,1.03+.12*ss(C7,C8,t))
+def s7(t): return push(slow('g',(t-C7+.1)*.63,4.95,False),545,1250,1.03+.12*ss(C7,C8,t))
 # ---------- 8 three lights ----------
 LX=(270,545,826); FY=1290
 def s8(t):
-    a,b=still('h0').astype(np.float32),still('h').astype(np.float32); D=Q['lamps']; xx=np.arange(W,dtype=np.float32); f=a.copy(); fl=0
-    w=[np.exp(-(np.abs(xx-x)/150)**4) for x in LX]; n=w[0]+w[1]+w[2]+1e-3; ma=0
-    for i,x in enumerate(LX): ma=ma+(w[i]/n)*ss(D[i],D[i]+.45,t)*(.985+.03*math.sin(t*9+i*2)+.02*math.sin(t*23+i))
-    ma=np.clip(ma,0,1.03)[None,:,None]; f=a*(1-ma)+b*ma; P=[]
+    a,b=still('h0').astype(np.float32),still('h').astype(np.float32); D=Q['lamps']; xx=np.arange(W,dtype=np.float32); 
+    yy=np.arange(H,dtype=np.float32)[:,None]; keep=1.; on=0; low=np.clip((yy-1300)/90,0,1)              # the lit picture appears around each lamp; the sky stays one piece
+    for i,x in enumerate(LX):
+        o=ss(D[i],D[i]+.45,t); on=on+o/3; keep=keep*(1-o*np.exp(-((xx-x)/150)**2-((yy-1370)/200)**2)**.55)
+    ma=np.clip(np.maximum((1-keep)*np.clip((yy-1090)/120,0,1),low*on**2),0,1)[...,None]; f=a*(1-ma)+b*ma; P=[]; HL=[]
     for i,x in enumerate(LX):
         u=t-D[i]
-        if u>0: P.append((x,FY-6,150,.22*min(1,u/.3)*(1+.12*math.sin(t*8+i*2)))); P+=[(x,FY-10,60+160*u,.55*(1-u/.7))] if u<.7 else []
+        if u>0: HL.append((x,FY-6,120+170*max(0,.5-u),.42*min(1,u/.2)*(1+1.2*max(0,1-u/.6)+.07*math.sin(t*8+i*2)+.05*math.sin(t*19+i)),(50,135,225)))
         for q in range(9):
             v=(u-.1*q)%1.9
             if u>.1*q: P.append((x+26*math.sin(q*2.3+v*2.4),FY-30-200*v,3.2,.7*max(0,1-v/1.9)))
-    dawn=ss(D[2],T_END,t); f=f+(np.exp(-((np.arange(H,dtype=np.float32)-1040)/230)**2)[:,None,None]*hexb(70,130,205)*.38*dawn)*(np.arange(H)[:,None,None]<1330); f=f+dots(P) if P else f; f=push(f,545,1150,1.02+.07*ss(C8,T_END,t))
+    dawn=ss(D[2],T_END,t); f=f+(np.exp(-((np.arange(H,dtype=np.float32)-1040)/230)**2)[:,None,None]*hexb(70,130,205)*.38*dawn)*(np.arange(H)[:,None,None]<1330); f=halo(f+dots(P),HL) if P else f; f=push(f,545,1150,1.02+.07*ss(C8,T_END,t))
     f=text(f,['30:00'],190,[CREAM],540,430,win(t,Q['no30'][0],Q['no30'][1],.25))
     for i,x in enumerate(LX): f=text(f,['10:00'],78,[ORG if t<D[i]+.6 else CREAM],540+(x-540)*1.02,1000,ss(D[i],D[i]+.35,t))
     return f
