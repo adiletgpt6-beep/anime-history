@@ -21,7 +21,7 @@ def put(f,p,x,y,al=1,r=0):
 # 1: the big glass lights up on "half an hour", the three small ones one after another on "ten minutes, three days"
 GL=(665,842,1003); X=np.arange(W,dtype=np.float32)
 def s1(t):
-    f=slow('a',t*.50,4.95); a0=Q['small'][0]; D=[a0-.05,Q['small'][1]-.15,Q['small'][2]]; both=ss(Q['same']-.35,Q['same'],t); res=ss(Q['no']-.45,Q['no'],t)
+    f=slow('a',t*.50,4.95); a0=Q['small'][0]; D=[a0,a0+.5,a0+1.0]; both=ss(Q['same']-.35,Q['same'],t); res=ss(Q['no']-.45,Q['no'],t)
     big=1-.62*ss(a0-.15,a0+.25,t)*(1-both); g=np.exp(-(np.maximum(0,X-470)/70)**2)*big; tot=.30+0*X
     for x,d in zip(GL,D): tot=np.maximum(tot,np.exp(-(np.abs(X-x)/82)**4)*(.30+.70*ss(d,d+.3,t)*1.0))
     m=np.where(X<540,np.maximum(g,.30*(X>400)),np.maximum(g,tot)); m=cv2.GaussianBlur(m[None].astype(np.float32),(0,0),14)[0]; m=m*(1-both)+both; f=f*m[None,:,None]
