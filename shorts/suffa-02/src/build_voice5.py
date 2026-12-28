@@ -40,6 +40,15 @@ for n,i in enumerate(pts):
     if p<0: x,m=x[-p:],m[-p:]; p=0
     voice[p:p+len(x)]+=x*m; mask[p:p+len(x)]=np.maximum(mask[p:p+len(x)],m); O+=[[w[0],round(w[1]+shift,3),round(w[2]+shift,3)] for w in W[i:j]]
     print(W[i][0],'join at',round(c0+shift,2),'quiet gap',[round(v,2) for v in g0],'pause',round(O[-(j-i)][1]-O[-(j-i)-1][2],2) if i else '')
-out=voice+tone*(1-mask); fo=int(.5*SR); out[-fo:]*=np.linspace(1,0,fo); print('room tone dB',round(float(20*np.log10(np.sqrt((tone**2).mean())+1e-9)),1),'ends',O[-1])
+out=voice+tone*(1-mask)
+# soft constant "air" under everything (about -66 dB) so pauses and phrases share one background
+wn=np.random.default_rng(9).normal(0,1,len(out)); X=np.fft.rfft(wn); fr=np.fft.rfftfreq(len(out),1/SR); X*=1/np.sqrt(np.maximum(fr,60))*(fr<6000)*(fr>40); air=np.fft.irfft(X,len(out)); out=out+(air/np.sqrt((air**2).mean())*10**(-66/20)).astype(np.float32)
+# isolated short ticks inside pauses (mouth clicks) are faded out
+k=int(.005*SR); e=np.array([np.abs(out[i:i+k]).max() for i in range(0,len(out)-k,k)]); sp_=np.ones(len(e),bool)
+for q in O: sp_[int((q[1]-.06)*200):int((q[2]+.10)*200)]=False
+bad=np.where(sp_&(e>10**(-50/20)))[0]; print('ticks in pauses (s):',sorted({round(b*.005,2) for b in bad})[:40])
+for b in bad:
+    x0,x1=max(0,b*k-k),min(len(out),(b+2)*k); out[x0:x1]*=1-.92*np.hanning(x1-x0)
+fo=int(.5*SR); out[-fo:]*=np.linspace(1,0,fo); print('room tone dB',round(float(20*np.log10(np.sqrt((tone**2).mean())+1e-9)),1),'ends',O[-1])
 json.dump({'cut':CUT,'end':T,'words':O},open(f'config/words_v5_{L}.json','w'),ensure_ascii=False)
 os.makedirs('build',exist_ok=True); sp.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-c:a','pcm_f32le',f'build/voice5_{L}.wav'],input=out.astype(np.float32).tobytes(),check=True)
