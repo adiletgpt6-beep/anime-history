@@ -167,7 +167,7 @@ def have(t,a,b):
     s=S['have']; u=ss(-.1,1.5,t); cam=cp(X0-150*(1-u),1385-330*(1-u),420+1060*u); f=grid(desk(cam),cam); return big(vig(f,.42),'4000',330,.5,.5,ss(s+.28,s+.65,t)*(1-ss(b-.15,b+.1,t)))
 def many(t,a,b):
     s=S['many']; k=ss(a,b+.2,t); n=52*46*k; cam=cp(X0,1385-150*(1-k),1240+150*k); f=fill(grid(desk(cam),cam),cam,n); y=GY+n/52*CE; return vig(put_hand(f,cam,(X0+470*math.sin(t*17),y),lift=.0,sc=.55),.42)
-def n80(f,t,a,b): return big(f,'80',340,.5,.115,ss(S['eighty']+.05,S['eighty']+.4,t))
+def n80(f,t,a,b): return big(f,'80',340,.5,.137,ss(S['eighty']+.05,S['eighty']+.4,t))
 def mult(t,a,b):
     s=S['eighty']+1.75; cam=cp(X0,1300,1290-80*li(a,b,t)); f=desk(cam); k1,k2,k3,k4=li(a,a+.32,t),li(a+.42,a+.8,t),li(a+.9,a+1.05,t),li(a+1.15,a+1.95,t); f=pnum(f,cam,'80',330,X0+60,820,k1); f=pnum(f,cam,'× 52',330,X0-30,1200,k2); f=pw(f,[part(wob((X0-400,1420),(X0+400,1416),n=20,a=2,seed=95),k3)[0]],cam,12) if k3>0 else f; f=pnum(f,cam,'4160',380,X0,1670,k4); w=nmask('4160',380).shape[1]
     tip=wr(k1,X0-120,X0+240,820) if k1<1 else wr(k2,X0-370,X0+300,1200) if k2<1 else (X0-400+800*k3,1418) if k3<1 else wr(k4,X0-w/2,X0+w/2,1670); return vig(put_hand(f,cam,tip,lift=1.5*ss(a+2.0,a+2.4,t),sc=.6),.38)
