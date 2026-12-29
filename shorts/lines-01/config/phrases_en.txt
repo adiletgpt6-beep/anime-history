@@ -1,0 +1,40 @@
+1 life This is your whole life.
+1 one One square, and one line.
+1 cent Fourteen centuries ago, the Prophet, peace be upon him, drew this for people.
+1 span The square is the span of a life.
+1 round It surrounds a person on every side.
+1 line The line inside is you.
+1 ticks The small strokes beside it are troubles.
+1 hit If one misses you, another will strike.
+1 look Now look where the line has gone.
+1 edge Beyond the edge.
+1 hope These are hopes.
+1 longer They are longer than life.
+1 later What are you putting off for later?
+1 move Move it inside the square.
+1 today Today.
+2 late You will be late.
+2 even Even if you prepare for the worst.
+2 stud Thirty-seven students were writing a thesis.
+2 ask They were asked: when will you finish?
+2 n34 In thirty-four days, they answered.
+2 bad And if everything goes wrong?
+2 n49 In forty-nine.
+2 n55 It took fifty-five.
+2 worse Reality turned out worse than their darkest forecast.
+2 fall This is the planning fallacy.
+2 forget We forget the troubles that fall on the line from the sides.
+2 half Add half to your deadline.
+2 what What will you recalculate right now?
+3 have You have four thousand boxes.
+3 many How many are already filled?
+3 eighty Eighty years of life is a little over four thousand weeks.
+3 page They fit on a single page.
+3 sq Draw a square.
+3 write Inside, write one thing you keep putting off.
+3 date Next to it, a date.
+3 not Not "someday," but a day and a month.
+3 tea Hang the page where you make your tea.
+3 week In a week, look at it again.
+3 still Is it still inside the square
+3 again or has it escaped past the edge again?
