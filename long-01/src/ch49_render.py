@@ -388,10 +388,11 @@ SH=[(plot3,0,0),(a1,168.85,1.15),(K('storm',(.5,.5,.94),(.5,.55,.70)),s_('a2',-.
 (P('med',(.5,.5,.97),(.5,.54,.76)),s_('g1',-.6),1.0),(g1b,s_('g1',2.6),.45),(K('medempty',(.5,.5,.95),(.5,.54,.84)),s_('g2',-.25),.55),(g3,s_('g3',-.2),.45),(g4,s_('g4',-.2),.35),(g5,s_('g5',-.2),.35),(g7,s_('g7',-.2),.4),(K('calling',(.5,.5,.95),(.60,.42,.74)),s_('g8',-.25),.45),(K('calling',(.66,.40,.52),(.66,.36,.44),off=1.2),s_('g9',-.12),.3),(K('typing',(.5,.5,.95),(.50,.48,.80)),s_('g10',-.2),.4),(K('typing',(.52,.48,.80),(.52,.48,.78),off=1.6,fx=g11),s_('g11',-.12),.25),(g13,s_('g12',-.15),.35),(g14,s_('g14',-.2),.45),
 (K('sunrise',(.5,.5,.95),(.5,.46,.76)),s_('g15',-.3),.6),(K('ship',(.5,.5,.93),(.52,.50,.76)),s_('g16',-.25),.6),(K('hole',(.5,.5,.93),(.58,.50,.78)),s_('g17',-.12),.2)]
 ST_=[x[1] for x in SH]; assert ST_==sorted(ST_),[ST_[i] for i in range(1,len(ST_)) if ST_[i]<ST_[i-1]]
+THR={i for i,x in enumerate(SH) if any(abs(x[1]-S[k]-d)<1e-6 for k,d in (('a7',-.3),('b18',-.3),('d2',-.2),('d3',-.2),('g1',-.6)))}; assert len(THR)==5
 def shot(i,t): fn,a,_=SH[i]; b=SH[i+1][1] if i+1<len(SH) else T; return fn(t,a,b)
 def frame(t):
     i=[k for k,x in enumerate(SH) if t>=x[1]-1e-6][-1]; f=shot(i,t); a,x=SH[i][1:]
-    if x and t<a+x: u=ss(a,a+x,t); f=shot(i-1,t)*(1-u)+f*u
+    if x and t<a+x: u=ss(a,a+x,t); f=R2.through(shot(i-1,t),f,li(a,a+x,t)) if i in THR else shot(i-1,t)*(1-u)+f*u
     return np.clip(f*(1-ss(T-1.5,T-.15,t)),0,255).astype(np.uint8)
 if __name__=='__main__':
     if sys.argv[1]=='--stills':

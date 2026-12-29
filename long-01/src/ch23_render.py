@@ -190,11 +190,14 @@ SH=[(aerial,0,0),(town,42.9,1.1),(heat,S['heat']-.1,.18),(shade,S['shade']-.1,.3
 (inner,S['inner']-.35,.6),(human,S['human']-.15,.35),(you,S['you']-.15,.25),(term,S['term']-.2,.4),(hadith,S['hadith']-.25,.45),(around,S['hadith']+1.9,.35),(form,S['form']-.2,.4),(roadn,S['road']-.1,.25),(frame_,S['frame']-.1,.15),(sides,S['sides']-.1,.2),(old,S['old']-.25,.4),(near,S['near']-.2,.35),
 (count,S['count']-.3,.5),(eighty,S['eighty']-.1,.25),(good,S['good']-.15,.3),(weeks,S['weeks']-.12,.3),(mult,S['times']-.1,.25),(only,S['only']-.2,.3),(cell,S['cell']-.1,.3),(sheet,S['sheet']-.1,0),(thirty,S['thirty']-.25,.35),(lived,S['thirty']+1.35,.25),(noerase,S['noerase']-.1,.25),(scary,S['scary']-.25,.3),(wait,S['wait']-.15,.35),(notfear,S['notfear']-.12,.3),(size,S['size']-.1,.3),
 (arch,S['arch']-.35,.55),(begin,S['begin']-.12,.3),(fog,S['fog']-.25,.4),(plot,S['appear']-.2,.4)]
+def through(f0,f1,u):
+    """the light is never laid over a person: the old picture goes out into plain warm light, then the new one comes"""
+    c=np.zeros_like(f1)+C(198,220,234); return f0*(1-ss(0,.5,u))+c*ss(0,.5,u) if u<.5 else c*(1-ss(.5,1,u))+f1*ss(.5,1,u)
 def frame(t):
     i=[k for k,(fn,a,x) in enumerate(SH) if t>=a-1e-6][-1]; fn,a,x=SH[i]; f=fn(t)
     if fn is aerial: f=zoom(f,1+.03*ss(41.2,44.2,t))
     if x and t<a+x:
-        g=SH[i-1][0](t); g=zoom(g,1+.03*ss(41.2,44.2,t)) if SH[i-1][0] is aerial else g; u=ss(a,a+x,t); f=g*(1-u)+f*u
+        g=SH[i-1][0](t); g=zoom(g,1+.03*ss(41.2,44.2,t)) if SH[i-1][0] is aerial else g; f=through(g,f,li(a,a+x,t)) if fn in (speech,hadith,around) else g*(1-ss(a,a+x,t))+f*ss(a,a+x,t)
     return np.clip(f*(1-ss(T-.9,T-.05,t)),0,255).astype(np.uint8)
 if __name__=='__main__':
     if sys.argv[1]=='--stills':
