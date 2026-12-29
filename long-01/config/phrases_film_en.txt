@@ -1,0 +1,230 @@
+13 A.take Take a pencil.
+13 A.square Draw a square.
+13 A.line Now draw a line from its middle, outwards.
+13 A.far Far beyond the edge.
+13 A.congrat Congratulations.
+13 A.life You have just drawn your entire life.
+13 A.scary And in it, there is one frightening detail.
+13 A.age It is fourteen centuries old.
+13 A.shown The Prophet Muhammad, peace be upon him, showed it.
+13 A.noboard With no board,
+13 A.nopaper no paper,
+13 A.noword and not one extra word.
+13 A.today Today, we'll read this drawing
+13 A.byline line by line.
+13 A.science Then we'll test it with science.
+13 A.you And in the end, you'll see where you stand on it.
+13 B.medina Picture Medina in the seventh century.
+13 B.heat The heat.
+13 B.shade Palm shade.
+13 B.sit People sit on the ground.
+13 B.topic Before them, a subject no one likes.
+13 B.howlong How long we'll live.
+13 B.manage What we'll finish.
+13 B.lose And what we'll lose.
+13 B.speech He could have begun a long speech.
+13 B.draw Instead, he began to draw.
+13 B.square First, a square appeared.
+13 B.even Even, closed on every side.
+13 B.line Then a line ran through its middle.
+13 B.edge It reached the edge.
+13 B.nostop And didn't stop.
+13 B.out It went out, and kept on going.
+13 B.ticks Then, from the sides, small strokes touched this line.
+13 B.one One,
+13 B.two two,
+13 B.three three.
+13 B.all Done.
+13 B.done It is finished.
+13 B.pause Pause the video for five seconds, and try to read it yourself.
+13 B.inner First, the line inside.
+13 B.human This is a person.
+13 B.you This is you.
+13 B.term The square is your time.
+13 B.hadith The hadith is precise: it surrounds a person on every side.
+13 B.form Notice the shape.
+13 B.road Not a road with a distant end.
+13 B.frame It is a frame.
+13 B.sides It's ahead and behind, on the right and on the left.
+13 B.old We like to think the end is far away, in old age.
+13 B.near But here, it is close to every point of the line.
+13 B.count Let's count.
+13 B.eighty Take eighty years.
+13 B.good That is a good, long life.
+13 B.weeks A year is fifty-two weeks.
+13 B.times Multiply.
+13 B.result We get a little over four thousand weeks.
+13 B.only Only four thousand.
+13 B.cell If you draw every week as a small box,
+13 B.sheet a whole life fits on a single page.
+13 B.thirty At thirty, you've already filled fifteen hundred boxes.
+13 B.noerase And in a pencil that can't be erased.
+13 B.scary Frightening?
+13 B.wait Wait.
+13 B.notfear The square isn't there to scare.
+13 B.size It's there to show you the page's size.
+13 B.arch An architect doesn't cry over the size of a plot.
+13 B.begin He finally starts to design.
+13 B.fog Without borders, you can't build.
+13 B.appear Once they appear,
+13 B.metre every metre gains a value.
+45 a1 Now, the small lines on the sides.
+45 a2 Life's troubles.
+45 a3 Illness.
+45 a4 A quarrel.
+45 a5 A lost job.
+45 a6 A phone call at midnight.
+45 a7 And then the hadith has a striking phrase.
+45 a8 Its meaning is this: if one misses, another will strike.
+45 a9 No one promised a blank page.
+45 a10 Every drawing has strokes.
+45 a11 For the rich and the poor.
+45 a12 For the child and the old.
+45 a13 Imagine a man: his car broke down, his son fell ill, his order was cancelled.
+45 a14 All in one week.
+45 a15 He thinks:
+45 a16 "Why me?"
+45 a17 The drawing answers: not just you.
+45 a18 That's how it works.
+45 a19 Any line.
+45 a20 And this matters.
+45 a21 The strokes touch the line. But they do not break it.
+45 a22 Look once more.
+45 a23 The line runs past all these blows, and goes on.
+45 a24 Here, trouble is part of the path.
+45 a25 Not the end of it.
+45 a26 Remember your hardest day, five years ago.
+45 a27 Back then, it felt final.
+45 a28 Today, it's a small stroke, far behind you.
+45 a29 You moved on.
+45 a30 And one subtle thing.
+45 a31 The strokes are many. The line is one.
+45 a32 We often stare at the blows, and forget the line itself.
+45 a33 Where is it going?
+45 b1 And now, that frightening detail.
+45 b2 The part that went outside the square.
+45 b3 These are our hopes.
+45 b4 Everything we'll do later.
+45 b5 Later, I'll study.
+45 b6 Later, I'll make up with my brother. Later, I'll see Mum.
+45 b7 Later, I'll live.
+45 b8 And "later" is beyond the page.
+45 b9 Where the boxes end.
+45 b10 Notice: he didn't erase it.
+45 b11 He didn't say, "Don't dream."
+45 b12 He simply showed where it is.
+45 b13 A man builds a house he may never live in.
+45 b14 Plants a tree whose fruit he won't see.
+45 b15 A dream is always longer than life.
+45 b16 One question remains.
+45 b17 What have you placed beyond the edge that belongs inside?
+45 b18 He gave another example of this.
+45 b19 He threw two stones:
+45 b20 one near, the other far.
+45 b21 The far one, he called hope.
+45 b22 The near one, the hour of death.
+45 b23 A man watches the far stone.
+45 b24 Walks, not looking down.
+45 b25 And stumbles over the near one.
+67 c1 Why do we see the border so poorly?
+67 c2 In nineteen ninety-four,
+67 c3 three psychologists tested this on students.
+67 c4 Thirty-seven people were writing a thesis.
+67 c5 The question: when will you finish?
+67 c6 On average:
+67 c7 in thirty-four days.
+67 c8 It took fifty-five.
+67 c9 But that's not the best part.
+67 c10 They were asked for the worst case.
+67 c11 If everything went wrong.
+67 c12 They said: forty-nine days.
+67 c13 You see?
+67 c14 Reality turned out worse than their darkest forecast.
+67 c15 It's called the planning fallacy.
+67 c16 We know we were late last time.
+67 c17 And still we believe: this time, we'll make it.
+67 c18 The line leaves the square again.
+67 c19 Every time.
+67 c20 For all of us.
+67 c21 Remember the repairs due by summer.
+67 c22 Or the book you'd finish in a week.
+67 c23 It's still there, a bookmark on page twenty.
+67 c24 We plan as if the strokes did not exist.
+67 c25 As if no one will fall ill, nothing will break, no one will call.
+67 c26 We draw the line, and forget everything that hits it from the sides.
+67 c27 Science isn't proving the hadith.
+67 c28 That is about life and death, not theses.
+67 c29 But science measured the same habit:
+67 c30 drawing ourselves more time than we have.
+67 d1 One question left.
+67 d2 Why a drawing, not a sermon?
+67 d3 In twenty sixteen, at the University of Waterloo, people got a list of simple words.
+67 d4 Some, they had to write.
+67 d5 Others, to draw.
+67 d6 Then, a surprise memory test.
+67 d7 What was drawn was remembered far better.
+67 d8 Drawing uses three at once:
+67 d9 the hand, the eye, the mind.
+67 d10 A word can slip past you.
+67 d11 But a line, you have to draw.
+67 d12 Test yourself.
+67 d13 Minutes have passed.
+67 d14 Recall every word?
+67 d15 Hardly.
+67 d16 One more thing.
+67 d17 A finished picture answers at once.
+67 d18 But a drawing that grows as you watch makes you wait:
+67 d19 what comes next?
+67 d20 While a person waits, he thinks.
+67 d21 Each new line is a small answer to a question already in his mind.
+67 d22 And the square, with that line?
+67 d23 You remember.
+67 d24 And tomorrow, you likely will too.
+67 d25 That's the power of a drawing.
+67 d26 It remains when the voice has gone silent.
+89 e1 And now, the main part.
+89 e2 Take the pencil again.
+89 e3 Draw your own square.
+89 e4 Draw a line inside it.
+89 e5 This is today, and you are still inside.
+89 e6 On the side, add one stroke.
+89 e7 One trouble that hit you, but didn't stop you.
+89 e8 Give it a name.
+89 e9 Now look beyond the edge.
+89 e10 Write three things there that you keep putting off.
+89 e11 Choose one.
+89 e12 Only one.
+89 e13 The one you would regret the most.
+89 e14 And move it inside.
+89 e15 Cross it out there, and write it inside the square.
+89 e16 Next to it, put a date.
+89 e17 Not "someday."
+89 e18 A day and a month.
+89 f1 Maybe it's a call.
+89 f2 It takes four minutes.
+89 f3 You have put it off for four years.
+89 f4 Maybe it's the word "sorry."
+89 f5 It weighs nothing.
+89 f6 Yet somehow, that's what we leave beyond the edge most often.
+89 f7 Or maybe, it is you yourself.
+89 f8 Sleep you've missed for a month.
+89 f9 The doctor you've put off for two years.
+89 f10 A walk with a child who still wants to walk.
+89 f11 They won't always want to.
+89 g1 Fourteen centuries ago, before people's eyes, a few lines appeared.
+89 g2 Those who saw them are gone.
+89 g3 Their squares have closed.
+89 g4 But the drawing has reached you.
+89 g5 It doesn't scare.
+89 g6 It asks.
+89 g7 If the page is not endless, what will you draw on it today?
+89 g8 Do the thing you moved inside.
+89 g9 Today.
+89 g10 Then come back, and leave one word in the comments:
+89 g11 "moved."
+89 g12 No need to say what it was.
+89 g13 Just one word.
+89 g14 I want to see how many lines came back into their square today.
+89 g15 Subscribe to "Islam and Science."
+89 g16 Next story: a sinking ship. But not because of a storm.
+89 g17 Its own people are sinking it.

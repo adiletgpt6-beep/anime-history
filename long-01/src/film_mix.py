@@ -6,8 +6,11 @@ def lev(x): k=SR//10; e=np.array([np.sqrt((x[i:i+k]**2).mean()) for i in range(0
 def smooth(x,k):
     c=np.cumsum(np.r_[0,x.astype(np.float64)]); n=len(x); i=np.arange(n); a=np.clip(i-k//2,0,n); b=np.clip(i+k-k//2,0,n); return ((c[b]-c[a])/k).astype(np.float32)
 V=-19; v=np.zeros(N,np.float32)
-for c in ('ch1','ch23','ch49'):
-    x=rd(f'build/{c}_voice_{L}.wav',1)[:,0]; k=SR//10; e=np.array([np.sqrt((x[i:i+k]**2).mean()) for i in range(0,len(x)-k,k)]); a=20*np.log10(np.percentile(e[e>10**(-45/20)],70)); print(c,'voice level',round(a,1)); x=x*10**((V+1.2-a)/20); m=min(N,len(x)); v[:m]+=x[:m]      # both chapters speak equally loud
+W=rd(f'build/film_voice_{L}.wav',1)[:,0] if os.path.exists(f'build/film_voice_{L}.wav') else None      # film_voice.py: one file for the whole film
+JB=[0]+[int((Q[k]-.35)*SR) for k in ('a1','c1','e1')]+[N]      # its recordings: chapters 1-3, 4-5, 6-7, 8-9
+def part(i): y=np.zeros_like(W); y[JB[i]:JB[i+1]]=W[JB[i]:JB[i+1]]; return y
+for c in (range(4) if W is not None else ('ch1','ch23','ch49')):
+    x=part(c) if W is not None else rd(f'build/{c}_voice_{L}.wav',1)[:,0]; k=SR//10; e=np.array([np.sqrt((x[i:i+k]**2).mean()) for i in range(0,len(x)-k,k)]); a=20*np.log10(np.percentile(e[e>10**(-45/20)],70)); print(c,'voice level',round(a,1)); x=x*10**((V+1.2-a)/20); m=min(N,len(x)); v[:m]+=x[:m]      # both chapters speak equally loud
 fx=np.zeros((N,2),np.float32); hm=np.zeros((N,2),np.float32); _r={}
 def add(bus,name,t0,t1,db,off=0,fi=.15,fo=.3):
     if name not in _r: _r[name]=rd(f'{D}/{name}.mp3')
