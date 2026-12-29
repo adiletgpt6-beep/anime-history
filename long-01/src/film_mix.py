@@ -13,7 +13,7 @@ def add(bus,name,t0,t1,db,off=0,fi=.15,fo=.3):
     if name not in _r: _r[name]=rd(f'{D}/{name}.mp3')
     s=_r[name]; n=int((t1-t0)*SR); x=s[int(off*SR):][:n]
     while len(x)<n: k=int(min(.5,len(s)/SR/6)*SR); r=np.linspace(0,1,k)[:,None].astype(np.float32); y=s[int(.3*SR):]; x=np.concatenate([x[:-k],x[-k:]*(1-r)+y[:k]*r,y[k:]])[:n]
-    x=x*10**((db-lev(x))/20); c=10**((db+9)/20); x=np.where(abs(x)>c*.6,np.sign(x)*(c*.6+c*.4*np.tanh((abs(x)-c*.6)/(c*.4))),x); a,b=int(fi*SR)   # knocks and clicks in effects are rounded off,int(fo*SR); x[:a]*=np.linspace(0,1,a)[:,None]**2; x[-b:]*=np.linspace(1,0,b)[:,None]**2; p=int(t0*SR); m=min(len(x),N-p); bus[p:p+m]+=x[:m]
+    x=x*10**((db-lev(x))/20); c=10**((db+9)/20); x=np.where(abs(x)>c*.6,np.sign(x)*(c*.6+c*.4*np.tanh((abs(x)-c*.6)/(c*.4))),x); a,b=int(fi*SR),int(fo*SR); x[:a]*=np.linspace(0,1,a)[:,None]**2; x[-b:]*=np.linspace(1,0,b)[:,None]**2; p=int(t0*SR); m=min(len(x),N-p); bus[p:p+m]+=x[:m]
 # ---- chapter 1 (as approved) ----
 for a,b in ((2.55,3.10),(3.14,3.72),(3.76,4.34),(4.38,4.95),(6.25,8.85)): add(fx,'pencil',a,b,V-9,off=2+a%3,fi=.03,fo=.07)
 add(fx,'whoosh',8.7,12.6,V-10,off=.6,fi=.3,fo=1.2); add(fx,'wind',9.2,11.6,V-14,fi=.3,fo=.4); add(fx,'steps',13.65,15.95,V-13,off=5,fi=.1,fo=.25); add(fx,'rumble',15.6,19.9,V-9,off=2.6,fi=.8,fo=1.2)
