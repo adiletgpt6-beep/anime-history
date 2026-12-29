@@ -1,0 +1,191 @@
+0 s001 The sea is calm.
+0 s002 There is no wind.
+0 s003 There are no rocks around.
+0 s004 But this ship will soon begin to sink.
+1 s005 Do you hear that knocking?
+1 s006 Someone below is chopping at the hull with an axe.
+1 s007 Everyone on board can hear it.
+1 s008 So why is no one going down?
+2 s009 Fourteen centuries ago, this story was told by the Prophet Muhammad, peace be upon him.
+2 s010 He often explained deep things through simple examples: a river, a bee, a tree.
+2 s011 And once, he chose a ship.
+3 s012 Imagine: people board a ship and draw lots for their places.
+3 s013 Some get the upper deck, others the lower.
+3 s014 No one is better, and no one is worse.
+3 s015 It simply fell out that way.
+4 s016 But the water is up above.
+4 s017 When those below want to drink, they must climb the ladder and walk past other people's places.
+4 s018 Once, twice, ten times.
+4 s019 It bothers those above.
+5 s020 And then someone below says: "Let's make a hole in our own part.
+5 s021 The sea is right under our feet.
+5 s022 We'll take the water ourselves, and trouble no one."
+6 s023 Sounds polite, doesn't it?
+6 s024 These people are not evil.
+6 s025 They are simply thirsty.
+6 s026 But they forgot one thing.
+6 s027 The floor is theirs, but the sea beneath it is shared.
+6 s028 And the ship is shared too.
+7 s029 It happens to us as well.
+7 s030 Someone throws rubbish in the river by his house, and people downstream drink from it.
+7 s031 Someone looks at a phone while driving his own car, but the road is shared.
+7 s032 A person says: "It's my own business."
+7 s033 And everyone pays for it.
+8 s034 Maybe a small hole isn't so bad?
+8 s035 Let's do the math.
+9 s036 Say it is small enough to cover with a palm.
+9 s037 Five centimetres.
+9 s038 And say it is two metres below the surface of the sea.
+9 s039 Water will burst in at more than twenty kilometres an hour, like a fast cyclist.
+9 s040 In one minute, almost three full bathtubs will pour into the hold.
+10 s041 Suppose our ship can bear twenty tonnes of extra water.
+10 s042 Then the people have about forty-five minutes.
+10 s043 That seems like plenty.
+11 s044 But the axe keeps knocking.
+11 s045 And now the hole is twice as wide.
+11 s046 How much time do you think is left?
+11 s047 Half?
+12 s048 No.
+12 s049 Draw a small circle, and next to it a circle twice as wide.
+12 s050 By area, four small ones fit into the big one.
+12 s051 So four times more water pours in.
+12 s052 Eleven minutes are left.
+13 s053 Trouble often works the same way.
+13 s054 At first, one palm can cover the hole.
+13 s055 Later, the whole crew cannot.
+14 s056 And don't think a big ship is safe from this.
+14 s057 Everyone knows the Titanic.
+14 s058 For a long time, people believed the iceberg tore one huge wound in its side.
+14 s059 Then scientists studied the wreck on the seabed with sound, and found six narrow slits.
+14 s060 Put together, they make about one square metre.
+14 s061 That is smaller than an ordinary door.
+14 s062 Through such slits and opened seams the water came in, and the giant ship went down.
+15 s063 So it matters not only how big the hole is.
+15 s064 What matters is whether it gets closed in time.
+15 s065 And who can do it in time?
+15 s066 Those above, who hear the knocking.
+16 s067 And here the Prophet, peace be upon him, says the most important thing.
+16 s068 If those above let those below do it, all will perish.
+16 s069 If they hold them back, they will be saved, and save them too.
+17 s070 Listen again: save them too.
+17 s071 The man with the axe is not stopped because he is an enemy.
+17 s072 He is stopped so that he, too, stays alive.
+18 s073 So what is this parable about?
+18 s074 Not about planks, and not about water.
+18 s075 The ship is all of us together.
+18 s076 Some keep the limits that Allah has set.
+18 s077 Others break them.
+18 s078 And a third group sees it, and stays silent.
+18 s079 And if they stay silent, the water will reach even those who did nothing wrong.
+19 s080 This hadith has another version too.
+19 s081 In it, one man takes the axe.
+19 s082 They come to him and ask: "What is wrong with you?"
+19 s083 He answers: "My walking bothered you.
+19 s084 And I need water."
+20 s085 You see?
+20 s086 He had a real reason.
+20 s087 But to learn it, someone had to go down and ask.
+21 s088 It seems so simple: you hear the knocking, you go down.
+21 s089 So why do people stay where they are?
+22 s090 Two scientists in New York decided to test this, more than fifty years ago.
+22 s091 They put a student alone in a room and gave him headphones.
+22 s092 In the headphones, other people were talking.
+22 s093 And suddenly one of them fell ill.
+22 s094 He was choking, and asking for help.
+23 s095 In fact, it was a recording.
+23 s096 But the student did not know that.
+24 s097 If he thought he was the only one listening, he almost always went for help.
+24 s098 Eighty-five people out of a hundred.
+24 s099 But if he thought four others could hear it too, only thirty-one in a hundred went quickly.
+25 s100 Maybe the rest didn't care?
+25 s101 No.
+25 s102 Many had trembling hands.
+25 s103 They were deeply worried.
+25 s104 But each one thought: "Someone has already gone."
+26 s105 And there is your upper deck.
+26 s106 Everyone hears the knocking.
+26 s107 And each one waits for another.
+27 s108 But there is good news as well.
+27 s109 Recently, scientists watched street camera recordings from three countries.
+27 s110 Two hundred and nineteen real quarrels and fights.
+27 s111 And in nine cases out of ten, a passer-by stepped in.
+28 s112 Why is the street different?
+28 s113 Perhaps because people can see each other.
+28 s114 One took a step, and the others understood: I can too.
+28 s115 So the ship does not need a hero.
+28 s116 It needs a first one.
+29 s117 Now imagine a ship that carries the whole world.
+29 s118 It has already happened.
+30 s119 High above us, there is an invisible shield.
+30 s120 It is called the ozone layer, and it protects us from the dangerous rays of the sun.
+30 s121 Half a century ago, two scientists warned: gas from spray cans and refrigerators rises up and destroys this shield.
+31 s122 But everyone was using his own spray can.
+31 s123 In his own home.
+31 s124 Bothering no one.
+31 s125 Familiar words, aren't they?
+32 s126 Eleven years passed, and scientists saw it: above Antarctica, the shield had become very thin.
+32 s127 This place was called the ozone hole.
+32 s128 A hole in our shared ship.
+33 s129 And this time, those above did not stay silent.
+33 s130 Countries came together and agreed to give up this gas, step by step.
+33 s131 Today, it and similar substances have been almost completely phased out.
+33 s132 And the shield is slowly healing.
+33 s133 Scientists expect that over most of the world it will recover by about twenty forty.
+33 s134 And over Antarctica, by about twenty sixty-six.
+34 s135 So even a hole like that can be closed.
+34 s136 If you go down in time.
+34 s137 And if you go down together.
+35 s138 And each of us has a smaller ship.
+35 s139 A family.
+35 s140 A class.
+35 s141 A job.
+35 s142 A neighbourhood.
+36 s143 Here is an ordinary class.
+36 s144 One boy is being teased.
+36 s145 At first it's just a joke, one hurtful word.
+36 s146 A hole the size of a palm.
+36 s147 The whole class sees it.
+36 s148 Some look down, some laugh along.
+36 s149 And each one thinks: let someone else say it.
+36 s150 A month passes, and the boy no longer wants to go to school.
+37 s151 But just one person could have begun.
+37 s152 Come over, sit beside him, and say: "Enough. It hurts him."
+37 s153 After the first voice, a second is easier.
+38 s154 Or an ordinary family.
+38 s155 Grandfather has grown quiet.
+38 s156 He stopped joking, and hardly comes to the table.
+38 s157 Mum noticed.
+38 s158 Dad noticed.
+38 s159 His grandson noticed too.
+38 s160 But each decided that someone had already talked to him.
+38 s161 And he sits alone, waiting for someone to ask.
+39 s162 These things seem small.
+39 s163 But remember the two circles.
+39 s164 Today, one palm covers the hole.
+39 s165 Make it twice as wide, and you will need four.
+40 s166 If you hear knocking there, first go and ask: "What's wrong?"
+40 s167 Maybe someone is hurting, and no one noticed.
+40 s168 Then stop him, calmly and at once, while a palm can still cover the hole.
+40 s169 If it is dangerous, don't go alone.
+40 s170 Call those who know how to help.
+40 s171 And if you are still a child, call an adult.
+41 s172 And think about the water.
+41 s173 This is our own thought, not the words of the hadith.
+41 s174 If a person is left with his thirst, tomorrow he will pick up the axe again.
+42 s175 And if you are the one who needs help, don't shout: "Somebody, help!"
+42 s176 You remember the headphones.
+42 s177 Point at one person: "You, in the blue jacket, call an ambulance!"
+42 s178 Now he knows it means him.
+43 s179 Let's return to our ship.
+43 s180 The sea is just as calm.
+43 s181 Below, the knocking goes on.
+43 s182 Everyone hears.
+43 s183 Everyone waits.
+44 s184 And then one person stands up and walks to the ladder.
+44 s185 Behind him, a second.
+44 s186 Behind him, a third.
+45 s187 The knocking stops.
+46 s188 And on your ship, is anyone knocking?
+46 s189 Write one word: home, school, work, or neighbourhood.
+46 s190 This is "Islam and Science."
+46 s191 See you in the next story.
