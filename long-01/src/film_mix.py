@@ -3,6 +3,8 @@ import sys,os,subprocess as sp,numpy as np
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H); os.chdir(H+'/..'); from ch23_times import S as P,T; L=sys.argv[1]; SR=48000; N=int(round(T*SR)); D=os.environ.get('SND','snd')
 def rd(f,ch=2): return np.frombuffer(sp.run(['ffmpeg','-v','error','-i',f,'-ac',str(ch),'-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,ch).copy()
 def lev(x): k=SR//10; e=np.array([np.sqrt((x[i:i+k]**2).mean()) for i in range(0,max(1,len(x)-k),k)]); return 20*np.log10(np.percentile(e,80)+1e-9)
+def smooth(x,k):
+    c=np.cumsum(np.r_[0,x.astype(np.float64)]); n=len(x); i=np.arange(n); a=np.clip(i-k//2,0,n); b=np.clip(i+k-k//2,0,n); return ((c[b]-c[a])/k).astype(np.float32)
 V=-19; v=np.zeros(N,np.float32)
 for c in ('ch1','ch23'):
     x=rd(f'build/{c}_voice_{L}.wav',1)[:,0]; k=SR//10; e=np.array([np.sqrt((x[i:i+k]**2).mean()) for i in range(0,len(x)-k,k)]); a=20*np.log10(np.percentile(e[e>10**(-45/20)],70)); print(c,'voice level',round(a,1)); x=x*10**((V+1.2-a)/20); m=min(N,len(x)); v[:m]+=x[:m]      # both chapters speak equally loud
@@ -34,10 +36,10 @@ add(fx,'whoosh',P['only']-.1,P['only']+2.2,V-13,off=.6,fi=.5,fo=.8); add(fx,'pen
 add(fx,'birds',P['wait'],P['notfear']+.2,V-15,off=12,fi=.4,fo=.5); add(fx,'pencil',P['size']+1.45,P['size']+2.35,V-14,off=1,fi=.1,fo=.2); add(fx,'birds',P['arch']-.6,P['fog']-.1,V-13,off=8,fi=.7,fo=.6); add(fx,'pencil',P['begin']+.2,P['begin']+2.2,V-11,off=3,fi=.05,fo=.2); add(fx,'wind',P['fog']-.4,P['appear']+.5,V-12,off=9,fi=.5,fo=.8); add(fx,'birds',P['appear']+.1,T,V-12,off=1,fi=.9,fo=1.8); add(fx,'soil',P['metre'],P['metre']+2.0,V-13,off=2,fi=.1,fo=.6)
 for i in range(4): add(fx,'pencil',P['form']+.2+i*.375,P['form']+.55+i*.375,V-15,off=1+i,fi=.03,fo=.06)
 # ---- a very quiet air tone under everything: no dead silence between phrases ----
-w=rd(f'{D}/wind.mp3'); F=np.fft.rfft(w,axis=0); fr=np.fft.rfftfreq(len(w),1/SR)[:,None]; w=np.fft.irfft(F/np.sqrt(1+(fr/420)**4)*(fr>60),len(w),axis=0).astype(np.float32); k=SR//4; e=np.convolve((w**2).mean(1),np.ones(k)/k,'same')**.5; w=w/np.maximum(e,np.percentile(e,20))[:,None]*10**((V-23)/20); _r['air']=w; add(fx,'air',0,T,V-23,off=1,fi=.4,fo=1.5)
+w=rd(f'{D}/wind.mp3'); F=np.fft.rfft(w,axis=0); fr=np.fft.rfftfreq(len(w),1/SR)[:,None]; w=np.fft.irfft(F/np.sqrt(1+(fr/420)**4)*(fr>60),len(w),axis=0).astype(np.float32); k=SR//4; e=smooth((w**2).mean(1),k)**.5; w=w/np.maximum(e,np.percentile(e,20))[:,None]*10**((V-23)/20); _r['air']=w; add(fx,'air',0,T,V-23,off=1,fi=.4,fo=1.5)
 # ---- humming ----
 G=V-10
 add(hm,'hum',0,22.3,G,off=2.2,fi=2.0,fo=1.8); add(hm,'hum',31.0,P['speech']+.2,G,off=5.5,fi=2.0,fo=2.0); add(hm,'hum2',P['pause']-.8,P['hadith']+.2,G,off=1.5,fi=1.8,fo=1.6); add(hm,'hum',P['form']-.3,P['count']+.6,G,off=3.0,fi=1.6,fo=1.8); add(hm,'hum2',P['count']-1.0,P['noerase']+.3,G-1,off=1.5,fi=1.8,fo=1.6); add(hm,'hum2',P['wait']-.4,T,G+.5,off=3.0,fi=1.8,fo=2.2)
-e=np.sqrt(np.convolve(v**2,np.ones(4800)/4800,'same')); act=np.convolve((e>10**(-42/20)).astype(np.float32),np.hanning(24000)/np.hanning(24000).sum(),'same')[:N,None]; fx*=1-.28*act; hm*=1-.25*act; v2=v[:,None].repeat(2,1)
+e=np.sqrt(np.maximum(smooth(v**2,4800),0)); act=smooth(smooth((e>10**(-42/20)).astype(np.float32),12000),12000)[:,None]; fx*=1-.28*act; hm*=1-.25*act; v2=v[:,None].repeat(2,1)
 for n,x in (('hum',v2+fx+hm),('nohum',v2+fx)):
     sp.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_f32le',f'build/film_{L}_{n}.wav'],input=x.astype(np.float32).tobytes(),check=True)
