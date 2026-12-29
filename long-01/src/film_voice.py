@@ -25,12 +25,13 @@ for n in c:
         else: e=A[n][int((m-.12)*SR):int((m+.12)*SR)]; h=np.convolve(e**2,np.ones(480)/480,'same'); x=m-.12+int(h.argmin())/SR; p[5]=q[4]=x; g=(x,x)
         cut[q[0]]=g
     z=[g for g in G[n] if g[0]>X[-1][5]-.12]; X[-1][5]=z[0][0] if z else X[-1][5]; z=[g for g in G[n] if g[1]<X[0][4]+.25]; X[0][4]=z[-1][1] if z else X[0][4]
-out=np.zeros(int(T*SR)+1,np.float32); O=[]; end=0; J=[]
+out=np.zeros(int(T*SR)+1,np.float32); O=[]; end=0; J=[]; Y=[0]
 for x,b in enumerate(B):
     k,n,i,j,a,e=b; nx=B[x+1] if x+1<len(B) and B[x+1][1]==n else None; g0=cut.get(k,(max(0,a-.05),a)); g1=cut[nx[0]] if nx else (e,min(len(A[n])/SR,e+.3))
     t=max(S[k],end+min(.13,max(.06,g0[1]-g0[0]))); c0=max((g0[0]+g0[1])/2,a-.12); c1=min((g1[0]+g1[1])/2,e+.16); f0=min(.07,max(.012,a-c0)); f1=min(.09,max(.012,c1-e)); F0,F1=int(f0*SR),int(f1*SR); s0=max(0,int(c0*SR)); s1=min(len(A[n]),int(c1*SR)); y=A[n][s0:s1].copy(); y[:F0]*=np.sin(np.linspace(0,np.pi/2,F0))**2; y[-F1:]*=np.cos(np.linspace(0,np.pi/2,F1))**2
+    if x and B[x-1][1]!=n: Y.append(round((end+t)/2,3))
     d=t-a; p=max(0,int(round((s0/SR+d)*SR))); m=min(len(y),len(out)-p); out[p:p+m]+=y[:m]; O+=[[w[0],round(w[1]+d,2),round(w[2]+d,2)] for w in R[n][i:j]]; end=t+e-a; nxt=S[B[x+1][0]] if x+1<len(B) else T
     J.append((k,round(e-a,2),round(nxt-S[k],2),round(t-S[k],2),round(end-nxt,2)))
 print('phrase, length, place, LAG'); print([q[:4] for q in J if q[3]>.3]); print('largest lag',max(q[3] for q in J),'last word ends',round(end,2),'film',T); print('no real pause at the cut:',[k for k,g in cut.items() if g[1]-g[0]<.02])
-json.dump({'end':T,'words':O},open(f'config/words_film_{L}.json','w'),ensure_ascii=False)
+json.dump({'end':T,'parts':Y+[T],'words':O},open(f'config/words_film_{L}.json','w'),ensure_ascii=False)
 sp.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-c:a','pcm_f32le',f'build/film_voice_{L}.wav'],input=out.tobytes(),check=True)
