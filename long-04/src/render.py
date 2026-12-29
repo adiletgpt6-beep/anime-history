@@ -132,7 +132,7 @@ def streams(t,a,b):
     return pnum(pw(f,[circ(xa,y,r),circ(xb,y,2*r)],cam,10),cam,'4',230,2090,600,ss(a+1.6,a+1.95,t))
 def slits(t,a,b):
     """six narrow slits; the same area gathers into one square"""
-    s=s_(60); D=560.; cam=desk(1376,760,2020-190*li(a,b,t)); f=sheet(cam); u=ss(s+.1,s+1.6,t); L0=1240.; t0=D*D/6/L0; X=(1376,1290,1450,1330,1420,1370); lo=1/L0; 
+    s=s_(60); D=560.; u=ss(s+.1,s+1.6,t); cam=desk(1376,760+95*u,2020-150*li(a,b,t)); f=sheet(cam); L0=1240.; t0=D*D/6/L0; X=(1376,1290,1450,1330,1420,1370); lo=1/L0; 
     for i in range(6):
         k=ss(s_(59,4.15)+i*.17,s_(59,4.40)+i*.17,t)
         if k<=0: continue
