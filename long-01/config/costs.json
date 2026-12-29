@@ -168,5 +168,264 @@
     "credits": 8
    }
   ]
+ },
+ "chapters2_3": {
+  "limits": {
+   "higgsfield": 95
+  },
+  "spent": {
+   "higgsfield": 72.75,
+   "elevenlabs": 1143
+  },
+  "higgsfield": [
+   {
+    "file": "town.png",
+    "job": "909ea311-8c32-4e8d-94e9-f66b162936b9",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "heat.png",
+    "job": "b5da79c7-a9a5-496c-9a3c-90b2abf13b1a",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "shade.png",
+    "job": "3a7b6437-078a-43f0-8e46-9c50cce6fcfd",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "sit.png",
+    "job": "2fa96fd6-d7c8-4e00-bf59-7e0574f2a88c",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "silent.png",
+    "job": "e161cf71-3431-4f20-95f8-3d45b103ed05",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "hands_old_not_used.png",
+    "job": "0a2288a1-68df-46dd-8b87-f0a1b7e30798",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "seed.png",
+    "job": "746ce8fa-4fd2-471e-88ca-05af7c6d9fed",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "lose.png",
+    "job": "1f6fe1d5-b6ae-47be-a51e-70a8f98a3d98",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "nur.png",
+    "job": "2c18f27f-d414-4d3c-9c00-8408d5ad1193",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "watch3_old_not_used.png",
+    "job": "1a01d8cd-5145-4d18-b243-6442a58bc0a0",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "pov.png",
+    "job": "deb87c4c-0b19-46df-afd8-1f3de0d8d1c8",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "within.png",
+    "job": "c5d214a1-7503-4606-998f-195111f56327",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "oldfar.png",
+    "job": "1dbef1f4-fa2a-4c89-9938-4dc33256dab0",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "grand.png",
+    "job": "a6c0fde8-d130-4717-ae65-ccb4bafcd0c0",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "seasons.png",
+    "job": "b9d596c4-e838-4167-83a8-c310bde13f31",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "eraser.png",
+    "job": "3ac314d0-f935-46e0-98c2-7dff5ede73b4",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "dawn.png",
+    "job": "e11c27b3-cd98-4f6c-9587-b7894b1f6deb",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "arch1.png",
+    "job": "3612696f-c744-4808-87e4-760b475b57b8",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "arch2.png",
+    "job": "51d34550-3262-41a0-8c3a-cbdc8989b732",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "fog.png",
+    "job": "76181d02-60e8-4aaf-af4e-78482d983d9f",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "plot.png",
+    "job": "f0fb3134-6653-4dea-8282-da5f89dfe0bb",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "house.png",
+    "job": "b057fd9a-8e1e-413b-b5f4-2834576a89ec",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "hands.png",
+    "job": "70c6f3f5-6bf8-4c02-a159-60eb5ab523f3",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "watch3.png",
+    "job": "9c8ac6aa-d9ce-476d-a428-00d357b1ab20",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "sit.mp4",
+    "job": "4a061d33-1c20-4ac2-b063-c8dc2ac4c16b",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "silent.mp4",
+    "job": "51cb4e17-3092-41ac-9e8a-1438561ec0c3",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "seed.mp4",
+    "job": "3a87f4f9-33df-4437-9973-84b6c9feb631",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "lose.mp4",
+    "job": "e6ca5244-5275-4530-8486-b8cec8988e53",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "grand.mp4",
+    "job": "07133ad9-6acd-4eae-bb11-4055fd8ad197",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "eraser.mp4",
+    "job": "3decfe2c-4282-4386-bb4b-e98a0318f7de",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "dawn.mp4",
+    "job": "10e47c96-1d26-4125-8755-7f336a68e9ab",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "arch1.mp4",
+    "job": "f170dff9-796d-4457-af2d-8b2701a74135",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "arch2.mp4",
+    "job": "142cab08-ca21-4538-a69e-04b42a1536e0",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "fog.mp4",
+    "job": "9d095a27-19ec-4bf1-b7a4-17900cd460e0",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "oldfar.mp4",
+    "job": "5c6c8bc1-0f8a-4bec-9fb6-8912330d4554",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   }
+  ],
+  "elevenlabs": [
+   {
+    "file": "ru2.mp3",
+    "generation": "rytoddR7rLBhgilT95Ou",
+    "model": "eleven_v4 Sergei",
+    "credits": 886
+   },
+   {
+    "file": "hum2.mp3",
+    "generation": "DU8l3cK2SHNyZ1aJHN33",
+    "model": "eleven_music_v2_5 30s",
+    "credits": 225
+   },
+   {
+    "file": "birds.mp3",
+    "generation": "gLUFxCLansYaBrRJGOxO",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8
+   },
+   {
+    "file": "heat.mp3",
+    "generation": "2fHNHvXrZgBIpsy3S9QG",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8
+   },
+   {
+    "file": "soil.mp3",
+    "generation": "Augoty0M7llLsm7kdePt",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8
+   },
+   {
+    "file": "rub.mp3",
+    "generation": "fRgXF9wjStV3176qrF8e",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8
+   }
+  ]
  }
 }
