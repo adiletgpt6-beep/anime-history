@@ -111,7 +111,7 @@ def edge(t,a,b):
     s=S['edge']; cam=cs(X0,Y0-A0-60-150*ss(a,b,t),600-40*li(a,b,t)); f=vig(sand(sandp(cam,t),[*SQ,LN],cam),.3)*.72; v=t-s-.05; f=glow(f,[SQ[1]],cam,16,.9*ss(0,.1,v)*(1-.4*ss(.3,1,v)),**RED); k=.05+.95*ss(s,b+.2,t); f=glow(f,[part(OUT,k*.6)[0]],cam,14,.95); return tipglow(f,part(OUT,k*.6)[1],cam,190,.8)
 def longer(t,a,b):
     """the square stays small below, the line goes on into the sky"""
-    u=ss(a,b,t); f=view('hope',cv((.485,.40,1),'hope'))*.0; sky=vig(view('stars',cv((.55,.40+.06*(1-u),.92),'stars')),.2); f=sky*.92; Q=(W/2,H*.80); s=92-12*u; q=pl((Q[0]-s,Q[1]-s),(Q[0]+s,Q[1]-s),(Q[0]+s,Q[1]+s),(Q[0]-s,Q[1]+s),(Q[0]-s,Q[1]-s)); SCR=(W/2,H/2,W); f=glow(f,[q],SCR,8,.95); k=ss(a+.15,b-.25,t); y=Q[1]-(Q[1]+60)*(.12+.88*k); f=glow(f,[pl(Q,(Q[0],y))],SCR,8,.95); return spot(f,Q[0],y,120,.8,(120,205,255))
+    u=ss(a,b,t); f=vig(view('medempty',cv((.5,.5,1-.03*u),'medempty')),.2)*.92; Q=(W/2,H*.80); s=104-10*u; q=pl((Q[0]-s,Q[1]-s),(Q[0]+s,Q[1]-s),(Q[0]+s,Q[1]+s),(Q[0]-s,Q[1]+s),(Q[0]-s,Q[1]-s)); SCR=(W/2,H/2,W); f=glow(f,[q],SCR,9,.95); k=ss(a+.15,b-.35,t); y=Q[1]-(Q[1]+60)*(.12+.88*k); f=glow(f,[pl(Q,(Q[0],y))],SCR,9,.95); return spot(f,Q[0],y,130,.8,(120,205,255))
 HP=(X0+20,640); HI=(X0,Y0+70)
 def icon(f,cam,n,x,y,s,al=1,col=(44,42,48),w=9): return pw(f,ic(n,x,y,s,4),cam,w,al,col)
 def move(t,a,b):
@@ -119,12 +119,15 @@ def move(t,a,b):
     if 0<k<1: tr=[pl(*[(HP[0]+207*math.sin(math.pi*j)+(HI[0]-HP[0])*j+150*(1-j),HP[1]+(HI[1]-HP[1])*j) for j in np.linspace(max(0,k-.35),k,14)])]; f=glow(f,tr,cam,30,.35,blur=16)
     f=tipglow(f,(x,y),cam,210,.16+.5*(1-abs(2*k-1))); f=icon(f,cam,'home',x,y,92*z); v=t-(s+1.55); f=glow(f,SQ,cam,13,.9*ss(0,.15,v)) if v>0 else f; return vig(f,.36)
 # ================= 1.2 You will be late =================
+def latepan(t,a,b):
+    """from the tail lights of the train to the one who runs after it"""
+    u=1-(1-li(-.1,b+.1,t))**2.4; cam=cv(lerp((.37,.50,.90),(.70,.52,1),u),'late'); f=view('late',cam); d=(1-u)*26; f=cv2.blur(f,(int(d)*2+1,1)) if d>=1 else f; return vig(zoom(f,1.02,3*math.sin(t*19),7*math.sin(t*13)),.22)
 def n37(f,t,a,b): return big(f,'37',430,.5,.21,ss(S['stud'],S['stud']+.35,t))
 BX,BY=600,2060; KY=lambda d:BY-d*24.5                                       # a day is 24.5 px of the sheet, the line grows upwards
 def ruler(cam,t,d,marks,red=0,al=1):
     f=desk(cam); f=pw(f,[wob((BX-150,BY),(BX+150,BY),n=12,a=1.5,seed=90)],cam,9); 
     for n,al_ in marks:
-        if al_>0: y=KY(n); f=pw(f,[part(wob((BX-95,y),(BX+95,y-2),n=10,a=1.5,seed=n),min(1,al_*2))[0]],cam,9); f=pnum(f,cam,str(n),200,BX+330,y,li(.35,1,al_),1,(40,44,190) if n==55 else (46,44,50))
+        if al_>0: y=KY(n); f=pw(f,[part(wob((BX-95,y),(BX+95,y-2),n=10,a=1.5,seed=n),min(1,al_*2))[0]],cam,9); f=pnum(f,cam,str(n),190,BX+330,y+{34:0,49:26,55:-44}[n],li(.35,1,al_),1,(40,44,190) if n==55 else (46,44,50))
     if d>0:
         g=wob((BX,BY),(BX+2,KY(d)),n=max(4,int(d)),a=1.6,seed=33); f=pw(f,[g],cam,13)
         if red>0 and d>49: f=glow(f,[g[g[:,1]<KY(49)+4]],cam,14,red,**RED)
@@ -133,10 +136,10 @@ def rul(t):
     """how many days the line has grown"""
     return 34*ss(S['n34']+.05,S['n34']+1.45,t)+15*ss(S['n49']+.05,S['n49']+.75,t)+6*ss(S['n55']+.35,S['n55']+1.25,t) if t<900 else 55
 def n34(t,a,b): d=rul(t); cam=cp(760,1480-60*li(a,b,t),1330-60*li(a,b,t)); s=S['n34']; f=ruler(cam,t,d,[(34,li(s+1.0,s+1.75,t))]); return vig(put_hand(f,cam,(BX+2,KY(d)) if t<s+1.45 else wr(li(s+1.45,s+1.75,t),BX+230,BX+430,KY(34)),lift=.8*(1-ss(a,s+.05,t))+1.5*ss(s+1.8,s+2.2,t),sc=.58),.38)
-def n49(t,a,b): d=rul(t); s=S['n49']; cam=cp(760,1330-50*li(a,b,t),1250); return vig(put_hand(ruler(cam,t,d,[(34,1),(49,li(s+.5,s+.98,t))]),cam,(BX+2,KY(d)) if t<s+.72 else wr(li(s+.74,s+.98,t),BX+230,BX+430,KY(49)),lift=1.4*ss(s+1.0,s+1.3,t),sc=.58),.38)
+def n49(t,a,b): d=rul(t); s=S['n49']; cam=cp(760,1330-50*li(a,b,t),1250); return vig(put_hand(ruler(cam,t,d,[(34,1),(49,li(s+.5,s+.98,t))]),cam,(BX+2,KY(d)) if t<s+.72 else wr(li(s+.74,s+.98,t),BX+230,BX+430,KY(49)+26),lift=1.4*ss(s+1.0,s+1.3,t),sc=.58),.38)
 def n55(t,a,b): d=rul(t); s=S['n55']; v=t-(s+1.0); cam=cp(760,1130-70*ss(a,b,t),1130-120*ss(a,b,t)); f=vig(ruler(cam,t,d,[(34,1),(49,1),(55,li(s+.75,s+1.15,t))],red=ss(s+.4,s+.7,t)),.42); f=tipglow(f,(BX+2,KY(d)),cam,170,.5*ss(s+.3,s+.6,t)); return shake(f,v)
 def gap(t,a,b):
-    cam=cp(740,1000-20*li(a,b,t),900-90*li(a,b,t)); f=vig(ruler(cam,t,55,[(34,1),(49,1),(55,1)],red=.9)*(1-.22*ss(a,a+.5,t)),.5); p=.5+.5*math.sin((t-a)*7); y0,y1=KY(49),KY(55); return glow(f,[pl((BX-150,y0),(BX-150,y1)),pl((BX-172,y1+24),(BX-150,y1),(BX-128,y1+24))],cam,9,.55+.35*p,**RED)
+    cam=cp(740,1000-20*li(a,b,t),900-90*li(a,b,t)); f=vig(ruler(cam,t,55,[(34,1),(49,1),(55,1)],red=.9)*(1-.22*ss(a,a+.5,t)),.5); p=.5+.5*math.sin((t-a)*7); y0,y1=KY(49),KY(55); return glow(f,[pl((BX-175,y0),(BX-175,y1)),pl((BX-215,y0),(BX-135,y0)),pl((BX-215,y1),(BX-135,y1))],cam,8,.55+.35*p,blur=6,**RED)
 FT=[wob((X0+s*330,Y0-y),(X0+s*20,Y0-y-d),n=9,a=1.4,seed=50+i) for i,(y,d,s) in enumerate(((-150,-10,-1),(30,14,1),(190,-12,-1),(420,12,1),(600,-10,-1)))]
 def clean(t,a,b):
     s=S['forget']; k=ss(a+.15,s+1.05,t); g=wob((X0,Y0+430),(X0+4,560),n=60,a=2.4,seed=71); p,tip=part(g,k); cam=cp(X0,1360,1380-60*li(a,b,t)); f=pw(desk(cam),[p] if k>0 else [],cam,11); return vig(put_hand(f,cam,tip,lift=1.6*ss(s+1.05,s+1.4,t),sc=.62),.38)
@@ -164,7 +167,7 @@ def have(t,a,b):
     s=S['have']; u=ss(-.1,1.5,t); cam=cp(X0-150*(1-u),1385-330*(1-u),420+1060*u); f=grid(desk(cam),cam); return big(vig(f,.42),'4000',330,.5,.5,ss(s+.28,s+.65,t)*(1-ss(b-.15,b+.1,t)))
 def many(t,a,b):
     s=S['many']; k=ss(a,b+.2,t); n=52*46*k; cam=cp(X0,1385-150*(1-k),1240+150*k); f=fill(grid(desk(cam),cam),cam,n); y=GY+n/52*CE; return vig(put_hand(f,cam,(X0+470*math.sin(t*17),y),lift=.0,sc=.55),.42)
-def n80(f,t,a,b): return big(f,'80',430,.5,.20,ss(S['eighty']+.05,S['eighty']+.4,t))
+def n80(f,t,a,b): return big(f,'80',340,.5,.115,ss(S['eighty']+.05,S['eighty']+.4,t))
 def mult(t,a,b):
     s=S['eighty']+1.75; cam=cp(X0,1300,1290-80*li(a,b,t)); f=desk(cam); k1,k2,k3,k4=li(a,a+.32,t),li(a+.42,a+.8,t),li(a+.9,a+1.05,t),li(a+1.15,a+1.95,t); f=pnum(f,cam,'80',330,X0+60,820,k1); f=pnum(f,cam,'× 52',330,X0-30,1200,k2); f=pw(f,[part(wob((X0-400,1420),(X0+400,1416),n=20,a=2,seed=95),k3)[0]],cam,12) if k3>0 else f; f=pnum(f,cam,'4160',380,X0,1670,k4); w=nmask('4160',380).shape[1]
     tip=wr(k1,X0-120,X0+240,820) if k1<1 else wr(k2,X0-370,X0+300,1200) if k2<1 else (X0-400+800*k3,1418) if k3<1 else wr(k4,X0-w/2,X0+w/2,1670); return vig(put_hand(f,cam,tip,lift=1.5*ss(a+2.0,a+2.4,t),sc=.6),.38)
@@ -182,7 +185,7 @@ _pg={}
 def pgsmall():
     """the sheet with the finished drawing, for the window"""
     if 0 not in _pg:
-        cam=(X0,1385,1232*1.0); global_f=paper(desk(cam),Q4,cam); global_f,_=deed(global_f,cam); global_f=DT(global_f,cam); _pg[0]=np.clip(global_f,0,255); 
+        cam=(X0,1385,1232*1.0); g0=desk(cam); g0=np.maximum(g0,g0[::-1,::-1]); global_f=paper(g0,Q4,cam); global_f,_=deed(global_f,cam); global_f=DT(global_f,cam); _pg[0]=np.clip(global_f,0,255); 
     return _pg[0]
 def window(cam,t,tint=None):
     f=view('glass',cam); M=mat(cam); u=np.clip((yy-0)/H,0,1)
@@ -192,7 +195,7 @@ def window(cam,t,tint=None):
     tp=np.array(R_(w_/2,-8),np.float32)@M[:,:2].T+M[:,2]; T_=np.zeros((H,W),np.uint8); a1,a2=46*M[0,0],15*M[0,0]; cv2.fillPoly(T_,[np.round(np.array([(tp[0]+x*math.cos(-.05)-y*math.sin(-.05),tp[1]+x*math.sin(-.05)+y*math.cos(-.05)) for x,y in ((-a1,-a2),(a1,-a2),(a1,a2),(-a1,a2))])).astype(np.int32)],255,cv2.LINE_AA); T_=T_.astype(np.float32)[...,None]/255*.8; return f*(1-T_)+C(150,205,225)*T_
 def tea(t,a,b): u=soft(li(a,b+.2,t)); return vig(window(cv(lerp((.665,.5,1.0),(.665,.5,.90),u),'glass'),t),.24)
 def week(t,a,b):
-    s=S['week']; k=li(s,s+1.25,t)*7; i=min(6,int(k)); u=k-int(k) if k<7 else .5; d=.5-.5*math.cos(2*math.pi*u) if k<7 else 1; day=C(1.25,1.18,1.12); nig=C(.62,.42,.34); tint=nig+(day-nig)*d if t>s else C(1,1,1)*1.; f=window(cv(lerp((.665,.5,.90),(.625,.40,.52),ss(s+1.2,b+.1,t)),'glass'),t,tint); f=vig(f,.24); return big(f,str(i+1),430,.5,.80,ss(s,s+.12,t)*(1-ss(s+1.45,s+1.75,t)))
+    s=S['week']; k=li(s,s+1.25,t)*7; i=min(6,int(k)); u=k-int(k) if k<7 else .5; d=.5-.5*math.cos(2*math.pi*u) if k<7 else 1; day=C(1.25,1.18,1.12); nig=C(.62,.42,.34); tint=nig+(day-nig)*d if t>s else C(1,1,1)*1.; f=window(cv(lerp((.665,.5,.90),(.625,.40,.52),ss(s+1.2,b+.1,t)),'glass'),t,tint); f=vig(f,.24); return big(f,str(i+1),400,.26,.80,ss(s,s+.12,t)*(1-ss(s+1.45,s+1.75,t)))
 def still(t,a,b):
     s=S['still']; cam=cp(X0,1370,1130-90*li(a,b,t)); f=paper(desk(cam),Q4,cam); f,_=deed(f,cam); f=DT(f,cam); p=ss(s+.55,s+.95,t); f=glow(f,Q4,cam,13,.9*p); return vig(f,.38)
 def again(t,a,b):
@@ -203,9 +206,9 @@ def again(t,a,b):
     v=t-(s+.30+1.65*.36); f=glow(f,[Q4[0]],cam,14,.95*ss(0,.12,v)*(1-.5*ss(.5,1.6,v)),**RED) if v>0 else f; return vig(f,.38+.12*k)
 s_=lambda k,d=0:S[k]+d
 if N=='1': SH=[(whole,0,0),(one,s_('one',-.25),.3),(turn,s_('cent',-.15),0),(med,s_('cent',1.45),.5),(nurdraw,s_('cent',3.05),.5),(L('sah',(.20,.52,.94),(.32,.50,.90)),s_('cent',4.25),.5),(span,s_('span',-.2),.4),(round_,s_('round',-.15),.35),(inline,s_('line',-.12),.3),(you,s_('line',1.15),.22),(ticks,s_('ticks',-.12),.25),(L('storm',(.5,.52,1),(.5,.66,.70)),s_('ticks',1.22),.25),(hit,s_('hit',-.12),.25),(lookup,s_('look',-.12),.35),(edge,s_('edge',-.1),.2),(L('hope',(.485,.5,1),(.485,.44,.84)),s_('hope',-.1),.35),(longer,s_('longer',-.12),.4),
- (L('mother',(.80,.5,1),(.82,.42,.80)),s_('later',-.12),.35),(L('walkkid',(.43,.52,1),(.42,.50,.88)),s_('later',.85),.25),(move,s_('move',-.12),.3),(L('calling',(.66,.5,1),(.67,.42,.80)),s_('today',-.12),.3)]
-if N=='2': SH=[(L('late',(.68,.52,1),(.64,.50,.92),rate=1),0,0),(L('late2',(.30,.52,1),(.29,.44,.80)),s_('even',-.1),.2),(L('storm',(.5,.52,1),(.5,.66,.66)),s_('even',1.45),.25),(L('students',(.37,.5,1),(.62,.52,.94),fx=n37),s_('stud',-.12),.3),(L('ask',(.24,.5,1),(.60,.48,.94)),s_('ask',-.12),.3),(n34,s_('n34',-.12),.3),(L('bad',(.50,.55,1),(.58,.58,.90)),s_('bad',-.15),.25),(n49,s_('n49',-.1),.2),(n55,s_('n55',-.15),.2),(L('latenight',(.50,.5,1),(.52,.46,.84)),s_('worse',-.12),.3),(gap,s_('worse',1.75),.3),(L('psych',(.36,.5,1),(.62,.5,.96)),s_('fall',-.15),.3),(clean,s_('forget',-.15),.3),(fall,s_('forget',1.35),0),(half,s_('half',-.12),.3),(L('dawn',(.72,.5,1),(.73,.44,.82)),s_('what',-.15),.35),(L('pen',(.60,.5,1),(.56,.52,.90)),s_('what',1.75),.35)]
-if N=='3': SH=[(have,0,0),(many,s_('many',-.1),.2),(L('grand',(.52,.5,1),(.52,.45,.86),fx=n80),s_('eighty',-.12),.3),(mult,s_('eighty',1.62),.25),(page,s_('page',-.1),.3),(dsq,s_('sq',-.15),.3),(dwrite,s_('write',-.1),.25),(L('call',(.66,.5,1),(.66,.44,.80)),s_('write',1.85),.3),(ddate,s_('date',-.12),.25),(L('fog',(.40,.5,1),(.40,.52,.80),v=.1),s_('not',-.12),.3),(dcirc,s_('not',1.42),.25),(tea,s_('tea',-.12),.35),(week,s_('week',-.1),0),(still,s_('still',-.12),.3),(again,s_('again',-.1),0)]
+ (L('mother',(.665,.5,1),(.665,.42,.80)),s_('later',-.12),.35),(L('walkkid',(.385,.52,1),(.375,.52,.88)),s_('later',.85),.25),(move,s_('move',-.12),.3),(L('calling',(.615,.5,1),(.62,.42,.82)),s_('today',-.12),.3)]
+if N=='2': SH=[(latepan,0,0),(L('late2',(.30,.52,1),(.29,.44,.80)),s_('even',-.1),.2),(L('storm',(.5,.52,1),(.5,.66,.66)),s_('even',1.45),.25),(L('students',(.37,.5,1),(.62,.52,.94),fx=n37),s_('stud',-.12),.3),(L('ask',(.235,.5,1),(.24,.46,.90)),s_('ask',-.12),.3),(L('ask',(.655,.5,.98),(.655,.46,.86),off=30),s_('ask',1.0),.25),(n34,s_('n34',-.12),.3),(L('bad',(.50,.55,1),(.58,.58,.90)),s_('bad',-.15),.25),(n49,s_('n49',-.1),.2),(n55,s_('n55',-.15),.2),(L('latenight',(.50,.5,1),(.52,.46,.84)),s_('worse',-.12),.3),(gap,s_('worse',1.75),.3),(L('psych',(.36,.5,1),(.62,.5,.96)),s_('fall',-.15),.3),(clean,s_('forget',-.15),.3),(fall,s_('forget',1.35),0),(half,s_('half',-.12),.3),(L('dawn',(.695,.5,1),(.70,.44,.82)),s_('what',-.15),.35),(P('pen',(.62,.5,1),(.56,.52,.84)),s_('what',1.75),.35)]
+if N=='3': SH=[(have,0,0),(many,s_('many',-.1),.2),(L('grand',(.52,.5,1),(.52,.45,.86),fx=n80),s_('eighty',-.12),.3),(mult,s_('eighty',1.62),.25),(page,s_('page',-.1),.3),(dsq,s_('sq',-.15),.3),(dwrite,s_('write',-.1),.25),(L('call',(.615,.5,1),(.62,.46,.84)),s_('write',1.85),.3),(ddate,s_('date',-.12),.25),(L('fog',(.40,.5,1),(.40,.52,.80),v=.1),s_('not',-.12),.3),(dcirc,s_('not',1.42),.25),(tea,s_('tea',-.12),.35),(week,s_('week',-.1),0),(still,s_('still',-.12),.3),(again,s_('again',-.1),0)]
 THR={i for i,x in enumerate(SH) if x[0] in (med,nurdraw)}|({i for i,x in enumerate(SH) if N=='1' and i>0 and SH[i-1][0] is nurdraw})
 ST=[x[1] for x in SH]; assert ST==sorted(ST)
 def shot(i,t): fn,a,_=SH[i]; b=SH[i+1][1] if i+1<len(SH) else T; return fn(t,a,b)
