@@ -1190,5 +1190,33 @@
     "credits": 8
    }
   ]
+ },
+ "film_ALEX_ru": {
+  "spent": {
+   "higgsfield": 0,
+   "elevenlabs": 4354
+  },
+  "voice": "Alex Bell vpZPTtZ8M7lCRhLvDsA3",
+  "elevenlabs": [
+   1152,
+   1031,
+   1117,
+   826,
+   80,
+   148
+  ]
+ },
+ "film_EN": {
+  "spent": {
+   "higgsfield": 0,
+   "elevenlabs": 3980
+  },
+  "voice": "Rafaga 68sMPAsdt7bCNPLgaEmA",
+  "elevenlabs": [
+   1133,
+   1006,
+   1034,
+   807
+  ]
  }
 }
