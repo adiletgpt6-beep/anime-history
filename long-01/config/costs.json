@@ -427,5 +427,768 @@
     "credits": 8
    }
   ]
+ },
+ "chapters4_9": {
+  "limits": {
+   "higgsfield": 280
+  },
+  "spent": {
+   "higgsfield": 232.75,
+   "elevenlabs": 3541
+  },
+  "higgsfield": [
+   {
+    "file": "storm.png",
+    "job": "6e9d1b1d-887c-4f58-9deb-c39358f1ac94",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "ill.png",
+    "job": "0d0fa5de-c076-42f0-a654-50f74666a20d",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "quarrel.png",
+    "job": "78487655-3e20-4e32-898c-6f65a05ddbfe",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "job.png",
+    "job": "e5c08168-35ba-4c27-bc9a-18a78b84b0b6",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "night.png",
+    "job": "520436a5-8270-4961-8fe9-a200eb3e25b7",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "richpoor.png",
+    "job": "6a24e687-8c6f-4b78-aa4f-3f9c1f25717e",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "childold.png",
+    "job": "7dfddbf3-acba-4448-b586-57d354b98a9e",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "car.png",
+    "job": "902c121b-e5c7-4228-9976-99c819d22bcf",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "son.png",
+    "job": "de25f5a4-9e87-42e7-9c15-a440d3f56a5b",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "order.png",
+    "job": "58979e03-f484-43ce-98ce-e9e5acbbdf92",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "why.png",
+    "job": "64f3ba1d-77f8-4bf3-94d3-f91cc0383074",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "bridge.png",
+    "job": "07f984fd-2f51-423b-ba48-33e29d2241ed",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "hard.png",
+    "job": "2abeb22f-f287-488d-955d-94a82fff6b82",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "forward.png",
+    "job": "a30ff2ac-ed6d-4703-8106-212aa16629a3",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "hope.png",
+    "job": "b5f7b006-88e2-4740-8e79-949606fbd73d",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "lang.png",
+    "job": "af1930ed-71ef-4d5c-be58-b31362dccca0",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "brother.png",
+    "job": "db833a8b-66f0-43c8-8804-2409898be37a",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "mother.png",
+    "job": "6fdfa932-e50c-4570-b041-fb507e847e07",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "live.png",
+    "job": "0599c987-d5a2-42e2-8e57-6bf8dc04493f",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "stars.png",
+    "job": "4357aad5-ac1e-4cf1-a10c-96938109f738",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "builder.png",
+    "job": "7cd9c9a6-2d2d-426c-9095-88ce16ada90a",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "oldtree.png",
+    "job": "1c94467e-8c72-4227-885f-41cb46895475",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "stones.png",
+    "job": "a2ab9196-91da-4ca5-9ff3-7bf85bbfb382",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "walk.png",
+    "job": "a10763ae-52a3-4262-938c-3badf49ce656",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "stumble.png",
+    "job": "80d87825-1e23-4a36-ba32-48d02a167c4f",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "cliff.png",
+    "job": "fd160bdd-bd88-4c42-8308-872057643dc0",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "psych.png",
+    "job": "573279dd-f82e-4e29-8ec5-c5e81f6e5584",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "students.png",
+    "job": "58f69594-57da-4ff5-bf45-eb5f92496761",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "ask.png",
+    "job": "9767651c-1eea-455d-b68d-647183505ffc",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "bad.png",
+    "job": "2b13feea-dffb-4b4a-a0e0-bf1cf39fa4bf",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "latenight.png",
+    "job": "08367634-7096-46bc-98b7-3d5e77f04b72",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "calendar.png",
+    "job": "97b88fa7-687a-490a-8484-260e09f32267",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "late.png",
+    "job": "90bcc40d-3e9d-429e-84d6-4fcf7b2a1e9c",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "late2.png",
+    "job": "50346071-7544-4522-94c5-526030fe5f33",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "repair.png",
+    "job": "0637feee-7342-4dbb-8f0d-2c411c28708f",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "book.png",
+    "job": "2aebd098-b1d5-4686-9248-671cc6c6b206",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "uni.png",
+    "job": "299ab531-8541-473c-b3e8-f1bafa192f48",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "memory.png",
+    "job": "9be60c0c-32cf-43c0-92b4-f69eb5426b0c",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "recall.png",
+    "job": "db7cbe7a-d334-40fe-97ac-aceeeed99a7d",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "eye.png",
+    "job": "629c7ee3-2d91-42c5-8d76-33a1c206600d",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "ear.png",
+    "job": "21f62bbb-e8e1-4edb-b65b-0b5dae6c69fc",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "glass.png",
+    "job": "b9109557-3e52-4e53-82fa-3487761aeff2",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "chair.png",
+    "job": "4f54aacf-9e39-411e-a3aa-ba1cc01ffa99",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "call.png",
+    "job": "2b9a38fa-bc74-421d-a02d-894664bc8b04",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "sorry.png",
+    "job": "2982f82f-9a6f-48f9-a830-e2942fbcdb51",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "feather.png",
+    "job": "1a618d41-891e-435e-8f36-fa7b9d6b07d2",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "mirror.png",
+    "job": "aec5418f-2c9f-4bd5-a475-48f15c23fa6d",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "sleep.png",
+    "job": "dc095050-9e7d-484b-956c-cd156fcb8f6a",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "doctor.png",
+    "job": "788aa329-8274-424f-95e8-1f1e3c6251bc",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "walkkid.png",
+    "job": "9a0b0e04-4692-49b1-9bdc-26665c5bf2ae",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "teen.png",
+    "job": "b138d9d5-c623-47bc-9f5b-fdecbb1a05b6",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "medempty.png",
+    "job": "1ae82696-5a81-4a89-b742-e302c669a40a",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "typing.png",
+    "job": "caf60107-7bc7-4554-97a6-bbe172d29e8d",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "calling.png",
+    "job": "512b7697-af7c-44ff-b640-d4e8c1a66f4b",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "ship.png",
+    "job": "64470a60-e63d-447c-8509-3e8c3186c7f9",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "hole.png",
+    "job": "08dbbcc3-87e1-4cf7-98d3-897afe62b163",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "sunrise.png",
+    "job": "e37b80f7-5497-418d-b262-ebe7de4fb09c",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "sorry_old_not_used.png",
+    "job": "57cbf601-257c-4d07-8c2f-94a02a7304da",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "stones0.png",
+    "job": "413de0f1-ccff-4683-b945-425d19c95595",
+    "model": "nano_banana_2 2k",
+    "credits": 2
+   },
+   {
+    "file": "storm.mp4",
+    "job": "94ff814c-3675-4de4-a7d5-664c5188883b",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "ill.mp4",
+    "job": "63f65d55-4d7e-47b9-bfbe-1c04bba3fab1",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "quarrel.mp4",
+    "job": "49633ced-9420-4794-a0f0-e717fdeff2a3",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "job.mp4",
+    "job": "1fddeec0-a118-4139-bde1-b604f44073f7",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "night.mp4",
+    "job": "02231b03-7fc7-48b3-9552-e25bd3e9f7c4",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "richpoor.mp4",
+    "job": "5ebaa659-5f72-48f3-a334-16f80eb733fa",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "childold.mp4",
+    "job": "82246be0-3e10-4ddf-925d-caaadeb08b56",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "car.mp4",
+    "job": "bc36925d-f53b-4c64-8c8b-b557da083dba",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "son.mp4",
+    "job": "e15fb383-e00c-4dfb-aafd-1369963781fd",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "order.mp4",
+    "job": "9198ae84-3f08-4bfb-a96a-8d5204bd4d79",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "why.mp4",
+    "job": "a22043fe-981d-45a2-b405-5e32eac86472",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "bridge.mp4",
+    "job": "a6f22a7b-e5cf-4e0c-985e-63f190982c07",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "hard.mp4",
+    "job": "7934c239-794e-43f7-bdd8-0fc77c5b0c7e",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "forward.mp4",
+    "job": "1a0c04d1-d692-46b7-8712-b54d8df7e742",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "hope.mp4",
+    "job": "6ce95ba2-98a7-4b21-b37b-66b816dd53af",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "brother.mp4",
+    "job": "cc05bfc6-5419-4d76-8735-9b667be00b7e",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "mother.mp4",
+    "job": "899a941d-ac6a-46f4-b046-4e2cdf4864d1",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "live.mp4",
+    "job": "421726d7-22fa-43c0-9d00-4e291de16585",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "stars.mp4",
+    "job": "46e1f92e-86bb-439e-af4d-006d4d25aac8",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "builder.mp4",
+    "job": "4235ecd8-8b64-4fab-81fe-368e532f34ac",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "oldtree.mp4",
+    "job": "c5c99039-0a45-463d-82fd-815c5d4499d1",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "walk.mp4",
+    "job": "8e86671c-e22a-4bf6-b617-e1d1f0792489",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "stumble.mp4",
+    "job": "8be9b007-8939-44cd-8133-1ac037a6b699",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "cliff.mp4",
+    "job": "8cef1ea5-d1b0-4d4f-9a43-fb7525f3f4cc",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "psych.mp4",
+    "job": "0de52c5f-0220-4b07-a2ea-d2c564a823c1",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "students.mp4",
+    "job": "69824ccc-4f1a-4ca8-95d1-9856adced98b",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "ask.mp4",
+    "job": "e01ccdce-6746-40fc-82e1-725d8d7ebf5d",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "bad.mp4",
+    "job": "0ca302e5-3d41-43a3-a7a6-c134d4f51b3c",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "latenight.mp4",
+    "job": "d62538bb-4635-417c-bcfb-506cf50cf3cb",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "calendar.mp4",
+    "job": "c2de2bd7-e5cd-4f77-af96-f400c3e8acb2",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "late.mp4",
+    "job": "b431fbab-dc54-409d-98b3-950704f66b3a",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "late2.mp4",
+    "job": "15737201-a4ac-481d-a810-8a0d195507c1",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "repair.mp4",
+    "job": "d6e6db7c-2721-4746-8bdf-72c12e56c040",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "uni.mp4",
+    "job": "d42844d0-8e8e-4cda-a7bf-db055dc29510",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "memory.mp4",
+    "job": "e91d250b-c472-477c-bac1-289d542a877a",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "recall.mp4",
+    "job": "ed15b23c-90f2-40e8-9e7f-442f700e1010",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "ear.mp4",
+    "job": "8951e848-e19d-4c35-a088-ef14b73f509d",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "call.mp4",
+    "job": "964b82fd-4def-45ed-81cc-aee2882a334f",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "feather.mp4",
+    "job": "167f588e-dfb1-4a11-954e-09edfed7f32f",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "mirror.mp4",
+    "job": "6c477d5b-8b0c-4657-aa81-b4ca286ddb02",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "sleep.mp4",
+    "job": "1b8c6d0a-72b4-426e-b507-379eaeccce0b",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "doctor.mp4",
+    "job": "3af018c7-9896-42e6-b230-8d8bd4d41567",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "walkkid.mp4",
+    "job": "b880ab20-cfc4-4611-baf0-8616d3078a14",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "teen.mp4",
+    "job": "374030f2-7d61-4aa0-b916-916c2e5a21bb",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "medempty.mp4",
+    "job": "8f039437-8465-4fc8-b047-740a8c29ba47",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "calling.mp4",
+    "job": "43d83df5-85b6-431b-8e3a-0a279ec9a66b",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "ship.mp4",
+    "job": "b2f93255-99bb-48a0-8bc4-be5cbb755e03",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "hole.mp4",
+    "job": "9adc485e-6253-4d47-85bf-7602a68dc7f6",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "sunrise.mp4",
+    "job": "4d0366e8-9d82-4494-87a5-cdb6b6bc8f42",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "sorry.mp4",
+    "job": "0aa48501-2015-4311-913c-cad0ed79163c",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   },
+   {
+    "file": "typing.mp4",
+    "job": "baad5378-a8d4-46ac-b7c5-68d94ca3dd9d",
+    "model": "wan3_0 480p silent 3s",
+    "credits": 2.25
+   }
+  ],
+  "elevenlabs": [
+   {
+    "file": "ru45.mp3",
+    "generation": "6rdczsjXTOHUb902qzmc",
+    "model": "eleven_v4 Sergei",
+    "credits": 1039
+   },
+   {
+    "file": "ru67.mp3",
+    "generation": "p2igqOQObsoYn4MkpCpe",
+    "model": "eleven_v4 Sergei",
+    "credits": 1134
+   },
+   {
+    "file": "ru89.mp3",
+    "generation": "GAVSN5LTEPd8Q9MquZ1W",
+    "model": "eleven_v4 Sergei",
+    "credits": 838
+   },
+   {
+    "file": "hum3.mp3",
+    "generation": "8oTSqjPqCwxgONbquGsm",
+    "model": "eleven_music_v2_5 30s",
+    "credits": 225
+   },
+   {
+    "file": "hum4.mp3",
+    "generation": "9oXm2YGhkyOtdBsaSQv0",
+    "model": "eleven_music_v2_5 30s",
+    "credits": 225
+   },
+   {
+    "file": "rain.mp3",
+    "generation": "KxgDtM7OpbH1wlEyufrV",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8
+   },
+   {
+    "file": "vib.mp3",
+    "generation": "BCBJpU2pdLFQfDBMcpjP",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8
+   },
+   {
+    "file": "steam.mp3",
+    "generation": "RNB25WWeA5doatN4qcEp",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8
+   },
+   {
+    "file": "library.mp3",
+    "generation": "JhonqdLWtoJgYEWDSnIH",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8
+   },
+   {
+    "file": "paperwind.mp3",
+    "generation": "6OxQzFqUOtJhbBdvM9IR",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8
+   },
+   {
+    "file": "train.mp3",
+    "generation": "JbTH2DPivfOZbUJLg4k2",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8
+   },
+   {
+    "file": "brick.mp3",
+    "generation": "tHq2rS0gL8yCIPQHCjX1",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8
+   },
+   {
+    "file": "thud.mp3",
+    "generation": "Em7HAXgqLtc2cPtSV5AI",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8
+   },
+   {
+    "file": "shipcreak.mp3",
+    "generation": "GVTh2QAwQs7xpfGIO0dm",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8
+   },
+   {
+    "file": "gush.mp3",
+    "generation": "IiYxlOgkHn7YGFgkEgUi",
+    "model": "eleven_text_to_sound_v3",
+    "credits": 8
+   }
+  ]
  }
 }

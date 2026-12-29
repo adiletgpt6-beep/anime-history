@@ -24,7 +24,7 @@ for n in c:
         if z: g=max(z,key=lambda g:min(g[1]-g[0],.4)-abs((g[0]+g[1])/2-m)*.6); p[5],q[4]=g
         else: e=A[n][int((m-.12)*SR):int((m+.12)*SR)]; h=np.convolve(e**2,np.ones(480)/480,'same'); x=m-.12+int(h.argmin())/SR; p[5]=q[4]=x; g=(x,x)
         cut[q[0]]=g
-    X[0][4]=max(0,X[0][4]); z=[g for g in G[n] if g[0]>X[-1][5]-.5]; X[-1][5]=z[0][0] if z else X[-1][5]
+    X[0][4]=max(0,X[0][4]); z=[g for g in G[n] if g[0]>X[-1][5]-.12]; X[-1][5]=z[0][0] if z else X[-1][5]
 if '--times' in sys.argv:
     t=170.15; S={}
     for k,n,i,j,a,b,g in B: S[k]=round(t,2); t+=b-a+g
