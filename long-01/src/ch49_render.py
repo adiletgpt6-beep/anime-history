@@ -43,6 +43,7 @@ tree=[pl((-.13,.95),(-.10,.22)),pl((.15,.95),(.11,.22)),np.stack([(.60+.09*np.co
 feather=[pl((-.80,.95),(-.45,.45),(.05,-.15),(.62,-.92)),np.vstack([pl((-.45,.45)),arc(-.02,-.22,.62,.42,155,292),pl((.62,-.92))]),np.vstack([pl((-.45,.45)),arc(.26,-.02,.52,.42,128,-28),pl((.62,-.92))])]+[pl((-.28+.20*k,.24-.24*k),(-.55+.20*k,.10-.25*k)) for k in range(4)]+[pl((-.22+.20*k,.18-.24*k),(.16+.19*k,.20-.24*k)) for k in range(3)],
 moon=[arc(0,0,.75,.75,60,300),arc(.35,0,.62,.62,75,285)],
 bubble=[np.vstack([arc(0,-.1,1,.7,125,455,50),pl((-.75,1.0),(-.57,.47))])],
+sorry=[np.vstack([arc(0,-.1,1,.7,125,455,50),pl((-.75,1.0),(-.57,.47))]),HEART*.52+pl((0,-.10))],
 into=[pl((-.55,-.55),(.55,-.55),(.55,.55),(-.55,.55),(-.55,-.55)),pl((1.15,0),(.05,0)),pl((.35,-.22),(.05,0),(.35,.22))])
 def ic(n,x,y,s,seed=0): r=np.random.default_rng(seed+len(n)); return [np.array(q,np.float32)*s*(1+.02*r.normal())+pl((x,y)) for q in IC[n]]
 def dens(q,step=6.):
@@ -333,7 +334,7 @@ def e16(t,a,b):
 def years(t,a,b):
     s=S['f3']; n=4; u=li(s-.1,s+2.0,t)*n; i=min(int(u),n-1); r=u-i; cam=fit('seasons',(620+1500*soft(min(1,r)),640,1500)); f=vig(view('seasons',cam),.2); return gnum(f,str(i+1),330,W*.5,H*.30,.95)
 def f6(t,a,b):
-    s=S['f6']; u=ss(s+1.2,s+2.7,t); cam=fit('desk',(1330+330*u,CY-60,1500)); f=paper(desk(cam),[*SQ,LNP],cam); x=CX+(1900-CX)*u; y=CY-160+(560-CY+160)*u-160*math.sin(math.pi*u)+8*math.sin(t*2); f=pw(f,ic('feather',x,y,95,4),cam,7); f=glow(f,ic('feather',x,y,95,4),cam,8,.6); return vig(tipglow(f,(x,y),cam,150,.3),.37)
+    s=S['f6']; u=ss(s+1.2,s+2.7,t); cam=fit('desk',(1330+330*u,CY-60,1500)); f=paper(desk(cam),[*SQ,LNP],cam); x=CX+(1900-CX)*u; y=CY-160+(560-CY+160)*u-160*math.sin(math.pi*u)+8*math.sin(t*2); f=pw(f,ic('sorry',x,y,100,4),cam,7); f=glow(f,ic('sorry',x,y,100,4),cam,8,.6); return vig(tipglow(f,(x,y),cam,150,.3),.37)
 # ================= chapter 9: finale =================
 def g1b(t,a,b):
     s=S['g1']+2.7; cam=fit('sand',(1450,775,1900+350*li(a,b,t))); g=[]
