@@ -2,7 +2,7 @@
 Drawings are made in screen space after the camera move, so pencil lines and grooves stay sharp at any zoom. No words on screen."""
 import sys,os,math,subprocess,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont
-R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); G=os.environ.get('GEN',R+'/gen'); W,H,FPS=1920,1080,24; T=43.6; FR=round(T*FPS)
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'); G=os.environ.get('GEN',R+'/gen'); W,H=map(int,os.environ.get('WH','1920x1080').split('x')); FPS=24; T=43.6; FR=round(T*FPS)
 def ss(a,b,t): u=min(1,max(0,(t-a)/(b-a))); return u*u*(3-2*u)
 def li(a,b,t): return min(1,max(0,(t-a)/(b-a)))
 C=lambda *c:np.array(c,np.float32)
@@ -14,7 +14,7 @@ def img(n):
 def mat(cam): cx,cy,w=cam; s=W/w; return np.float32([[s,0,W/2-cx*s],[0,s,H/2-cy*s]])
 def fit(n,cam,m=(14,26)):
     """keep the camera inside the picture (thin borders of the source are cut)"""
-    h,w=img(n).shape[:2]; x,y,cw=cam; cw=min(cw,w-2*m[0],(h-2*m[1])*16/9); ch=cw*9/16; return min(max(x,m[0]+cw/2),w-m[0]-cw/2),min(max(y,m[1]+ch/2),h-m[1]-ch/2),cw
+    h,w=img(n).shape[:2]; x,y,cw=cam; cw=min(cw,w-2*m[0],(h-2*m[1])*W/H); ch=cw*H/W; return min(max(x,m[0]+cw/2),w-m[0]-cw/2),min(max(y,m[1]+ch/2),h-m[1]-ch/2),cw
 def view(n,cam): return cv2.warpAffine(img(n),mat(cam),(W,H),flags=cv2.INTER_AREA if cam[2]>W*1.2 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
 _c={}
 def clip(n,t,cam=(.5,.5,1.0)):
@@ -26,7 +26,7 @@ def clip(n,t,cam=(.5,.5,1.0)):
             if not ok: break
             f.append(x)
         _c[n]=f
-    f=_c[n]; k=min(max(t*24,0),len(f)-1); a=f[int(round(k))]; h,w=a.shape[:2]; cw=min(cam[2]*w,w*.955,(h-16)*16/9); ch=cw*9/16; x=min(max(cam[0]*w,cw/2+4),w-4-cw/2); y=min(max(cam[1]*h,ch/2+8),h-8-ch/2); s=W/cw
+    f=_c[n]; k=min(max(t*24,0),len(f)-1); a=f[int(round(k))]; h,w=a.shape[:2]; cw=min(cam[2]*w,w*.955,(h-16)*W/H); ch=cw*H/W; x=min(max(cam[0]*w,cw/2+4),w-4-cw/2); y=min(max(cam[1]*h,ch/2+8),h-8-ch/2); s=W/cw
     b=cv2.warpAffine(a,np.float32([[s,0,W/2-x*s],[0,s,H/2-y*s]]),(W,H),flags=cv2.INTER_LANCZOS4).astype(np.float32); return np.clip(b+(b-cv2.GaussianBlur(b,(0,0),2.4))*.75,0,255)
 rng=np.random.default_rng(7); NOISE=cv2.GaussianBlur(rng.random((1536,2752)).astype(np.float32),(0,0),1.1); NOISE=(NOISE-NOISE.mean())/NOISE.std()
 def grain(cam): return cv2.warpAffine(NOISE,mat(cam),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
