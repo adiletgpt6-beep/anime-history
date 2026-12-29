@@ -152,14 +152,15 @@ def filled(f,cam,n,al=1,col=(58,54,60)):
         for j in range(52 if i<c else r):
             p=np.array([(GX+i*CE+d,GY+j*CE+d),(GX+(i+1)*CE-d,GY+(j+1)*CE-d)])*z+M[:,2]; cv2.rectangle(m,tuple(int(v*8) for v in p[0]),tuple(int(v*8) for v in p[1]),255,-1,cv2.LINE_AA,3)
     h=.78+.22*np.sin((xx+yy)*.55); m=np.clip(m.astype(np.float32)/255*h*(.9+.12*grain(cam)),0,1)[...,None]*al; return f*(1-m*.82)+C(*col)*m*.82
+def pen(f,segs,cam): m=(stroke(segs,cam,2.4)*(.86+.14*grain(cam)))[...,None]; return f*(1-m*.85)+C(52,50,56)*m*.85
 def cell(t):
-    a=S['cell']; u=ss(a+1.15,S['sheet']+.2,t); cam=fit('desk',(GX+120+(PX-GX-120)*u,GY+70+(PY-GY-70)*u,600+1410*u)); f=desk(cam); c=[(GX,GY),(GX+CE,GY),(GX+CE,GY+CE),(GX,GY+CE),(GX,GY)]; P=np.vstack([wob(c[i],c[i+1],n=8,a=.3,seed=41+i) for i in range(4)]); k=li(a+.15,a+1.25,t); g=ss(a+1.35,S['sheet']+1.0,t); cols,rows=1+79*g**1.6,1+51*g**1.6; f=cells(f,cam,cols,rows) if g>0 else paper(f,[part(P,k)[0]],(cam[0],cam[1],cam[2]),.9) if k>0 else f
+    a=S['cell']; u=ss(a+1.15,S['sheet']+.2,t); cam=fit('desk',(GX+120+(PX-GX-120)*u,GY+70+(PY-GY-70)*u,600+1410*u)); f=desk(cam); c=[(GX,GY),(GX+CE,GY),(GX+CE,GY+CE),(GX,GY+CE),(GX,GY)]; P=np.vstack([wob(c[i],c[i+1],n=8,a=.3,seed=41+i) for i in range(4)]); k=li(a+.15,a+1.25,t); g=ss(a+1.35,S['sheet']+1.0,t); cols,rows=1+79*g**1.6,1+51*g**1.6; f=cells(f,cam,cols,rows) if g>0 else pen(f,[part(P,k)[0]],cam) if k>0 else f
     tip=part(P,k)[1] if k>0 else P[0]; return vig(put_hand(f,cam,(tip[0]+500*g,tip[1]+380*g),lift=.6*(1-ss(a-.1,a+.15,t))+2.2*ss(a+1.25,a+1.8,t),sc=.46,al=1-ss(a+1.7,a+2.2,t)),.36)
 def sheet(t):
     a=S['sheet']; cam=fit('desk',(PX,PY,1950+560*ss(a-.2,a+2.4,t))); g=ss(S['cell']+1.35,a+1.0,t); f=cells(desk(cam),cam,1+79*g**1.6,1+51*g**1.6); E_=[np.array(q,np.float32) for q in (((GX,GY),(GX+80*CE,GY)),((GX+80*CE,GY),(GX+80*CE,GY+52*CE)),((GX+80*CE,GY+52*CE),(GX,GY+52*CE)),((GX,GY+52*CE),(GX,GY)))]; return vig(glow(f,E_,cam,7,.7*ss(a+1.1,a+1.5,t)*(1-.5*ss(a+1.9,a+2.6,t))),.36)
 def thirty(t): return gnum(mov('man',S['thirty']-.25,S['thirty']+1.5,t,(.60,.46,.86),(.61,.45,.78),off=1.2),'30',300,W*.20,H*.40,ss(S['thirty']+.1,S['thirty']+.4,t))
 def lived(t):
-    a=S['thirty']+1.4; k=ss(a+.05,a+2.0,t); n=1560*k; cam=fit('desk',(PX-170*(1-k),PY,2050+150*li(a,a+2.6,t))); f=filled(cells(desk(cam),cam,80,52),cam,n); x=GX+(n/52)*CE; f=put_hand(f,cam,(x,GY+52*CE*(.5+.46*math.sin(t*21))),lift=1.6*ss(a+2.0,a+2.5,t)); f=vig(f,.36); q=scr((GX+15*CE,GY+26*CE),cam); return gnum(f,str(int(1500*k)//10*10) if k<1 else '1500',185,q[0],q[1],ss(a+1.05,a+1.45,t))
+    a=S['thirty']+1.4; k=ss(a+.05,a+2.0,t); n=1560*k; cam=fit('desk',(PX-170*(1-k),PY,2050+150*li(a,a+2.6,t))); f=filled(cells(desk(cam),cam,80,52),cam,n); x=GX+(n/52)*CE; f=put_hand(f,cam,(x,GY+52*CE*(.5+.46*math.sin(t*21))),lift=1.6*ss(a+2.0,a+2.5,t)); f=vig(f,.36); q=scr((GX+15*CE,GY+26*CE),cam); return gnum(f,str(int(1500*k)//10*10) if k<1 else '1500',185,q[0],q[1],ss(a+1.35,a+1.7,t))
 def noerase(t): a=S['noerase']; return mov('eraser',a-.1,S['scary']-.25,t,(.46,.5,.95),(.44,.55,.80),rate=.95)
 def scary(t): a=S['scary']; cam=fit('man',(1800,470,900-130*li(a-.25,a+1.1,t))); return vig(view('man',cam),.5,.15)*.9
 def wait(t): return mov('dawn',S['wait']-.15,S['notfear']-.1,t,(.56,.45,.92),(.57,.44,.84),off=.5)
