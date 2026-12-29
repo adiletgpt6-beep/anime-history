@@ -1,7 +1,7 @@
 """Pictures of film 2. usage: art.py req OUT.json name...   -> request file for the image batch (prompts in config/art.txt, references by name; F: = film 1)
                              art.py vid OUT.json name...   -> request file for the 480p clips (config/motion.txt)"""
 import sys,os,json,re
-H=os.path.dirname(os.path.abspath(__file__))+'/..'; J=json.load(open(H+'/config/jobs.json')) if os.path.exists(H+'/config/jobs.json') else {}
+H=os.path.dirname(os.path.abspath(__file__))+'/..'; JF=os.environ.get('JOBS',H+'/config/jobs.json'); J=json.load(open(JF)) if os.path.exists(JF) else {}
 F1=dict(re.findall(r'"file": "([\w.]+)\.png", "job": "([\w-]+)"',json.dumps(json.load(open(H+'/../long-01/config/costs.json')))))
 A={}; OR=[]
 for l in open(H+'/config/art.txt'):
