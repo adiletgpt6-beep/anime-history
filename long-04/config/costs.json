@@ -1,0 +1,22 @@
+{
+ "higgsfield": {
+  "nano_banana_2 2k": {
+   "count": 108,
+   "credits": 216,
+   "note": "99 в фильме, 9 переделаны"
+  },
+  "wan3_0 480p silent 3s": {
+   "count": 54,
+   "credits": 121.5,
+   "note": "53 в фильме, close переснят"
+  },
+  "total": 337.5,
+  "approved_up_to": 340
+ },
+ "elevenlabs": {
+  "voice Alex": 3931,
+  "voice Sergei (not used)": 3931,
+  "retake s168": 80,
+  "sounds (8)": 184
+ }
+}
