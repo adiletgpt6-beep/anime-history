@@ -99,7 +99,7 @@ def line_k(t): return .44*ss(6.30,7.75,t)/1.0+.56*ss(7.55,8.85,t) if t>LT[0] els
 def line_a(t):
     k=line_k(t); p,tip=part(LN,k); l=.9*(1-ss(5.75,6.28,t)); s=[*SQ]+([p] if k>0 else []); cam=fit('desk',(1240+40*li(5.2,6.9,t),790,1240-90*li(5.2,6.9,t))); return vig(put_hand(paper(view('desk',cam),s,cam),cam,tip,l),.4)
 def line_b(t):
-    p,tip=part(LN,line_k(t)); u=ss(6.9,8.9,t); cam=fit('desk',(1300+560*u,790,1750-60*u)); f=paper(view('desk',cam),[*SQ,p],cam); return vig(put_hand(f,cam,tip,0),.4)
+    p,tip=part(LN,line_k(t)); u=ss(6.9,8.9,t); cam=fit('desk',(1300+560*u,790,1750-60*u)); f=paper(view('desk',cam),[*SQ,p],cam); q=p[p[:,0]>2262]; f=vig(put_hand(f,cam,tip,0),.4); return glow(f,[q],cam,9,.9) if len(q)>1 else f
 def road(t):
     cam=fit('road',(1390,800-20*li(9.4,11.4,t),2500-330*li(9.4,11.4,t))); f=view('road',cam); vx,vy=1390,771; u=ss(9.2,10.9,t); y=lambda s:vy+(1560-vy)/(1+26*s**1.7); S=np.linspace(0,u,60); P=[]
     X=lambda yy_:vx+(1363-vx)*(yy_-vy)/(1536-vy)
@@ -120,7 +120,7 @@ def turn(t):
     u=ss(19.75,20.75,t); cam=fit('sand',(1400,775,2280-160*li(19.5,22.1,t))); cp=fit('desk',cam); s=view('sand',cam); s=sand(s,[*SQ,LN,*TK],cam); s=vig(s,.22)
     if u<1:
         p=vig(paper(view('desk',cam),[*SQ,LN],cam)*.8,.6,.35); g=grain((1376,768,1500))*.5+.5; d=np.hypot((xx-W*.42)/W,(yy-H*.5)/H); m=np.clip((u*1.9-d*1.2-.10-g*.10)/.16,0,1)[...,None]; s=p*(1-m)+s*m
-    return num(s,'1400',210,W*.80,H*.83,ss(20.15,20.6,t)*(1-ss(21.85,22.1,t)))
+    return num(s,'1400',220,W*.75,H*.26,ss(20.15,20.6,t)*(1-ss(21.85,22.1,t)))
 def med_w(t): return vig(clip('med',.2+(t-22.1),(.5,.52,.955-.05*(t-22.1)/2.2)),.18)
 def med_c(t): cam=fit('med',(1560+40*li(24.2,25.6,t),1010,1420-70*li(24.2,25.6,t))); f=view('med',cam); return vig(f*(1+.02*math.sin(t*2.2)),.22)
 def empty(t): cam=fit('sand',(1250-60*li(25.6,27.1,t),770,2100)); return vig(shade(view('sand',cam),t),.2)
