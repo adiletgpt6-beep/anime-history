@@ -12,8 +12,8 @@ def head(url):
 P=dict((art.OR[int(a)],b) for a,b in (x.split(':') for x in jobs)); end=time.time()+wait; ok={}
 while P and time.time()<end:
     for n,j in list(P.items()):
-        C=[f'{B}/hf_{(d0+dt.timedelta(seconds=s)).strftime("%Y%m%d_%H%M%S")}_{j}.{k}' for s in range(-3,30)]
-        with TP(16) as ex: r=[c for c,o in zip(C,ex.map(head,C)) if o]
+        C=[f'{B}/hf_{(d0+dt.timedelta(seconds=s)).strftime("%Y%m%d_%H%M%S")}_{j}.{k}' for s in range(-3,int(os.environ.get("RG","60")))]
+        with TP(40) as ex: r=[c for c,o in zip(C,ex.map(head,C)) if o]
         if r:
             b=get(r[0])
             if b: open(f'{G}/{n}.{k}','wb').write(b); ok[n]=j; del P[n]
