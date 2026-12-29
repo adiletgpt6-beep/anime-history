@@ -2,7 +2,8 @@
 import sys,json,re,difflib,subprocess as sp,numpy as np
 from faster_whisper import WhisperModel
 A,TX,O=sys.argv[1:4]; LG=sys.argv[4] if len(sys.argv)>4 else 'ru'; txt=re.sub(r'\[[^\]]*\]','',open(TX).read()); S=[w for w in txt.split() if re.search(r'\w',w)]
-m=WhisperModel('small',compute_type='int8'); seg,_=m.transcribe(A,language=LG,word_timestamps=True,initial_prompt=txt[:400],condition_on_previous_text=True); H=[(w.word.strip(),w.start,w.end) for s in seg for w in s.words]
+m=WhisperModel('small',compute_type='int8'); hear=lambda **k:[(w.word.strip(),w.start,w.end) for s in m.transcribe(A,language=LG,word_timestamps=True,**k)[0] for w in s.words]; H=hear(initial_prompt=txt[:400],condition_on_previous_text=True)
+if len(H)<len(S)*.93: H2=hear(condition_on_previous_text=False); H=max(H,H2,key=len)      # whisper sometimes skips a passage that it was shown as a prompt
 n=lambda w:re.sub(r'[^\w]','',w.lower()).replace('ё','е'); a=[n(w) for w in S]; b=[n(w[0]) for w in H]; R=[None]*len(S); bad=[]
 for t,i0,i1,j0,j1 in difflib.SequenceMatcher(None,a,b,autojunk=False).get_opcodes():
     if t=='equal':
