@@ -102,7 +102,7 @@ def hit(t,a,b):
         u=li(t0,t0+.40,t)
         if 0<u<1: p,q=np.array(p,np.float32),np.array(q,np.float32); e=p+(q-p)*u; d=(q-p)/np.hypot(*(q-p)); f=glow(f,[pl(e-d*190,e)],cam,13,.95,**(RED if red else {}))
         return f
-    f=fly(f,s+.38,(X0+520,Y0-760),(X0-640,Y0+520),False,1); f=fly(f,s+1.18,(X0-520,Y0-330),tuple(TK[2][-1]),True,0); v=t-(s+1.57)
+    f=fly(f,s+.38,(X0+560,Y0-700),(X0+120,Y0+620),False,1); f=fly(f,s+1.18,(X0-520,Y0-330),tuple(TK[2][-1]),True,0); v=t-(s+1.57)
     if v>0: f=sand(f,[TK[2]],cam); f=glow(f,[TK[2]],cam,15,1-.6*ss(0,.9,v),**RED); f=tipglow(f,TK[2][-1],cam,190,.9*math.exp(-v*4)); f=shake(f,v,1.2)
     return f
 def lookup(t,a,b):
@@ -152,7 +152,7 @@ def fall(t,a,b):
     return shake(vig(f,.4),vv,.8)
 def half(t,a,b):
     s=S['half']; cam=cp(X0-20,1390,1330-70*li(a,b,t)); y0,y1,y2=2020,1300,940; f=desk(cam); g=wob((X0-150,y0),(X0-148,y1),n=30,a=2,seed=81); f=pw(f,[g,wob((X0-260,y0),(X0-40,y0),n=8,a=1,seed=82),wob((X0-240,y1),(X0-60,y1),n=8,a=1,seed=83)],cam,13); k=ss(s+.75,s+1.55,t); h=wob((X0-148,y1),(X0-146,y2),n=20,a=2,seed=84); p,tip=part(h,k); f=pw(f,[p],cam,13) if k>0 else f; f=glow(f,[p],cam,13,.85) if k>0 else f; kt=ss(s+1.5,s+1.65,t); f=pw(f,[part(wob((X0-240,y2),(X0-60,y2),n=8,a=1,seed=85),kt)[0]],cam,13) if kt>0 else f
-    kn=li(s+1.3,s+2.0,t); f=pnum(f,cam,'+50%',230,X0+230,(y1+y2)/2,kn); w=nmask('+50%',230).shape[1]; return vig(put_hand(f,cam,tip if t<s+1.3 else wr(kn,X0+230-w/2,X0+230+w/2,(y1+y2)/2),lift=.9*(1-ss(s+.35,s+.75,t))+1.6*ss(s+2.05,s+2.4,t),sc=.6),.38)
+    kn=li(s+1.3,s+2.0,t); f=pnum(f,cam,'+50%',220,X0+205,(y1+y2)/2,kn); w=nmask('+50%',220).shape[1]; return vig(put_hand(f,cam,tip if t<s+1.3 else wr(kn,X0+205-w/2,X0+205+w/2,(y1+y2)/2),lift=.9*(1-ss(s+.35,s+.75,t))+1.6*ss(s+2.05,s+2.4,t),sc=.6),.38)
 # ================= 1.3 Four thousand boxes =================
 CE=20.; GX,GY=X0-26*CE,1385-40*CE                                          # 52 weeks across, 80 years down
 def grid(f,cam,rows=80,al=1):
