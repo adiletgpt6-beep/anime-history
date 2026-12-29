@@ -90,8 +90,8 @@ def look(t): return mov('man',S['pause']+2.0,S['pause']+3.55,t,(.56,.47,.92),(.5
 # ================= chapter 3: line and square =================
 def inner(t):
     a=S['inner']; cam=fit('sand',(1450-220*ss(a-.3,a+1.9,t),775,1930-760*ss(a-.3,a+1.9,t))); f=vig(sand(view('sand',cam),[*SQ,LN,*TK],cam),.28)*(1-.42*ss(a-.3,a+.3,t)); k=ss(a+.45,a+1.45,t); return glow(f,[part(INS,k)[0]],cam,16,.95*ss(a+.4,a+.6,t)) if k>0 else f
-def aer(t,cam,sides=(),al=.9,ln=0,man_=0,lnal=1):
-    f=view('aer',cam); segs=[AS[i] for i in range(4)] if al>0 else []
+def aer(t,cam,sides=(),al=.9,ln=0,man_=0,lnal=1,dim=1):
+    f=view('aer',cam)*dim; segs=[AS[i] for i in range(4)] if al>0 else []
     if al>0: f=sand(f,segs,cam,al)
     if ln>0: p=part(AL,ln)[0]; f=sand(f,[p],cam,.9); f=glow(f,[p],cam,10,.7*lnal)
     for i,v in sides: f=glow(f,[AS[i]],cam,16,v)
@@ -104,7 +104,7 @@ def term(t):
     a=S['term']; f=pan('within',(1376,800,2650),(1376,830,2150),a-.2,S['hadith'],t,.3); return f*(1+.10*ss(a+.9,a+1.3,t))
 def hadith(t): return pan('med',(1330,860,1900),(1400,850,2350),S['hadith']-.2,S['hadith']+2.0,t)
 def around(t):
-    a=S['hadith']+1.95; u=ss(a-.1,a+2.8,t); return aer(t,fit('aer',(1262+80*u,776,1250+520*u)),[(i,ss(0,.2,t-(a+.35+j*.42))*(1-.45*ss(.5,1.3,t-(a+.35+j*.42)))) for j,i in enumerate((0,1,2,3))],al=.9*ss(a-.1,a+.5,t),man_=1)
+    a=S['hadith']+1.95; u=ss(a-.1,a+2.8,t); return aer(t,fit('aer',(1262+80*u,776,1250+520*u)),[(i,ss(0,.2,t-(a+.35+j*.42))*(1-.45*ss(.5,1.3,t-(a+.35+j*.42)))) for j,i in enumerate((0,1,2,3))],al=.9*ss(a-.1,a+.5,t),man_=1,dim=1-.2*ss(a,a+.5,t))
 def form(t):
     a=S['form']; cam=fit('sand',(1220,CY,1500-170*li(a-.2,a+2,t))); f=vig(sand(view('sand',cam),[*SQ,LN,*TK],cam),.3)*.66; P=np.vstack(SQ); k=li(a+.2,a+1.7,t); n=len(P); i=int(k*(n-1)); j=max(0,i-22); f=glow(f,SQ,cam,10,.35*ss(a,a+.4,t)); return tipglow(glow(f,[P[j:i+1]],cam,16,.95),P[i],cam,110,.6) if i>j else f
 def roadn(t):
@@ -112,7 +112,7 @@ def roadn(t):
 def frame_(t):
     a=S['frame']; cam=fit('aer',(1300,776,1680-90*li(a-.1,a+1.2,t))); f=view('aer',cam); O=((0,-1),(1,0),(0,1),(-1,0)); v=t-(a+.42); d=(1-ss(-.42,0,v))*900; seg=[AS[i]+np.array(O[i],np.float32)*d for i in range(4)]; f=sand(f,seg,cam,.9); f=glow(f,seg,cam,15,.55+.45*(1-ss(0,.5,v))); s=math.exp(-max(v,0)*9)*(v>0)*9; f=zoom(f,1.012,s*math.sin(v*70),s*math.cos(v*55)); return vig(f,.32)
 def sides(t):
-    a=S['sides']; b=fit('aer',(1300,776,1590)); u=li(a-.1,S['old'],t); cam=fit('aer',(1300,776,1590-120*u)); at=((1,.30),(3,1.16),(2,1.96),(0,2.72)); return aer(t,cam,[(i,ss(0,.12,t-a-o)*(1-.62*ss(.45,.9,t-a-o))) for i,o in at],man_=1)*(1-.0*u)
+    a=S['sides']; b=fit('aer',(1300,776,1590)); u=li(a-.1,S['old'],t); cam=fit('aer',(1300,776,1590-120*u)); at=((1,.30),(3,1.16),(2,1.96),(0,2.72)); return aer(t,cam,[(i,ss(0,.12,t-a-o)*(1-.62*ss(.45,.9,t-a-o))) for i,o in at],man_=1,dim=.86-.14*ss(a-.1,a+.3,t))
 def old(t): return mov('oldfar',S['old']-.2,S['near']-.2,t,(.5,.5,.95),(.60,.46,.74),rate=.82)
 def near(t):
     a=S['near']; b=S['count']-.25; cam=fit('sand',(1230,CY,1500-200*li(a-.2,b,t))); f=vig(sand(view('sand',cam),[*SQ,LN],cam),.3)*.62; k=ss(a+.55,a+3.0,t); X=CX+6+(A-26)*k; f=glow(f,SQ,cam,10,.55); f=glow(f,[INS],cam,9,.45); n=9
@@ -153,13 +153,13 @@ def filled(f,cam,n,al=1,col=(58,54,60)):
             p=np.array([(GX+i*CE+d,GY+j*CE+d),(GX+(i+1)*CE-d,GY+(j+1)*CE-d)])*z+M[:,2]; cv2.rectangle(m,tuple(int(v*8) for v in p[0]),tuple(int(v*8) for v in p[1]),255,-1,cv2.LINE_AA,3)
     h=.78+.22*np.sin((xx+yy)*.55); m=np.clip(m.astype(np.float32)/255*h*(.9+.12*grain(cam)),0,1)[...,None]*al; return f*(1-m*.82)+C(*col)*m*.82
 def cell(t):
-    a=S['cell']; u=ss(a+1.15,S['sheet']+.2,t); cam=fit('desk',(GX+120+(PX-GX-120)*u,GY+70+(PY-GY-70)*u,760+1250*u)); f=desk(cam); c=[(GX,GY),(GX+CE,GY),(GX+CE,GY+CE),(GX,GY+CE),(GX,GY)]; P=np.vstack([wob(c[i],c[i+1],n=8,a=.3,seed=41+i) for i in range(4)]); k=li(a+.15,a+1.25,t); g=ss(a+1.35,S['sheet']+1.0,t); cols,rows=1+79*g**1.6,1+51*g**1.6; f=cells(f,cam,cols,rows) if g>0 else paper(f,[part(P,k)[0]],(cam[0],cam[1],cam[2]),.9) if k>0 else f
-    tip=part(P,k)[1] if k>0 else P[0]; return vig(put_hand(f,cam,(tip[0]+500*g,tip[1]+380*g),lift=.6*(1-ss(a-.1,a+.15,t))+2.2*ss(a+1.25,a+1.8,t),sc=.62,al=1-ss(a+1.7,a+2.2,t)),.36)
+    a=S['cell']; u=ss(a+1.15,S['sheet']+.2,t); cam=fit('desk',(GX+120+(PX-GX-120)*u,GY+70+(PY-GY-70)*u,600+1410*u)); f=desk(cam); c=[(GX,GY),(GX+CE,GY),(GX+CE,GY+CE),(GX,GY+CE),(GX,GY)]; P=np.vstack([wob(c[i],c[i+1],n=8,a=.3,seed=41+i) for i in range(4)]); k=li(a+.15,a+1.25,t); g=ss(a+1.35,S['sheet']+1.0,t); cols,rows=1+79*g**1.6,1+51*g**1.6; f=cells(f,cam,cols,rows) if g>0 else paper(f,[part(P,k)[0]],(cam[0],cam[1],cam[2]),.9) if k>0 else f
+    tip=part(P,k)[1] if k>0 else P[0]; return vig(put_hand(f,cam,(tip[0]+500*g,tip[1]+380*g),lift=.6*(1-ss(a-.1,a+.15,t))+2.2*ss(a+1.25,a+1.8,t),sc=.46,al=1-ss(a+1.7,a+2.2,t)),.36)
 def sheet(t):
     a=S['sheet']; cam=fit('desk',(PX,PY,1950+560*ss(a-.2,a+2.4,t))); g=ss(S['cell']+1.35,a+1.0,t); f=cells(desk(cam),cam,1+79*g**1.6,1+51*g**1.6); E_=[np.array(q,np.float32) for q in (((GX,GY),(GX+80*CE,GY)),((GX+80*CE,GY),(GX+80*CE,GY+52*CE)),((GX+80*CE,GY+52*CE),(GX,GY+52*CE)),((GX,GY+52*CE),(GX,GY)))]; return vig(glow(f,E_,cam,7,.7*ss(a+1.1,a+1.5,t)*(1-.5*ss(a+1.9,a+2.6,t))),.36)
 def thirty(t): return gnum(mov('man',S['thirty']-.25,S['thirty']+1.5,t,(.60,.46,.86),(.61,.45,.78),off=1.2),'30',300,W*.20,H*.40,ss(S['thirty']+.1,S['thirty']+.4,t))
 def lived(t):
-    a=S['thirty']+1.4; k=ss(a+.05,a+2.0,t); n=1560*k; cam=fit('desk',(PX-170*(1-k),PY,2050+150*li(a,a+2.6,t))); f=filled(cells(desk(cam),cam,80,52),cam,n); x=GX+(n/52)*CE; f=put_hand(f,cam,(x,GY+52*CE*(.5+.46*math.sin(t*21))),lift=1.6*ss(a+2.0,a+2.5,t)); return f if False else gnum(vig(f,.36),str(int(1500*k)//10*10) if k<1 else '1500',210,W*.73,H*.50,ss(a+.1,a+.4,t))
+    a=S['thirty']+1.4; k=ss(a+.05,a+2.0,t); n=1560*k; cam=fit('desk',(PX-170*(1-k),PY,2050+150*li(a,a+2.6,t))); f=filled(cells(desk(cam),cam,80,52),cam,n); x=GX+(n/52)*CE; f=put_hand(f,cam,(x,GY+52*CE*(.5+.46*math.sin(t*21))),lift=1.6*ss(a+2.0,a+2.5,t)); f=vig(f,.36); q=scr((GX+15*CE,GY+26*CE),cam); return gnum(f,str(int(1500*k)//10*10) if k<1 else '1500',185,q[0],q[1],ss(a+1.05,a+1.45,t))
 def noerase(t): a=S['noerase']; return mov('eraser',a-.1,S['scary']-.25,t,(.46,.5,.95),(.44,.55,.80),rate=.95)
 def scary(t): a=S['scary']; cam=fit('man',(1800,470,900-130*li(a-.25,a+1.1,t))); return vig(view('man',cam),.5,.15)*.9
 def wait(t): return mov('dawn',S['wait']-.15,S['notfear']-.1,t,(.56,.45,.92),(.57,.44,.84),off=.5)
@@ -178,10 +178,10 @@ def plot(t,h=False):
         g=view('house',cam); n=9; m=np.zeros((n,n),np.float32); r=np.random.default_rng(3).random((n,n))*.35
         for i in range(n):
             for j in range(n): m[i,j]=ss(0,.16,(t-b)/1.75-((n-1-i)+j)/(2*n)*.72-r[i,j]*.5+.02)
-        M=mat(cam); z=M[0,0]; c=np.float32([[1330/n*z,0,730*z+M[0,2]+665/n*z],[0,1290/n*z,115*z+M[1,2]+645/n*z]]); q=cv2.warpAffine(m,c,(W,H),flags=cv2.INTER_NEAREST); q=cv2.GaussianBlur(q,(0,0),3)[...,None]; q=np.maximum(q,ss(b+1.75,b+2.2,t)); e=np.abs(q-.5)<.45; f=f*(1-q)+g*q+C(60,120,150)*(q*(1-q)*4)*.35
+        M=mat(cam); z=M[0,0]; c=np.float32([[1172/n*z,0,792*z+M[0,2]+586/n*z],[0,1150/n*z,190*z+M[1,2]+575/n*z]]); q=cv2.warpAffine(m,c,(W,H),flags=cv2.INTER_NEAREST); q=cv2.GaussianBlur(q,(0,0),3)[...,None]; q=np.maximum(q,ss(b+1.75,b+2.2,t)); e=np.abs(q-.5)<.45; f=f*(1-q)+g*q+C(60,120,150)*(q*(1-q)*4)*.35
     if k>0: f=glow(f,[part(P,k)[0]],cam,10,.95*(1-.55*ss(b,b+1.2,t)))
     fogm=1-ss(a-.2,a+.75,t)
-    if fogm>0: fa=np.clip(fogm*1.25-.25*np.clip(RAD,0,1)[...,None]+.12*c1.grain((1376,768,1300+200*t%50))[...,None]*0,0,1); f=f*(1-fa)+C(226,222,214)*fa
+    if fogm>0: fa=np.clip(fogm*1.25-.25*np.clip(RAD,0,1)[...,None],0,1); f=f*(1-fa)+C(226,222,214)*fa
     return vig(f,.2)
 # start time, shot, length of the dissolve into it
 SH=[(aerial,0,0),(town,42.9,1.1),(heat,S['heat']-.1,.18),(shade,S['shade']-.1,.35),(sit,S['sit']-.1,.3),(topic,S['topic']-.2,.4),(howlong,S['howlong']-.15,.35),(manage,S['manage']-.1,.2),(lose,S['lose']-.1,.2),(speech,S['speech']-.35,.55),(draw,S['draw']-.15,.4),
