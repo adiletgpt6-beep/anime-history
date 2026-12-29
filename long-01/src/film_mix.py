@@ -59,8 +59,8 @@ A('wind','b10',-.2,'b11',0,-11,off=9,fi=.5,fo=.6); A('sandfx','b10',-.1,'b11',0,
 A('brick','b13',-.1,'b14',-.1,-9,off=.1,fi=.1,fo=.4); A('birds','b14',-.2,'b15',.1,-12,off=2,fi=.4,fo=.5); A('soil','b14',.2,'b14',2.4,-14,off=1,fi=.2,fo=.5); A('wind','b15',-.2,'b16',0,-13,off=3,fi=.5,fo=.6); add(fx,'whoosh',q('b17',1.7),q('b17',3.3),V-13,off=.7,fi=.4,fo=.6)
 A('palm','b18',-.3,'b19',0,-18,off=6,fi=.5,fo=.5); A('wind','b19',-.4,'b23',0,-16,off=2,fi=.6,fo=.6)
 for d in (-.37,.56): add(fx,'whoosh',q('b20',d),q('b20',d+.75),V-13,off=1.1,fi=.1,fo=.3)
-add(fx,'thud',q('b20',.20),q('b20',1.5),V-3,fi=.01,fo=.6); add(fx,'thud',q('b20',1.14),q('b20',2.0),V-13,fi=.01,fo=.4); A('rumble','b22',.2,'b23',-.1,-9,off=2.6,fi=.7,fo=.8)
-A('steps','b23',-.2,'b25',-.05,-11,off=4,fi=.2,fo=.05); add(fx,'thud',q('b25',.18),q('b25',1.6),V-3,fi=.01,fo=.6); add(fx,'sandfx',q('b25',.15),q('b25',1.4),V-8,off=3,fi=.02,fo=.6)
+add(fx,'thud',q('b20',.20),q('b20',1.5),V-9,fi=.01,fo=.6); add(fx,'thud',q('b20',1.14),q('b20',2.0),V-13,fi=.01,fo=.4); A('rumble','b22',.2,'b23',-.1,-9,off=2.6,fi=.7,fo=.8)
+A('steps','b23',-.2,'b25',-.05,-11,off=4,fi=.2,fo=.05); add(fx,'thud',q('b25',.18),q('b25',1.6),V-8,fi=.01,fo=.6); add(fx,'sandfx',q('b25',.15),q('b25',1.4),V-8,off=3,fi=.02,fo=.6)
 A('wind','c1',-.5,'c2',.1,-13,off=11,fi=.6,fo=.6); A('library','c2',-.2,'c5',.1,-15,off=3,fi=.5,fo=.6); A('birds','c5',-.2,'c7',0,-20,off=5,fi=.4,fo=.4)
 A('pencil','c7',.1,'c7',1.45,-9,off=4,fi=.05,fo=.1); A('pencil','c8',-.05,'c8',1.05,-8,off=2,fi=.05,fo=.1); A('watch','c9',-.2,'c10',0,-13,off=0,fi=.1,fo=.3); A('library','c10',-.1,'c11',0,-18,off=12,fi=.3,fo=.3); A('steam','c11',.0,'c12',-.1,-22,off=3,fi=.2,fo=.3); A('pencil','c12',.75,'c12',1.9,-10,off=3,fi=.03,fo=.08)
 A('watch','c13',-.2,'c14',0,-16,off=2,fi=.2,fo=.3); A('pencil','c14',.2,'c14',1.9,-9,off=5,fi=.05,fo=.1); A('rumble','c14',1.4,'c15',-.2,-9,off=2.6,fi=.4,fo=.6); A('paperwind','c15',-.3,'c16',.1,-9,off=1,fi=.3,fo=.5); A('train','c16',-.2,'c17',.1,-8,off=1,fi=.2,fo=.4); A('train','c17',-.1,'c18',-.1,-13,off=5,fi=.3,fo=.6); A('birds','c17',-.1,'c18',-.1,-17,off=1,fi=.3,fo=.4)
@@ -89,7 +89,7 @@ HB={n:hbed(n) for n in ('hum','hum2','hum3','hum4')}
 def hum_(n,t0,t1,db=0,fi=1.8,fo=1.8,off=0):
     s=HB[n]; N_=int((t1-t0)*SR); x=s[int(off*SR):][:N_]; k=int(2.5*SR); u=np.linspace(0,np.pi/2,k)[:,None]
     while len(x)<N_: x=np.concatenate([x[:-k],x[-k:]*np.cos(u)+s[:k]*np.sin(u),s[k:]])[:N_]
-    x=x*10**((V-11.5+db)/20); a,b=int(fi*SR),int(fo*SR); x[:a]*=np.sin(np.linspace(0,np.pi/2,a))[:,None]**2; x[-b:]*=np.cos(np.linspace(0,np.pi/2,b))[:,None]**2; p=int(t0*SR); m=min(len(x),N-p); hm[p:p+m]+=x[:m].astype(np.float32)
+    x=x*10**((V-10+db)/20); a,b=int(fi*SR),int(fo*SR); x[:a]*=np.sin(np.linspace(0,np.pi/2,a))[:,None]**2; x[-b:]*=np.cos(np.linspace(0,np.pi/2,b))[:,None]**2; p=int(t0*SR); m=min(len(x),N-p); hm[p:p+m]+=x[:m].astype(np.float32)
 for n,t0,t1,db in (('hum',0,22.3,0),('hum',31.0,P['speech']+.2,0),('hum2',P['pause']-.8,P['hadith']+.2,0),('hum',P['form']-.3,P['count']+.9,0),('hum2',P['count']-.9,P['noerase']+.6,-.5),('hum3',P['noerase']-1.0,P['wait']+.8,0),('hum4',P['wait']-.8,q('a2',1.0),0),
 ('hum3',q('a2',-.8),q('a7',.2),0),('hum3',q('a9',-.3),q('a20',.9),0),('hum2',q('a20',-.9),q('a26',.9),0),('hum3',q('a26',-.9),q('a29',.7),.5),('hum4',q('a29',-1.1),q('b1',.6),0),('hum3',q('b1',-1.2),q('b3',.9),.5),('hum2',q('b3',-.9),q('b8',.9),0),('hum3',q('b8',-.9),q('b10',-.05),0),
 ('hum4',q('b13',-.5),q('b16',.9),0),('hum3',q('b16',-.9),q('b18',.0),0),('hum3',q('b23',-.3),q('c2',.9),.5),('hum2',q('c2',-.9),q('c13',.9),-1),('hum3',q('c13',-.9),q('c16',.9),0),('hum',q('c16',-.9),q('c27',0),-1),('hum2',q('c29',-.3),q('d2',.2),-.5),
