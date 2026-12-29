@@ -30,7 +30,7 @@ def flow(n,k):
     f,c,s=lv(n)
     if k not in c:
         keep(c,3); F=DIS.calc(g8(f[k]),g8(s),None); F=cv2.GaussianBlur(np.dstack([cv2.medianBlur(F[...,0],5),cv2.medianBlur(F[...,1],5)]),(0,0),1.6); h,w=s.shape[:2]; gx,gy=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32)); wp=cv2.remap(s,gx+F[...,0],gy+F[...,1],cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).astype(np.float32); d=f[k].astype(np.float32)-wp; e=np.maximum(cv2.GaussianBlur(np.abs(d).max(2),(0,0),3.2),cv2.GaussianBlur(cv2.dilate(cv2.GaussianBlur(np.abs(d).max(2),(0,0),.9),np.ones((9,9))),(0,0),3)*.55)
-        big=cv2.GaussianBlur(np.hypot(F[...,0],F[...,1]),(0,0),5); ok=(1-np.clip((e-16)/22,0,1))*(1-np.clip((big-16)/12,0,1)); c[k]=(F,cv2.GaussianBlur(d*ok[...,None],(0,0),9),cv2.GaussianBlur(ok.astype(np.float32),(0,0),2.2))
+        big=cv2.GaussianBlur(np.hypot(F[...,0],F[...,1]),(0,0),5); gr=cv2.GaussianBlur(sum(np.abs(cv2.Sobel(F[...,i],cv2.CV_32F,1-j,j,ksize=3))/8 for i in (0,1) for j in (0,1)).astype(np.float32),(0,0),4); ok=(1-np.clip((e-15)/18,0,1))*(1-np.clip((big-9)/9,0,1))*(1-np.clip((gr-.22)/.3,0,1)); c[k]=(F,cv2.GaussianBlur(d*ok[...,None],(0,0),9),cv2.GaussianBlur(ok.astype(np.float32),(0,0),2.2))
     return c[k]
 def live(n,q,cam):
     f,_,s=lv(n); q=min(max(q,0),len(f)-1.001); k=int(q); u=q-k; A_,B_=flow(n,k),flow(n,min(k+1,len(f)-1)); F,D,O=(a*(1-u)+b*u for a,b in zip(A_,B_)); h,w=s.shape[:2]; H0,W0=img(n).shape[:2]; cx,cy,cw=cam; z=cw/W; sx,sy=w/W0,h/H0
