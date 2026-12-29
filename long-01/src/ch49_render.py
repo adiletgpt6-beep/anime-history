@@ -184,13 +184,21 @@ def stones(t,cam,n=1,f_=1):
     f=view('stones0',cam)
     if n<1 or f_<1 or True:
         g=view('stones',cam); m=np.maximum(cv2.warpAffine(stmask('near'),mat(cam),(W,H))*n,cv2.warpAffine(stmask('far'),mat(cam),(W,H))*f_)[...,None]; return f*(1-m)+g*m
+SP=np.float32([(135,262),(170,200),(225,145),(320,108),(440,86),(550,102),(650,140),(715,180),(740,230),(760,280),(745,325),(705,362),(590,378),(470,396),(330,385),(230,375),(180,355),(150,310)])*1.1111+np.float32((200,760)); SPC=(700.,1028.)
+def rock(f,x,y,z,ang):
+    """the drawn stone itself, cut out and turned, flies through the air"""
+    if 'rock' not in _st: m=np.zeros((1536,2752),np.uint8); cv2.fillPoly(m,[np.round(SP).astype(np.int32)],255,cv2.LINE_AA); _st['rock']=m
+    c,n=math.cos(ang)*z,math.sin(ang)*z; M=np.float32([[c,-n,x-c*SPC[0]+n*SPC[1]],[n,c,y-n*SPC[0]-c*SPC[1]]]); g=cv2.warpAffine(img('stones'),M,(W,H),flags=cv2.INTER_AREA if z<.7 else cv2.INTER_LINEAR).astype(np.float32); m=cv2.warpAffine(_st['rock'],M,(W,H),flags=cv2.INTER_AREA if z<.7 else cv2.INTER_LINEAR)[...,None]/255.; return f*(1-m)+g*m
 def b19(t,a,b):
-    s=S['b20']; tn,tf=s+.25,s+1.18; cam=fit('stones',(1376,800,2660-160*li(a,b,t))); f=stones(t,cam,ss(tn-.03,tn+.05,t),ss(tf-.03,tf+.05,t))
-    for t0,(x,y),r0,r1 in ((tn,NEAR,60,190),(tf,FARS,60,17)):
-        u=li(t0-.62,t0,t)
-        if 0<u<1: q=scr((-300+(x+300)*u,900+(y-900)*u-620*math.sin(math.pi*u)*(1 if r1>50 else 1.1)),cam); r=(r0+(r1-r0)*u)*W/cam[2]; m=np.zeros((H,W),np.uint8); cv2.ellipse(m,(int(q[0]*8),int(q[1]*8)),(int(r*8),int(r*5.6)),t*160,0,360,255,-1,cv2.LINE_AA,3); m=m[...,None]/255.; f=f*(1-m)+C(66,40,44)*m
+    s=S['b20']; tn,tf=s+.25,s+1.18; cam=fit('stones',(1376,800,2660-160*li(a,b,t))); z=W/cam[2]; f=stones(t,cam,0,0)
+    for t0,(x,y),k in ((tn,NEAR,1),(tf,FARS,.12)):
         v=t-t0
-        if v>0: q=scr((x,y+(90 if r1>50 else 8)),cam); k=1 if r1>50 else .3; f=spot(f,q[0],q[1],(60+420*v)*k,.5*math.exp(-v*4.5),(190,205,235))
+        if v>0:
+            for d in (-1,1): q=scr((x+d*(330+300*v)*k,y+(150 if k==1 else 10)),cam); f=spot(f,q[0],q[1],(70+330*v)*max(k,.25),.55*math.exp(-v*4),(150,180,225))
+    g=stones(t,cam); m=np.maximum(cv2.warpAffine(stmask('near'),mat(cam),(W,H))*(t>=tn),cv2.warpAffine(stmask('far'),mat(cam),(W,H))*(t>=tf))[...,None]; f=f*(1-m)+g*m
+    for t0,(x,y),z0,z1 in ((tn,(SPC[0],SPC[1]),.75,1.),(tf,(FARS[0],FARS[1]-6),.34,.075)):
+        u=li(t0-.62,t0,t)
+        if 0<u<1: q=scr((-420+(x+420)*u,980+(y-980)*u-700*math.sin(math.pi*u)),cam); f=rock(f,q[0],q[1],(z0+(z1-z0)*u)*z,(1-u)*-5.2)
     v=t-tn; return vig(zoom(f,1.008,9*math.exp(-max(v,0)*9)*math.sin(v*65)*(v>0),7*math.exp(-max(v,0)*9)*math.cos(v*55)*(v>0)),.25)
 def b21(t,a,b): u=ss(a,b,t); cam=fit('stones',(1376+440*u,768-70*u,2600-1650*u)); f=stones(t,cam); q=scr(FARS,cam); return vig(spot(f,q[0],q[1]-8,70+150*u,.95*ss(a+.5,a+1.1,t),(90,195,255)),.3)
 def b22(t,a,b): u=ss(a,b,t); cam=fit('stones',(1100-330*u,960+30*u,2000-650*u)); f=stones(t,cam)*(1-.38*ss(a+.4,a+1.3,t)); q=scr(NEAR,cam); return vig(spot(f,q[0],q[1],330,.42*ss(a+.7,a+1.4,t),(30,30,235)),.45)
