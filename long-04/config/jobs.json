@@ -55,7 +55,7 @@
 },
 "close": {
 "mp4": "c369c854-a29a-4d76-b46f-6364f4c862c9",
-"png": "097e48ff-5818-44b7-badc-af40519b0414"
+"png": "5e7256b3-a90d-4042-b118-7e1b1dc288d7"
 },
 "crowd": {
 "png": "052ceeb6-c652-4e04-aec2-f4045c002e4b"
@@ -89,6 +89,7 @@
 "png": "2fc22c87-ab8a-4d8d-ab3a-f92f2ca7a332"
 },
 "ear": {
+"mp4": "d615ef53-4fbd-4f96-804b-d66e62b501ca",
 "png": "b205084e-065e-4083-b893-c865784db428"
 },
 "earth": {
@@ -148,6 +149,7 @@
 "png": "36f50c78-e336-4b25-92d0-12bf10e29dc3"
 },
 "idea": {
+"mp4": "f2e1c689-352d-47fc-8059-de231b467e0e",
 "png": "cb5b9005-b57a-418e-b272-9b9b22605aef"
 },
 "jet": {
@@ -155,6 +157,7 @@
 "png": "619dc001-f8a1-4c29-a3ce-518796c1d698"
 },
 "kid": {
+"mp4": "5fe35692-7966-4b87-80cc-7de44a8cb081",
 "png": "da38cd91-5f65-4068-b442-a91dd503b05e"
 },
 "kind": {
@@ -178,6 +181,7 @@
 "png": "be60b8f8-3526-4dfb-834e-01c1a0176332"
 },
 "meet": {
+"mp4": "5db6e810-e870-493c-b38f-be1d17ebd211",
 "png": "8d3012c8-e16f-40ae-a5c5-0ad34aaafada"
 },
 "notice1": {
@@ -210,6 +214,7 @@
 "png": "8e940c57-00ca-45d0-988e-4b60f202ae0e"
 },
 "phones": {
+"mp4": "139d59ce-92fd-42cc-9e0e-dc83f232b895",
 "png": "1cab2343-1297-4b19-86a1-d04ac19b2f25"
 },
 "point": {
@@ -225,6 +230,7 @@
 "png": "f81e7fe3-3d01-48a9-b366-ea3c711bf5e7"
 },
 "road": {
+"mp4": "4e0eb5ce-a160-4cba-a2c3-4bae44b77ea6",
 "png": "95677d6d-04d0-4369-90b1-51447e4f1eb7"
 },
 "run": {
@@ -244,6 +250,7 @@
 "png": "b75cc76c-d533-46fa-b925-6e532faec9e4"
 },
 "shield": {
+"mp4": "bba8f769-5e7a-4411-9c2d-b06e666d3495",
 "png": "e4b03835-10ef-416f-b2d5-af4c2424cdfa"
 },
 "shrug": {
@@ -295,6 +302,7 @@
 "png": "70d2d271-b72a-48a6-986a-85281682ae6e"
 },
 "three": {
+"mp4": "95222b66-c444-497c-8214-999f01c7833a",
 "png": "7cb3b24c-7595-4faf-b0d7-7e79793d7ca9"
 },
 "titanic": {
