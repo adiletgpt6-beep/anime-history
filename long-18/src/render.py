@@ -128,7 +128,7 @@ def tally(t,a,b):
     for i in range(25):
         g,j=divmod(i,5); x=660+g*250; q=ss(a+1.5+i*.075,a+1.62+i*.075,t)
         if q>0: s+=partm([pl((x+j*42,600),(x+j*42-6,920)) if j<4 else pl((x-34,880),(x+160,640))],q)[0]
-    return pnum(pw(f,s,cam,13),cam,'25',310,2110,760,ss(a+3.2,a+3.6,t))
+    return pnum(pw(f,s,cam,13),cam,'25',270,2070,760,ss(a+3.2,a+3.6,t))
 def rise(t,a,b):
     cam=desk(1376,760,1950-100*li(a,b,t)); f=sheet(cam); f=pw(f,[pl((720,330),(720,1160),(2060,1160))],cam,10); r=np.random.default_rng(4); n=33
     for i in range(n):
@@ -152,7 +152,7 @@ def many(n,s,d0=.1,d1=1.9,dn=1.0):
         for i in range(n):
             if i<k: x,y=520+(i%c)*52,330+(i//c)*60; p=[np.round((box(x-19,y-24,x+19,y+24)@M[:,:2].T+M[:,2])*8).astype(np.int32)]; cv2.fillPoly(m,p,255,cv2.LINE_AA,3); cv2.polylines(e,p,True,255,2,cv2.LINE_AA,3)
         for q,cl,al in ((m,BLUE,.62),(e,INK,.8)): z=(q.astype(np.float32)/255*(.86+.1*grain(cam)))[...,None]*al; g=g*(1-z)+C(*cl)*z
-        return pnum(g,cam,s,250,2010,560,ss(a+dn,a+dn+.45,t))
+        return pnum(g,cam,s,220,1965,560,ss(a+dn,a+dn+.45,t))
     return f
 def clocks(n):
     def f(t,a,b):
@@ -166,9 +166,9 @@ def hours(t,a,b):
     for x0,n,t0,t1,col in ((820,35,a+.15,s1+3.6,GRN),(1530,50,s2+.1,s2+1.7,BLUE)):
         k=li(t0,t1,t)*n; sg=[]
         for i in range(n):
-            if i<k: c,r=i%5,i//5; x,y=x0+c*82,1190-r*82; ex=n==50 and i>=35; f=fill(f,x-35,y-35,x+35,y+35,cam,.85,col) if not (ex and d>.5) else fill(f,x-35,y-35,x+35,y+35,cam,.55+.3*math.sin((t-s3)*5)**2,(66,72,214)); sg.append(box(x-35,y-35,x+35,y+35))
+            if i<k: c,r=i%5,i//5; x,y=x0+c*76,1210-r*76; ex=n==50 and i>=35; f=fill(f,x-32,y-32,x+32,y+32,cam,.85,col) if not (ex and d>.5) else fill(f,x-32,y-32,x+32,y+32,cam,.55+.3*math.sin((t-s3)*5)**2,(66,72,214)); sg.append(box(x-32,y-32,x+32,y+32))
         f=pw(f,sg,cam,6)
-    f=pnum(f,cam,'35',220,984,500,ss(s1+3.0,s1+3.4,t),1,GRN); f=pnum(f,cam,'50',220,1694,262,ss(s2+1.4,s2+1.8,t)); return pnum(f,cam,'15',250,2110,580,ss(s3+1.1,s3+1.5,t),1,REDP)
+    f=pnum(f,cam,'35',210,972,590,ss(s1+3.0,s1+3.4,t),1,GRN); f=pnum(f,cam,'50',210,1682,362,ss(s2+1.4,s2+1.8,t)); return pnum(f,cam,'15',250,2080,640,ss(s3+1.1,s3+1.5,t),1,REDP)
 def less15(t,a,b):
     """two roads of study, one is shorter"""
     cam=desk(1376,760,2050-120*li(a,b,t)); f=sheet(cam); q=ss(a+.2,a+1.9,t); x0=640
