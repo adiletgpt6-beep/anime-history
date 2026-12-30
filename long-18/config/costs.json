@@ -1,0 +1,20 @@
+{
+ "higgsfield": {
+  "nano_banana_2 2k": {
+   "count": 64,
+   "credits": 128
+  },
+  "wan3_0 480p silent 3s": {
+   "count": 47,
+   "credits": 105.75
+  },
+  "total": 233.75,
+  "approved_up_to": 290
+ },
+ "elevenlabs": {
+  "voice Alex ru": 4340,
+  "voice Alex en": 4689,
+  "corrected script ru": 1567,
+  "corrected script en": 1748
+ }
+}
