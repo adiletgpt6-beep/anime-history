@@ -83,9 +83,14 @@ def hundred(n,col,t0,t1,tn):
                 for p in person(*G_[r*10+c],84): cv2.fillPoly(m,[np.round((p@M[:,:2].T+M[:,2])*8).astype(np.int32)],255,cv2.LINE_AA,3)
         m=(m.astype(np.float32)/255*(.86+.10*grain(cam)))[...,None]; g=g*(1-m*.88)+C(*col)*m*.88; g=pw(g,[p for x,y in G_ for p in person(x,y,84)],cam,3.6,.75); return pnum(g,cam,str(n),330,MX,700,ss(tn,tn+.35,t),1,col)
     return f
+_mk={}
+def manmask():
+    if not _mk:
+        im=img('point'); h,w=im.shape[:2]; x0,x1,y0,y1=int(.545*w),int(.70*w),int(.21*h),int(.78*h); c_=im[y0:y1,x0:x1]; r=(int(.581*w)-x0,int(.272*h)-y0,int(.088*w),int(.462*h)); m=np.zeros(c_.shape[:2],np.uint8); cv2.grabCut(c_,m,r,np.zeros((1,65)),np.zeros((1,65)),6,cv2.GC_INIT_WITH_RECT); q=((m==1)|(m==3)).astype(np.uint8); n,lb,st,_=cv2.connectedComponentsWithStats(q); q=(lb==1+st[1:,4].argmax()).astype(np.uint8); q=cv2.morphologyEx(q,cv2.MORPH_CLOSE,np.ones((15,15))); M_=np.zeros((h,w),np.float32); M_[y0:y1,x0:x1]=q; _mk[0]=cv2.GaussianBlur(M_,(0,0),1.6)
+    return _mk[0]
 def alone(f,t,a,b):
     """the crowd goes, one man stays"""
-    k=ss(S['crowd']+.15,S['crowd']+1.25,t); c=F4_cam; q=scr((.612*2752,.42*1536),c[0]); r=c[0][2]; z=W/r; m=np.exp(-(((xx-q[0])/(104*z))**2+((yy-q[1])/(400*z))**2)**3)[...,None]; pale=C(196,206,214)*.93+cv2.GaussianBlur(f,(0,0),20)*.07; return f*(1-k*(1-m))+pale*k*(1-m)
+    k=ss(S['crowd']+.15,S['crowd']+1.25,t); cam=F4_cam[0]; m=cv2.warpAffine(manmask(),mat(cam),(W,H),flags=cv2.INTER_LINEAR)[...,None]; q=scr((.622*2752,.715*1536),cam); z=W/cam[2]; sh=np.exp(-(((xx-q[0])/(170*z))**2+((yy-q[1])/(26*z))**2))[...,None]*.42; pale=(C(196,206,214)*.93+cv2.GaussianBlur(f,(0,0),24)*.07)*(1-sh); return f*(1-k*(1-m))+pale*k*(1-m)
 F4_cam=[None]
 def one_left(t,a,b): trim(); F4_cam[0]=cv(lerp((.60,.46,.80),(.612,.44,.66),soft(li(a,b,t))),'point'); return vig(alone(view('point',F4_cam[0]),t,a,b),.2)
 def pan(n,x0,x1,w=1,y=.5,v=.22,t0=0): return P(n,(x0,y,w),(x1,y,w*.98),v)
