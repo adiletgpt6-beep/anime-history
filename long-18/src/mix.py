@@ -40,8 +40,8 @@ A('palm',1,-1,2,0,-14,fi=.6); A('birds',1,-1,2,0,-19,off=2,fi=.6); A('classr',2,
 A('palm',9,-.4,23,-.3,-17,fi=.8); A('birds',9,-.2,10,0,-20,off=5); A('steps',9,0,10,-.2,-19,off=1); add('pencil',s(11,.3),s(11,.95),-13,off=4,fi=.03,fo=.08); A('steps',12,.1,13,-.2,-18,off=3); A('birds',14,0,17,-.3,-20,off=9); add('pour',s(22,2.0),s(23,-.3),-27,off=3)
 A('classr',23,-.2,24,-.1,-17,off=8); add('pencil',s(23,0),s(23,2.2),-15,off=6,fi=.1); A('palm',24,-.1,25,-.2,-18,off=2); A('classr',25,-.2,27,-.1,-12,off=5); A('watch',27,-.1,30,-.1,-14,off=0); add('pencil',s(28,.1),s(29,-.1),-14,off=2,fi=.05); add('paperwind',s(30,-.1),s(32,-.1),-16,off=1); add('thud',s(31,.5),s(31,1.4),-15,fi=.01); A('classr',32,-.1,33,-.1,-17,off=1); A('watch',32,-.1,33,0,-12,off=1)
 TK=E_['s041b']+.10
-for i in range(5): tap(TK+i,-19,1250); tap(TK+i+.5,-25,900)
-tap(TK+5,-14,620)      # five seconds of ticking; the next five are silent
+for i in range(5): tap(TK+i,-10,1250); tap(TK+i+.5,-17,900)
+tap(TK+5,-8,620)      # five seconds of ticking; the next five are silent
 A('under',46,-.2,47,0,-18,off=1); A('tape',48,-.2,49,0,-16,off=1)
 for i in range(5): add('pencil',s(47,-.2+i*.2),s(47,-.02+i*.2),-12,off=1+i,fi=.02,fo=.05)
 add('pencil',s(49,.2),s(49,.6),-10,off=2,fi=.03); add('pencil',s(49,1.6),s(49,2.05),-10,off=5,fi=.03)
