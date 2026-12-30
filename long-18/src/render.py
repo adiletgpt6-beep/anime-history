@@ -23,8 +23,8 @@ def hands(t,a,b):
         k=1 if t>s_(50) else ss(s_(34+c),s_(34+c)+.35,t); n=max(0,now.get(c,0)); q=scr((TIP[c][0]*2752,TIP[c][1]*1536),cam)
         if t<s_(39): n=max(n,.9*ss(s_(34+c),s_(34+c)+.3,t)*(1-ss(s_(34+c)+.9,s_(34+c)+1.3,t)))
         if k>0:
-            if n>0: f=spot(f,q[0],q[1]-118,95,.55*n,(70,170,255))
-            f=num(f,str(c),104 if n<.25 else 132,q[0]+(10 if c==4 else 0),q[1]-118,k*(.62+.38*n),(204,240,255) if n<.25 else (150,226,255))
+            if n>0: f=spot(f,q[0],q[1]+20,95,.55*n,(70,170,255))
+            f=num(f,str(c),104 if n<.25 else 132,q[0]+{1:12,2:0,3:-6,4:-22}[c],q[1]+92,k*(.62+.38*n),(204,240,255) if n<.25 else (150,226,255))
     return f
 # ---- the brain repeats the code: four lights ----
 ND={1:(.425,.335),2:(.485,.205),3:(.575,.185),4:(.640,.300)}
