@@ -31,42 +31,42 @@ def fin(g,t,a,b,fx,num_):
     return g
 # ---- the sheet, upright ----
 MX=745
-def cp(y,w): return fit('deskv',(MX+16,y,w))
+def cp(y,w): return fit('deskv',(MX+4,y,w*.955))
 def sheet(cam,v=.36): return vig(view('deskv',cam),v)
 def hole5(t,a,b,t5):
-    cam=cp(1330,1330-90*li(a,b,t)); C0=(MX,1240); c=circ(*C0,250); k=ss(a+.1,t5-.05,t); f=sheet(cam)
+    cam=cp(1325,1330-90*li(a,b,t)); C0=(MX,1240); c=circ(*C0,250); k=ss(a+.1,t5-.05,t); f=sheet(cam)
     if k<1: o,tip=partm([c],k); return put_hand(pw(f,o,cam,11),cam,tip,0,sc=.62)
     f=wash(f,c,cam,.45*ss(t5,t5+.3,t)); f=pw(f,[c],cam,11); o,_=partm(arrow((MX-245,1590),(MX+245,1590),34),ss(t5,t5+.4,t)); f=pw(f,o,cam,9); f=pnum(f,cam,'5',330,MX,1790,ss(t5+.05,t5+.4,t)); l=ss(t5,t5+.3,t); return put_hand(f,cam,c[-1]+pl((420*l,380*l))[0],.6*l,al=1-ss(t5+.1,t5+.35,t),sc=.62) if l<1 else f
 def deep(t,a,b,t2):
-    cam=cp(1330,1360-90*li(a,b,t)); f=sheet(cam); u=np.linspace(0,math.pi,60); Y=930; hull=np.stack([MX-400*np.cos(u),Y+800*np.sin(u)**.72],1).astype(np.float32); y0=1080; yh=1560; xh=MX+400*math.cos(math.asin(((yh-Y)/800)**(1/.72)))
-    w=lambda x0,x1:np.stack([np.linspace(x0,x1,26),y0+8*np.sin(np.linspace(0,12,26))],1); f=wash(f,np.vstack([[(150,2050),(150,y0)],hull[hull[:,1]>y0],[(1340,y0),(1340,2050)]]),cam,.5*ss(a+.1,a+.6,t)); f=pw(f,[hull],cam,15); o,_=partm([w(150,350),w(1140,1340)],ss(a,a+.4,t)); f=pw(f,o,cam,8); f=pw(f,[circ(xh,yh,30)],cam,11,1,REDP)
+    cam=cp(1325,1360-90*li(a,b,t)); f=sheet(cam); u=np.linspace(0,math.pi,60); Y=930; hull=np.stack([MX-400*np.cos(u),Y+800*np.sin(u)**.72],1).astype(np.float32); y0=1080; yh=1560; xh=MX+400*math.cos(math.asin(((yh-Y)/800)**(1/.72)))
+    w=lambda x0,x1:np.stack([np.linspace(x0,x1,26),y0+8*np.sin(np.linspace(0,12,26))],1); f=wash(f,np.vstack([[(128,2262),(128,y0)],hull[hull[:,1]>y0],[(1372,y0),(1372,2262)]]),cam,.5*ss(a+.1,a+.6,t)); f=pw(f,[hull],cam,15); o,_=partm([w(150,350),w(1140,1340)],ss(a,a+.4,t)); f=pw(f,o,cam,8); f=pw(f,[circ(xh,yh,30)],cam,11,1,REDP)
     k=ss(t2-.25,t2+.35,t); xd=xh-150; o,_=partm([pl((xh-42,yh),(xd-40,yh)),pl((350,y0),(1140,y0))][:1]+arrow((xd,yh-6),(xd,y0+6),32),k); f=pw(f,o,cam,8); f=pw(f,[np.stack([np.linspace(352,1138,40),np.full(40,y0)],1)[i:i+2] for i in range(0,40,3)],cam,6,.7*k); return pnum(f,cam,'2',330,xd-190,(y0+yh)/2,ss(t2-.05,t2+.3,t))
 def root(x,y,s): return dens(pl((-1.45,.05),(-1.25,-.06),(-1.02,.52),(-.72,-.72),(1.35,-.72),(1.35,-.58)),.05)*s+pl((x,y))
 def formula(t,a,b):
-    s=S['root']; cam=cp(1330,1300-80*li(a,b,t)); f=sheet(cam); y=1300; k=ss(s+1.05,s+1.65,t); o,tip=partm([root(MX+10,y,430)],k); f=pw(f,o,cam,15) if k>0 else f; k2=ss(s+1.72,s+2.75,t); f=pnum(f,cam,'2gh',400,MX+150,y-10,k2)
+    s=S['root']; cam=cp(1325,1300-80*li(a,b,t)); f=sheet(cam); y=1300; k=ss(s+1.05,s+1.65,t); o,tip=partm([root(MX+10,y,385)],k); f=pw(f,o,cam,15) if k>0 else f; k2=ss(s+1.72,s+2.75,t); f=pnum(f,cam,'2gh',360,MX+135,y-10,k2)
     if t>s+.6: p=tip if k<1 else (MX-170+640*k2,y+60*math.sin(k2*22)); f=put_hand(f,cam,p,1-ss(s+.7,s+1.05,t)+1.6*ss(s+2.8,s+3.15,t),sc=.62)
     return f
 def times(t,a,b):
-    s=S['area']; cam=cp(1330,1320-80*li(a,b,t)); f=sheet(cam); f=pw(f,[root(MX+10,900,300)],cam,12); f=pnum(f,cam,'2gh',280,MX+108,893); k=ss(s-.05,s+.35,t); o,_=partm([pl((MX-80,1220),(MX+80,1380)),pl((MX+80,1220),(MX-80,1380))],k); f=pw(f,o,cam,17) if k>0 else f
+    s=S['area']; cam=cp(1325,1320-80*li(a,b,t)); f=sheet(cam); f=pw(f,[root(MX+10,900,300)],cam,12); f=pnum(f,cam,'2gh',280,MX+108,893); k=ss(s-.05,s+.35,t); o,_=partm([pl((MX-80,1220),(MX+80,1380)),pl((MX+80,1220),(MX-80,1380))],k); f=pw(f,o,cam,17) if k>0 else f
     c=circ(MX,1760,230); o,_=partm([c],ss(s+.35,s+.85,t)); f=pw(f,o,cam,11) if t>s+.35 else f; return wash(f,c,cam,.75*ss(s+.75,s+1.15,t))
 def jug(x,y,s): return [pl((-.28,-1),(.28,-1),(.28,-.72),(.52,-.42),(.52,.95),(-.52,.95),(-.52,-.42),(-.28,-.72),(-.28,-1))*s+pl((x,y))]
 def seven(t,a,b):
-    s=S['seven']; cam=cp(1330,1380-80*li(a,b,t)); f=sheet(cam)
+    s=S['seven']; cam=cp(1325,1380-80*li(a,b,t)); f=sheet(cam)
     for i in range(7):
         x,y=((MX-420+i*280,1270) if i<4 else (MX-280+(i-4)*280,1790)); q=ss(s+.05+i*.15,s+.30+i*.15,t)
         if q<=0: continue
         z=170*(.6+.4*q); j=jug(x,y,z)[0]; h=.42*z; lv=y+.95*z-1.3*z*ss(s+.15+i*.15,s+.45+i*.15,t); f=wash(f,pl((x-.50*z,lv),(x+.50*z,lv),(x+.50*z,y+.93*z),(x-.50*z,y+.93*z)),cam,.8*q); f=pw(f,[j],cam,10,q)
     return pnum(f,cam,'>7',330,MX,800,ss(s+.55,s+.95,t))
 def ton(t,a,b):
-    s=S['ton']; cam=cp(1330,1360-90*li(a,b,t)); f=sheet(cam); D=640; x0,y1=MX-D/2,2060; k=li(s+.2,s+2.6,t); y=y1-D*k; x=np.linspace(x0,x0+D,40); top=np.stack([x,y+7*np.sin(x/40+t*7)],1); f=wash(f,np.vstack([[(x0,y1)],top,[(x0+D,y1)]]),cam,.85*ss(0,.03,k)); f=pw(f,[pl((x0,y1-D),(x0+D,y1-D),(x0+D,y1),(x0,y1),(x0,y1-D))],cam,13)
+    s=S['ton']; cam=cp(1325,1360-90*li(a,b,t)); f=sheet(cam); D=640; x0,y1=MX-D/2,1985; k=li(s+.2,s+2.6,t); y=y1-D*k; x=np.linspace(x0,x0+D,40); top=np.stack([x,y+7*np.sin(x/40+t*7)],1); f=wash(f,np.vstack([[(x0,y1)],top,[(x0+D,y1)]]),cam,.85*ss(0,.03,k)); f=pw(f,[pl((x0,y1-D),(x0+D,y1-D),(x0+D,y1),(x0,y1),(x0,y1-D))],cam,13)
     o=arrow((x0,y1+80),(x0+D,y1+80),32)+arrow((x0+D+80,y1-D),(x0+D+80,y1),32); f=pw(f,o,cam,7,.9); f=pnum(f,cam,'1',190,MX,y1+185); f=pnum(f,cam,'1',190,x0+D+165,y1-D/2)
-    c=(MX,950); R_=255; g=360*k*2.25; f=wash(f,np.vstack([pl(c),arc(*c,R_,R_,-90,-90+min(360,g),70)]),cam,.55,REDP) if g>1 else f; f=pw(f,[circ(*c,R_)],cam,12); tk=[pl((c[0]+math.cos(i*math.pi/6)*(R_-34),c[1]+math.sin(i*math.pi/6)*(R_-34)),(c[0]+math.cos(i*math.pi/6)*(R_-8),c[1]+math.sin(i*math.pi/6)*(R_-8))) for i in range(12)]; f=pw(f,tk,cam,8); h=math.radians(-90+g); f=pw(f,[pl(c,(c[0]+math.cos(h)*R_*.84,c[1]+math.sin(h)*R_*.84))],cam,13)
-    return pnum(f,cam,'2',240,MX+430,950,ss(s+1.75,s+2.05,t))
+    c=(MX,900); R_=245; g=360*k*2.25; f=wash(f,np.vstack([pl(c),arc(*c,R_,R_,-90,-90+min(360,g),70)]),cam,.55,REDP) if g>1 else f; f=pw(f,[circ(*c,R_)],cam,12); tk=[pl((c[0]+math.cos(i*math.pi/6)*(R_-34),c[1]+math.sin(i*math.pi/6)*(R_-34)),(c[0]+math.cos(i*math.pi/6)*(R_-8),c[1]+math.sin(i*math.pi/6)*(R_-8))) for i in range(12)]; f=pw(f,tk,cam,8); h=math.radians(-90+g); f=pw(f,[pl(c,(c[0]+math.cos(h)*R_*.84,c[1]+math.sin(h)*R_*.84))],cam,13)
+    return pnum(f,cam,'2',240,MX+430,900,ss(s+1.75,s+2.05,t))
 def coin(x,y,s): return [circ(x,y,s*.8),circ(x,y,s*.56)]+[arc(x+s*.18*i,y+s*.18*i,s*.8,s*.8,-25,115) for i in (1,2)]
 def brk(x,y,s): return [HEART*s*1.15+pl((x,y)),pl((.02,-.42),(-.14,-.12),(.14,.12),(-.04,.40),(.02,.80))*s+pl((x,y))]
 def three(t,a,b):
     """three small holes in the hull: a lie, a debt, a hurt"""
-    cam=cp(1330,1400-90*li(a,b,t)); f=sheet(cam)
+    cam=cp(1325,1400-90*li(a,b,t)); f=sheet(cam)
     for i,(k,y) in enumerate((('lie',760),('debt',1330),('hurt',1900))):
         s=S[k]-.05; q=ss(s,s+.4,t); u=ss(s+.35,s+.7,t); xh=1010; f=pw(f,[np.stack([np.linspace(150,1340,30),y+230+4*np.sin(np.linspace(0,9+i,30))],1)],cam,7,.55)
         if q<=0: continue
@@ -85,7 +85,7 @@ def hundred(n,col,t0,t1,tn):
     return f
 def alone(f,t,a,b):
     """the crowd goes, one man stays"""
-    k=ss(S['crowd']+.15,S['crowd']+1.25,t); c=F4_cam; q=scr((.612*2752,.42*1536),c[0]); r=c[0][2]; z=W/r; m=np.exp(-(((xx-q[0])/(150*z))**2+((yy-q[1])/(330*z))**2)**2)[...,None]; pale=C(196,206,214)*.93+cv2.GaussianBlur(f,(0,0),20)*.07; return f*(1-k*(1-m))+pale*k*(1-m)
+    k=ss(S['crowd']+.15,S['crowd']+1.25,t); c=F4_cam; q=scr((.612*2752,.42*1536),c[0]); r=c[0][2]; z=W/r; m=np.exp(-(((xx-q[0])/(104*z))**2+((yy-q[1])/(400*z))**2)**3)[...,None]; pale=C(196,206,214)*.93+cv2.GaussianBlur(f,(0,0),20)*.07; return f*(1-k*(1-m))+pale*k*(1-m)
 F4_cam=[None]
 def one_left(t,a,b): trim(); F4_cam[0]=cv(lerp((.60,.46,.80),(.612,.44,.66),soft(li(a,b,t))),'point'); return vig(alone(view('point',F4_cam[0]),t,a,b),.2)
 def pan(n,x0,x1,w=1,y=.5,v=.22,t0=0): return P(n,(x0,y,w),(x1,y,w*.98),v)
@@ -93,15 +93,15 @@ s_=lambda k,d=0:S[k]+d; X=[]
 def add(fn,k,d,x=.28): X.append((fn,s_(k,d) if k else 0,x))
 if N=='1':
     add(L('sea',(.44,.5,1),(.64,.5,1)),None,0,0); add(L('axe',(.47,.52,1),(.46,.50,.90)),'own',-.18,.2); add(P('lots',(.50,.5,1),(.50,.5,.86)),'lots',-.15); add(L('climb',(.53,.45,1),(.54,.40,.90)),'water',-.15); add(L('pass',(.50,.5,1),(.50,.45,.86)),'water',2.15)
-    add(L('idea',(.51,.5,1),(.50,.45,.86)),'hole',-.2); add(L('chop',(.60,.5,1),(.58,.5,.92),off=28,end=66,rate=.75),'hole',1.12,.18); add(L('idea',(.49,.32,.56),(.49,.30,.48),off=34),'nobody',-.12)
-    add(lambda t,a,b:hole5(t,a,b,S['litres']+.55),'litres',-.12); add(lambda t,a,b:deep(t,a,b,S['litres']+2.0),'litres',1.35); add(L('jet',(.60,.5,1),(.62,.5,.94),num_=('>400',300,.5,.24,s_('litres',3.75))),'litres',2.85)
-    add(P('silent',(.62,.5,1),(.66,.45,.82)),'silent',-.2,.3); add(L('sink',(.40,.5,1),(.42,.5,.90)),'silent',1.5); add(L('stop',(.49,.5,1),(.50,.42,.78)),'stop',-.2); add(L('saved',(.50,.48,1),(.51,.42,.84)),'stop',1.05); add(L('ear',(.49,.45,1),(.49,.38,.78)),'knock',-.2,.3); add(P('ladder',(.47,.5,1),(.475,.62,.62),v=.35),'who',-.2,.3)
+    add(L('idea',(.51,.5,1),(.50,.45,.86)),'hole',-.2); add(L('chop',(.60,.5,1),(.58,.5,.92),off=28,end=66,rate=.75),'hole',1.12,.18); add(L('idea',(.515,.32,.56),(.515,.30,.48),off=34),'nobody',-.12)
+    add(lambda t,a,b:hole5(t,a,b,S['litres']+.55),'litres',-.12); add(lambda t,a,b:deep(t,a,b,S['litres']+2.0),'litres',1.35); add(L('jet',(.60,.5,1),(.62,.5,.94),num_=('>400',290,.38,.20,s_('litres',3.75))),'litres',2.85)
+    add(P('silent',(.54,.5,1),(.58,.45,.90)),'silent',-.2,.3); add(L('sink',(.40,.5,1),(.42,.5,.90)),'silent',1.5); add(L('stop',(.49,.5,1),(.50,.42,.78)),'stop',-.2); add(L('saved',(.525,.48,1),(.53,.44,.90)),'stop',1.05); add(L('ear',(.49,.45,1),(.49,.38,.78)),'knock',-.2,.3); add(P('ladder',(.47,.5,1),(.475,.62,.62),v=.35),'who',-.2,.3)
 if N=='2':
     add(P('palm1',(.66,.45,1),(.70,.42,.78)),None,0,0); add(L('sink',(.40,.5,1),(.42,.5,.88)),'drown',-.18); add(lambda t,a,b:hole5(t,a,b,S['five']+.15) if 0 else hole5(t,a-.45,b,S['five']+.42),'five',-.25); add(lambda t,a,b:deep(t,a,b,S['depth']+.5),'depth',-.18); add(L('jet',(.62,.5,1),(.60,.5,.92)),'root',-.18); add(formula,'root',.72)
-    add(L('jet',(.60,.5,1),(.62,.5,.90),off=20,num_=('>6',400,.5,.24,s_('six',.35))),'six',-.15); add(times,'area',-.18); add(seven,'seven',-.15); add(ton,'ton',-.15); add(P('listen',(.31,.5,1),(.60,.5,1)),'talk',-.18); add(L('close',(.24,.5,1),(.26,.5,.86)),'plug',-.18); add(three,'lie',-.22,.3); add(P('hole2',(.40,.45,1),(.38,.42,.80)),'which',-.22,.3); add(P('palm1',(.67,.45,.90),(.70,.42,.64)),'which',1.05,.3)
+    add(L('jet',(.60,.5,1),(.62,.5,.90),off=20,num_=('>6',400,.32,.20,s_('six',.35))),'six',-.15); add(times,'area',-.18); add(seven,'seven',-.15); add(ton,'ton',-.15); add(P('listen',(.31,.5,1),(.60,.5,1)),'talk',-.18); add(L('close',(.24,.5,1),(.26,.5,.86)),'plug',-.18); add(three,'lie',-.22,.3); add(P('hole2',(.40,.45,1),(.38,.42,.80)),'which',-.22,.3); add(P('palm1',(.67,.45,.90),(.70,.42,.64)),'which',1.05,.3)
 if N=='3':
     add(P('crowd',(.46,.55,1),(.46,.58,.62)),None,0,0); add(P('crowd',(.20,.5,1),(.72,.5,1)),'cry',-.15); add(L('phones',(.45,.5,1),(.45,.42,.80),num_=('1968',300,.5,.13,s_('one',.45))),'one',-.2,.3); add(L('run',(.505,.5,1),(.505,.45,.9)),'one',3.0,.2); add(hundred(85,(150,104,36),s_('one',4.35),s_('one',5.6),s_('one',4.45)),'one',4.2)
-    add(P('booths',(.20,.47,.90),(.80,.47,.90)),'many',-.18,.3); add(hundred(31,(52,66,196),s_('many',3.0),s_('many',3.8),s_('many',3.15)),'many',2.55); add(P('freeze',(.40,.5,1),(.52,.5,.92)),'wait',-.2,.3); add(P('point',(.57,.55,1),(.60,.48,.80)),'pick',-.2,.3); add(P('point',(.612,.42,.62),(.612,.36,.42)),'look',-.15); add(P('point',(.585,.47,.84),(.60,.44,.70)),'blue',-.15); add(L('blue',(.655,.5,.92),(.66,.45,.74)),'call',-.15); add(one_left,'crowd',-.18); add(L('kid',(.60,.5,1),(.60,.45,.86)),'kids',-.2,.3); add(P('family',(.30,.5,1),(.66,.5,1)),'whom',-.2,.3)
+    add(P('booths',(.20,.47,.90),(.80,.47,.90)),'many',-.18,.3); add(hundred(31,(52,66,196),s_('many',3.0),s_('many',3.8),s_('many',3.15)),'many',2.55); add(P('freeze',(.36,.5,1),(.40,.5,.94)),'wait',-.2,.3); add(P('point',(.57,.55,1),(.60,.48,.80)),'pick',-.2,.3); add(P('point',(.612,.42,.62),(.612,.36,.42)),'look',-.15); add(P('point',(.585,.47,.84),(.60,.44,.70)),'blue',-.15); add(L('blue',(.655,.5,.92),(.66,.45,.74)),'call',-.15); add(one_left,'crowd',-.18); add(L('kid',(.60,.5,1),(.60,.45,.86)),'kids',-.2,.3); add(P('family',(.30,.5,1),(.66,.5,1)),'whom',-.2,.3)
 SH=X; ST=[x[1] for x in SH]; assert ST==sorted(ST)
 def shot(i,t): fn,a,_=SH[i]; b=SH[i+1][1] if i+1<len(SH) else T; return fn(t,a,b)
 def frame(t):
