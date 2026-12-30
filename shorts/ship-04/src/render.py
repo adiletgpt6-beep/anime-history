@@ -86,7 +86,7 @@ def hundred(n,col,t0,t1,tn):
 _mk={}
 def manmask():
     if not _mk:
-        im=img('point'); h,w=im.shape[:2]; x0,x1,y0,y1=int(.545*w),int(.70*w),int(.21*h),int(.78*h); c_=im[y0:y1,x0:x1]; r=(int(.581*w)-x0,int(.272*h)-y0,int(.088*w),int(.462*h)); m=np.zeros(c_.shape[:2],np.uint8); cv2.grabCut(c_,m,r,np.zeros((1,65)),np.zeros((1,65)),6,cv2.GC_INIT_WITH_RECT); q=((m==1)|(m==3)).astype(np.uint8); o_=np.int32([x0,y0]); cv2.fillPoly(q,[np.int32([(1741,430),(1815,430),(1815,558),(1790,552),(1752,524),(1745,500)])-o_],0); cv2.fillPoly(q,[np.int32([(1678,560),(1722,560),(1728,740),(1676,740)])-o_],1); n,lb,st,_=cv2.connectedComponentsWithStats(q); q=(lb==1+st[1:,4].argmax()).astype(np.uint8); q=cv2.morphologyEx(q,cv2.MORPH_CLOSE,np.ones((15,15))); M_=np.zeros((h,w),np.float32); M_[y0:y1,x0:x1]=q; _mk[0]=cv2.GaussianBlur(M_,(0,0),1.6)
+        im=img('point'); h,w=im.shape[:2]; x0,x1,y0,y1=int(.545*w),int(.70*w),int(.21*h),int(.78*h); c_=im[y0:y1,x0:x1]; r=(int(.581*w)-x0,int(.272*h)-y0,int(.088*w),int(.462*h)); m=np.zeros(c_.shape[:2],np.uint8); cv2.grabCut(c_,m,r,np.zeros((1,65)),np.zeros((1,65)),6,cv2.GC_INIT_WITH_RECT); q=((m==1)|(m==3)).astype(np.uint8); o_=np.int32([x0,y0]); cv2.fillPoly(q,[np.int32([(1741,430),(1815,430),(1815,572),(1790,560),(1768,540),(1748,526),(1743,500)])-o_],0); cv2.fillPoly(q,[np.int32([(1678,560),(1722,560),(1728,740),(1676,740)])-o_],1); n,lb,st,_=cv2.connectedComponentsWithStats(q); q=(lb==1+st[1:,4].argmax()).astype(np.uint8); q=cv2.morphologyEx(q,cv2.MORPH_CLOSE,np.ones((15,15))); M_=np.zeros((h,w),np.float32); M_[y0:y1,x0:x1]=q; _mk[0]=cv2.GaussianBlur(M_,(0,0),1.6)
     return _mk[0]
 def alone(f,t,a,b):
     """the crowd goes, one man stays"""
