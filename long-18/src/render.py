@@ -32,7 +32,7 @@ def code(f,t):
     k=ss(s_(39)-.35,s_(39)+.1,t)*(1-ss(s_(42)+.1,s_(42)+.7,t)) if t<s_(50) else ss(s_(58),s_(58)+.4,t)
     if k<=0: return f
     for i,c in enumerate(CODE):
-        n=max([0]+[1-(t-x)/.42 for g in TP for j,x in enumerate(TP[g]) if j%5==i and 0<=t-x<.42]); x=1130+i*165; y=380; f=spot(f,x,y,105,.55*n*k,(70,170,255)) if n>0 else f; f=num(f,str(c),190,x,y,k*(.72+.28*n),(204,240,255) if n<=0 else (130,215,255))
+        n=max([0]+[1-(t-x)/.42 for g in TP for j,x in enumerate(TP[g]) if j%5==i and 0<=t-x<.42]); x=1130+i*165; y=380; f=spot(f,x,y,105,.55*n*k,(70,170,255)) if n>0 else f; f=num(f,str(c),190,x,y,k*(.84+.16*n),(204,240,255) if n<=0 else (130,215,255))
         if i<4: d=np.clip(5-np.abs(yy-y-12),0,1)*np.clip(17-np.abs(xx-x-83),0,1); d=d[...,None]*.5*k; f=f*(1-d)+C(204,240,255)*d
     return timer(f,t,T5[0],1460,730,AMB)
 def rest(f,t,a,b): return timer(f,t,T5[1],300,290,COOL)
