@@ -102,7 +102,7 @@ if N=='2':
     add(P('mas',(.55,.45,1),(.55,.40,.86)),'mas',-.22,.3); add(L('circle',(.70,.5,1),(.73,.5,.88)),'mas',1.75); add(P('pile',(.53,.55,1),(.57,.45,.90)),'cut',-.25,.3); add(cutup(s_('cut',2.35)),'cut',1.75)
 if N=='3':
     add(L('homework',(.37,.5,1),(.35,.48,.86)),None,0,0); add(ninth(s_('twenty',.25)),'twenty',-.2); add(L('boy10',(.45,.5,1),(.45,.46,.86)),'do',-.18,.25); add(clock(10,s_('ten',0),s_('timer',.05),'10',GRN,s_('timer',.12)),'ten',-.15,.25)
-    add(L('jump',(.50,.45,1),(.50,.44,.90),num_=('5',420,.5,.14,s_('five',.1))),'five',-.18,.2); add(L('sip',(.42,.5,1),(.44,.46,.86)),'five',2.05,.18); add(P('sip',(.72,.45,.90),(.76,.42,.78)),'five',2.65,.18); add(clock(10,s_('again',.0),s_('again',.9),'10',GRN),'again',-.12,.2)
+    add(L('jump',(.50,.45,1),(.50,.44,.90),num_=('5',380,.5,.17,s_('five',.1))),'five',-.18,.2); add(L('sip',(.42,.5,1),(.44,.46,.86)),'five',2.05,.18); add(P('sip',(.72,.45,.90),(.76,.42,.78)),'five',2.65,.18); add(clock(10,s_('again',.0),s_('again',.9),'10',GRN),'again',-.12,.2)
     add(P('think',(.46,.5,1),(.46,.44,.84)),'tom',-.22,.3); add(P('think',(.60,.66,.72),(.62,.70,.60)),'closed',-.15); add(L('closeb',(.42,.5,1),(.42,.46,.84)),'stop',-.22,.3); add(L('asleep',(.38,.5,1),(.38,.48,.86)),'lying',-.15); add(L('runb',(.37,.5,1),(.42,.5,.94)),'back',-.18); add(L('restman',(.68,.48,1),(.70,.42,.80)),'you',-.25,.3)
 SH=X; ST=[x[1] for x in SH]; assert ST==sorted(ST),ST; LI=[i for i,x in enumerate(SH) if getattr(x[0],'nur',0)]; THR=set(LI)|set(i+1 for i in LI)
 def shot(i,t): fn,a,_=SH[i]; b=SH[i+1][1] if i+1<len(SH) else T; return fn(t,a,b)
