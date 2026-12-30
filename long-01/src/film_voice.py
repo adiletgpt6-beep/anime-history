@@ -20,7 +20,7 @@ cut={}
 for n in c:
     X=[b for b in B if b[1]==n]
     for p,q in zip(X,X[1:]):
-        m=(p[5]+q[4])/2; z=[g for g in G[n] if g[0]-.40<m<g[1]+.40]
+        m=(p[5]+q[4])/2; z=[g for g in G[n] if g[0]-.40<m<g[1]+.40 and g[0]<q[5]-.08 and g[1]>p[4]+.08]
         if z: g=max(z,key=lambda g:min(g[1]-g[0],.4)-abs((g[0]+g[1])/2-m)*.6); p[5],q[4]=g
         else: e=A[n][int((m-.12)*SR):int((m+.12)*SR)]; h=np.convolve(e**2,np.ones(480)/480,'same'); x=m-.12+int(h.argmin())/SR; p[5]=q[4]=x; g=(x,x)
         cut[q[0]]=g
