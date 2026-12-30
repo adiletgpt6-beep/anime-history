@@ -1,4 +1,4 @@
-"""usage: voice1.py SHORT NAME LANG DIR   one more voice for a finished short: DIR/NAME.mp3 + DIR/NAME.json hold this short only. The picture times stay (config/times.json); a longer phrase moves the next one a little (LAG).
+"""usage: voice1.py SHORT NAME LANG DIR   one more voice for a finished short: DIR/NAME.mp3 + DIR/NAME.json hold this short only, or all shorts of the topic one after another. The picture times stay (config/times.json); a longer phrase moves the next one a little (LAG).
 -> build/voice_SHORT_NAME.wav, config/words1_SHORT_NAME.json"""
 import sys,os,json,re,subprocess as sp,numpy as np
 N,V,l,D=sys.argv[1:5]; os.chdir(os.path.dirname(os.path.abspath(__file__))+'/..'); SR=48000; nm=lambda w:re.sub(r'\W','',w).lower()
@@ -8,7 +8,9 @@ for i,v in enumerate(q):
     elif s is not None:
         if i-s>=5: G.append((s/100,i/100))
         s=None
-B=[]; i=0
+A_=[x.rstrip('\n').split(' ',2) for x in open(f'config/phrases_{l}.txt')]; cnt=lambda Q:sum(len([x for x in q[2].split() if re.search(r'\w',x)]) for q in Q); B=[]; i=cnt([q for q in A_ if q[0]<N]) if len(W)==cnt(A_)!=cnt(P) else 0
+if i: G=[g for g in G if g[1]>W[i][1]-1.2]
+if len(W)>i+cnt(P): G=[g for g in G if g[0]<W[i+cnt(P)][1]]
 for n,k,t in P: w=[x for x in t.split() if re.search(r'\w',x)]; j=i+len(w); assert nm(W[i][0])==nm(w[0]) and nm(W[j-1][0])==nm(w[-1]),(k,W[i:j]); B.append([k,i,j,W[i][1],W[j-1][2]]); i=j
 for p,r in zip(B,B[1:]):
     m=(p[4]+r[3])/2; c=[g for g in G if g[0]-.4<m<g[1]+.4]; g=max(c,key=lambda g:min(g[1]-g[0],.4)-abs((g[0]+g[1])/2-m)*.6) if c else (m,m); p[4],r[3]=g
