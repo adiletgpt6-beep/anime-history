@@ -20,7 +20,7 @@ def add(name,t0,t1,db,off=0,fi=.3,fo=.5):
     x0=src(name); n=int((t1-t0)*SR); x=x0[int(off*SR)%max(1,len(x0)-SR):][:n]
     while len(x)<n: k=int(min(.5,len(x0)/SR/6)*SR); r=np.linspace(0,1,k)[:,None].astype(np.float32); y=x0[int(.3*SR):]; x=np.concatenate([x[:-k],x[-k:]*(1-r)+y[:k]*r,y[k:]])[:n]
     x=x*10**((V+db-lev(x))/20); c=10**((V+db+9)/20); x=np.where(abs(x)>c*.6,np.sign(x)*(c*.6+c*.4*np.tanh((abs(x)-c*.6)/(c*.4))),x).astype(np.float32); a,b=min(n//2,int(fi*SR)),min(n//2,int(fo*SR)); x[:a]*=np.linspace(0,1,a)[:,None]**2; x[-b:]*=np.linspace(1,0,b)[:,None]**2; p=int(t0*SR); q=max(0,-p); p=max(0,p); x=x[q:]; m=min(len(x),N-p); fx[p:p+m]+=x[:m]
-def A(name,k0,d0,k1,d1,db,**k): add(name,s(k0,d0),s(k1,d1) if str(k1)<'201' or len(str(k1))<3 else T,db,**k)
+def A(name,k0,d0,k1,d1,db,**k): add(name,s(k0,d0),s(k1,d1) if int(str(k1).rstrip('abc'))<201 else T,db,**k)
 # ---- a finger on the table, made here: a short dull knock ----
 LG='en' if L.endswith('en') else 'ru'; TP=json.load(open(f'config/taps_{LG}.json'))
 def tap(t,db,f0=190,soft=0):
