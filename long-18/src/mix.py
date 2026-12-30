@@ -1,5 +1,5 @@
 """usage: SND=dir mix.py NAME   build/voice_NAME.wav (voice.py lay) -> build/mix_NAME.wav
-Voice first; natural sounds under it; the axe is heard under the words from the first minute until "the knocking stops"; the wordless humming is silent while the hadith is told (17.9-65.6, 195.3-254.4)."""
+Voice first; natural sounds under it; the finger taps follow the counting words of the language; the wordless humming is silent while the hadiths are told."""
 import sys,os,json,subprocess as sp,numpy as np
 H=os.path.dirname(os.path.abspath(__file__)); os.chdir(H+'/..'); Z=json.load(open('config/times.json')); S,E_,T=Z['S'],Z['E'],Z['T']; L=sys.argv[1]; SR=48000; N=int(round(T*SR)); D=os.environ.get('SND','snd'); s=lambda k,d=0:S['s%03d'%k]+d; V=-19
 def rd(f,ch=2): return np.frombuffer(sp.run(['ffmpeg','-v','error','-i',f,'-ac',str(ch),'-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,ch).copy()
@@ -15,48 +15,59 @@ def add(name,t0,t1,db,off=0,fi=.3,fo=.5):
     x0=src(name); n=int((t1-t0)*SR); x=x0[int(off*SR)%max(1,len(x0)-SR):][:n]
     while len(x)<n: k=int(min(.5,len(x0)/SR/6)*SR); r=np.linspace(0,1,k)[:,None].astype(np.float32); y=x0[int(.3*SR):]; x=np.concatenate([x[:-k],x[-k:]*(1-r)+y[:k]*r,y[k:]])[:n]
     x=x*10**((V+db-lev(x))/20); c=10**((V+db+9)/20); x=np.where(abs(x)>c*.6,np.sign(x)*(c*.6+c*.4*np.tanh((abs(x)-c*.6)/(c*.4))),x).astype(np.float32); a,b=min(n//2,int(fi*SR)),min(n//2,int(fo*SR)); x[:a]*=np.linspace(0,1,a)[:,None]**2; x[-b:]*=np.linspace(1,0,b)[:,None]**2; p=int(t0*SR); q=max(0,-p); p=max(0,p); x=x[q:]; m=min(len(x),N-p); fx[p:p+m]+=x[:m]
-def A(name,k0,d0,k1,d1,db,**k): add(name,s(k0,d0),s(k1,d1) if k1<192 else T,db,**k)
-# ---- the knocking: single blows cut out of the recording; far = heard through the deck ----
-c=src('chop').mean(1); e=smooth(c**2,480)**.5; on=[]; i=0; th=np.percentile(e,99)*.33
-while i<len(e):
-    if e[i]>th: on.append(max(0,i-600)); i+=int(.45*SR)
-    else: i+=48
-BL=[]
-for p,q in zip(on,on[1:]+[len(c)]): x=src('chop')[p:min(q,p+int(.85*SR))].copy(); x[-2400:]*=np.linspace(1,0,min(2400,len(x)))[:,None] if len(x)>=2400 else 1; BL.append(x/np.abs(x).max())
-print('blows in the recording',len(BL))
-def lowp(x,f): F=np.fft.rfft(x,axis=0); fr=np.fft.rfftfreq(len(x),1/SR)[:,None]; return np.fft.irfft(F/np.sqrt(1+(fr/f)**6),len(x),axis=0).astype(np.float32)
-FA=[lowp(np.pad(x,((0,SR//2),(0,0))),620) for x in BL]; FA=[(x+np.roll(x,int(.043*SR),0)*.4+np.roll(x,int(.097*SR),0)*.22) for x in FA]; FA=[x/np.abs(x).max() for x in FA]; _k=[0]
-def blow(t,db,far=False): x=(FA if far else BL)[_k[0]%len(BL)]*10**(db/20); _k[0]+=1; p=int(t*SR); m=min(len(x),N-p); fx[p:p+m]+=x[:m]
-def knock(k0,d0,k1,d1,db,far=True,st=1.32):
-    t=s(k0,d0)
-    while t<s(k1,d1): blow(t,db,far); t+=st+.07*np.sin(t*3)
-def axe(a,b,off=2,end=70,hit=16,db=-13): r=min(1,(end-off)/24/(b-a+.45)); blow(a-.12+(hit-off)/24/r-.02,db)
-knock(4,1.2,6,-.3,-25); axe(s(6,-.12),s(7,-.2)); blow(s(6,2.6),-17); knock(7,.4,9,-.5,-22)
-axe(s(44,-.25),s(45,-.2),end=62,hit=42,db=-12); blow(s(44,.55),-15); knock(45,.3,48,-.2,-27); knock(65,.3,67,-.6,-21); axe(s(68,1.6),s(68,3.3)); axe(s(77,-.15),s(78,-.2)); knock(78,.2,79,-.1,-23); blow(s(81,.6),-15); knock(88,.1,90,-.7,-22); knock(105,.2,108,-.6,-22); knock(166,.1,166,1.6,-22); axe(s(174,2.55),s(175,-.3)); axe(s(181,-.2),s(182,-.12)); blow(s(181,1.5),-17); knock(182,.2,186,.8,-20); axe(s(6,-.12)+999,0) if 0 else None
+def A(name,k0,d0,k1,d1,db,**k): add(name,s(k0,d0),s(k1,d1) if k1<201 else T,db,**k)
+# ---- a finger on the table, made here: a short dull knock ----
+LG='en' if L.endswith('en') else 'ru'; TP=json.load(open(f'config/taps_{LG}.json'))
+def tap(t,db,f0=190,soft=0):
+    n=int(.18*SR); u=np.arange(n)/SR; r=np.random.default_rng(int(t*1000)); x=np.sin(2*np.pi*f0*u)*np.exp(-u*44)+.5*np.sin(2*np.pi*f0*2.7*u)*np.exp(-u*78)+(0 if soft else .35)*r.normal(0,1,n)*np.exp(-u*260); x=(x/np.abs(x).max()*10**(db/20)).astype(np.float32)[:,None]; p=int(t*SR); m=min(n,N-p); fx[p:p+m]+=x[:m]
+F0=dict(zip((1,2,3,4),(176,196,216,240)))
+for k in TP:
+    for c,t in zip((4,1,3,2,4)*9,TP[k]): tap(t,-17 if k in('s039','s040','s058') else -15,F0[c])
+for c in (1,2,3,4): tap(s(34+c,.32),-24,F0[c])
+def mindtaps(k,d,step,gap,k1,d1,db):          # the same knocks far away: the brain repeats them
+    t=s(k,d); j=0
+    while t+5*step<s(k1,d1):
+        for i,c in enumerate((4,1,3,2,4)): tap(t+i*step,db,F0[c]*2,1)
+        t+=5*step+gap
+mindtaps(46,.85,.30,.5,47,-.2,-27); mindtaps(53,.7,.36,.5,54,-.1,-26); mindtaps(55,-.12,.07,.12,56,-.2,-30); mindtaps(60,.35,.30,.5,61,-.2,-28); mindtaps(170,.0,.34,.5,171,-.1,-29); mindtaps(185,2.7,.26,.5,186,-.3,-29)
 # ---- places ----
-A('seaw',1,-1,5,.2,-11,fi=1.2,fo=.8); A('under',4,-.2,5,-.1,-13); A('shipcreak',5,-.3,9,-.2,-16,off=3); A('seaw',7,-.2,9,-.2,-17)
-A('palm',9,-.4,12,0,-19,fi=.8); add('steam',s(10,3.0),s(10,3.0)+.01,-60) if 0 else None; A('sandfx',11,.7,11,2.4,-12,off=2)
-A('seaw',12,-.2,17,-.1,-14); A('shipcreak',12,-.2,17,0,-19,off=5); A('steps',12,0,12,2.4,-15,off=4); add('pour',s(16,.1),s(17,-.2),-15,off=1); A('shipcreak',17,-.2,29,-.2,-15,off=1); A('steps',17,1.9,18,2.2,-14,off=2); A('seaw',17,3.4,18,-.2,-15); A('seaw',19,-.2,20,-.3,-14); A('under',21,-.1,22,-.1,-14); A('under',26,0,29,-.2,-13); A('seaw',28,-.1,29,-.1,-13)
-A('birds',29,-.2,30,.2,-17,off=3); add('gush',s(30,.75),s(30,2.3),-12,off=.3,fi=.02,fo=.7); A('birds',30,2.3,31,-.4,-18,off=8); A('train',31,-.4,32,-.3,-17,off=2); A('street',31,2.6,34,-.2,-15)
-A('shipcreak',34,-.2,35,0,-16,off=6); A('pour',34,0,35,-.1,-24)
-for a,k0,k1 in ((35,.15,1.0),(37,.05,.6),(38,.5,1.6)): add('pencil',s(a,k0),s(a,k1),-9,off=2+a%3,fi=.03,fo=.08)
-A('pour',39,-.2,39,4.5,-9,off=1,fi=.1); A('wind',39,4.35,40,-.1,-11,off=4,fi=.1); add('pour',s(40,1.1),s(40,3.8),-13,off=6); A('pour',41,-.2,42,-.05,-14,off=3); A('shipcreak',41,-.2,42,0,-14,off=8); A('watch',42,-.1,43,-.1,-14); A('seaw',43,-.1,44,-.2,-13); A('pour',45,-.2,46,-.1,-9,off=5,fi=.05); A('watch',46,-.1,48,.1,-13,off=1); add('pencil',s(48,.05),s(48,.35),-6,off=3,fi=.02,fo=.05)
-add('pencil',s(49,.45),s(49,1.45),-9,off=2,fi=.03,fo=.08); add('pencil',s(49,1.95),s(49,3.05),-9,off=4,fi=.03,fo=.08)
-for i in range(4): add('thud',s(50,1.95+i*.3),s(50,2.5+i*.3),-15,fi=.01,fo=.25)
-A('pour',51,.5,52,-.1,-11,off=2); A('watch',52,-.1,53,-.2,-10,off=2); A('rumble',52,.2,53,-.2,-11,off=2.6); A('pour',53,-.2,54,0,-15,off=7); A('pour',55,-.15,56,-.3,-8,off=3,fi=.1)
-A('wind',56,-.3,58,0,-15,off=6); A('seaw',56,-.3,58,0,-13,off=5); A('rumble',57,0,58,.5,-12,off=2.6); A('under',58,-.2,60,.2,-9); A('shipcreak',58,.6,59,-.2,-13,off=2)
-for i in range(6): add('pencil',s(59,4.15+i*.17),s(59,4.36+i*.17),-11,off=1+i,fi=.02,fo=.05)
-add('whoosh',s(60,.1),s(60,1.9),-14,off=.6); A('seaw',62,-.3,63,-.2,-11,off=9); A('rumble',62,-.2,63,-.3,-9,off=2.6,fo=1.2); A('shipcreak',62,2.5,63,-.3,-12,off=7)
-A('pour',63,-.2,65,-.1,-10,off=4,fo=.8); A('seaw',65,-.1,67,-.2,-15); A('palm',67,-.3,68,0,-18,fi=.8); A('wind',68,-.3,68,1.7,-15,off=3); A('seaw',68,3.2,69,-.1,-9,off=3); A('rumble',68,3.3,69,0,-9,off=2.6,fo=.8); A('shipcreak',69,-.2,71,0,-15,off=4); A('seaw',69,2.5,71,-.1,-13,off=8); A('shipcreak',71,-.1,72,0,-16,off=1); A('seaw',72,-.1,73,0,-13,off=2)
-A('palm',73,-.2,74,.2,-18); A('under',74,-.2,75,0,-14); A('seaw',75,-.2,77,0,-13,off=11); A('soil',76,.3,77,-.3,-19); A('wind',78,-.2,79,0,-14,off=8); A('pour',79,-.2,80,-.2,-9,off=2,fo=.8); A('seaw',79,.5,80,-.2,-11,off=6); A('palm',80,-.3,81,0,-18); A('shipcreak',81,-.2,88,0,-16,off=2); A('seaw',83,1.0,84,-.1,-15); A('steps',87,.2,88,-.4,-14,off=2); A('seaw',88,-.3,90,-.3,-14,off=4)
-A('street',90,-.3,91,-.1,-19,off=2); A('tape',91,-.2,95,0,-17); A('rumble',93,-.2,95,-.2,-10,off=2.6,fi=.1); A('tape',95,-.25,97,-.1,-9,off=1,fi=.05); A('steps',97,2.7,98,-.1,-9,off=5,fi=.05); A('tape',97,-.1,97,2.8,-19); add('pencil',s(98,.05),s(98,.95),-10,off=4,fi=.03,fo=.1); A('tape',99,-.1,99,2.4,-18,off=3); add('pencil',s(99,2.6),s(99,3.7),-10,off=2,fi=.03,fo=.1); A('watch',100,-.2,101,.1,-11,off=0); A('tape',101,-.1,105,-.2,-17,off=2); A('watch',104,0,105,-.2,-13,off=2)
-A('seaw',105,-.2,108,-.2,-14,off=1); A('shipcreak',105,-.2,108,-.2,-18,off=9); A('tape',108,-.2,110,-.2,-20,off=4); A('street',110,-.3,114,-.1,-10,off=1); A('steps',114,0,115,0,-12,off=3); A('seaw',114,-.2,119,-1.4,-13,off=7,fo=1.5); add('whoosh',s(117,1.7),s(117,3.6),-14,off=.6,fi=.5,fo=1)
-A('under',117,2.0,121,-.2,-16,off=4,fi=1); add('whoosh',s(119,-.2),s(119,1.6),-13,off=.6,fi=.4,fo=.8); A('pencil',121,.2,121,2.3,-18,off=5); add('spray',s(121,2.6),s(121,4.9),-11,fi=.03); A('wind',121,4.5,122,-.2,-14,off=5); A('spray',122,-.2,123,0,-11,off=1.5,fi=.05); A('wind',123,-.1,125,0,-15,off=9); add('spray',s(123,.1),s(123,1.0),-18,off=.5); A('shipcreak',125,-.1,126,-.2,-17,off=3); A('wind',126,-.3,126,3.2,-9,off=2,fo=.8); A('under',126,2.9,128,0,-13,off=2); add('rumble',s(127,-.2),s(128,.1),-9,off=2.6,fi=.5,fo=.4); A('pour',128,-.1,129,-.2,-11,off=6,fi=.05)
-A('library',129,-.3,131,-.1,-13,off=3); A('train',131,-.1,132,-.3,-20,off=6); A('birds',131,.2,132,-.2,-17,off=6); A('under',132,-.3,135,-.2,-17,off=1,fi=.8); add('whoosh',s(132,-.3),s(132,1.6),-15,off=.6,fi=.6,fo=.8); A('pour',135,-.3,136,-.1,-16,off=4,fo=1.0); A('shipcreak',135,-.2,138,-.2,-15,off=6); A('steps',136,0,137,-.1,-15,off=2)
-A('rain',138,-.3,139,0,-19,off=6); A('birds',138,-.2,143,-.1,-16,off=1); A('classr',143,-.2,146,-.05,-11,off=1); A('shipcreak',146,-.1,147,0,-15,off=4); A('classr',147,-.1,150,-.1,-15,off=6); A('wind',150,-.2,151,-.2,-12,off=7); A('birds',150,0,151,-.2,-20,off=9); A('classr',151,-.2,154,-.3,-14,off=3)
-A('steam',154,-.3,155,0,-20,off=2); A('watch',155,-.1,161,-.2,-16,off=0); A('rain',161,-.3,162,-.1,-12,off=9); A('rain',162,-.1,163,0,-17,off=3); add('pencil',s(163,.05),s(163,.6),-14,off=3); A('shipcreak',164,-.1,165,0,-15,off=2); A('pour',165,-.1,166,-.2,-10,off=1,fo=.7)
-A('seaw',166,-.2,166,1.9,-14,off=5); A('wind',166,1.7,168,-.1,-15,off=4); A('shipcreak',168,-.2,170,-.1,-15,off=7); A('steps',169,0,170,0,-14,off=4); A('rain',170,-.1,171,-.1,-13,off=5); A('steps',170,.1,171,-.1,-11,off=6); A('birds',171,-.1,172,-.2,-14,off=4); A('shipcreak',172,-.2,175,-.2,-16,off=1); add('pour',s(173,.3),s(174,-.4),-22,off=3)
-A('street',175,-.3,176,-.1,-12,off=5); A('watch',175,2.6,176,0,-14); A('tape',176,-.1,177,-.1,-15,off=1); A('street',177,-.1,179,-.2,-12,off=2); A('vib',177,2.75,178,-.2,-14,off=.1,fi=.03); A('seaw',179,-.3,185,-.1,-12,off=10,fi=.8); A('shipcreak',181,-.2,188,-.6,-17,off=5,fo=1.4); A('steps',184,1.2,186,.9,-12,off=3); A('seaw',188,-.6,192,0,-11,off=2,fi=1.4,fo=2.2); A('birds',188,0,192,0,-18,off=7,fi=1,fo=2)
+A('palm',1,-1,2,0,-14,fi=.6); A('birds',1,-1,2,0,-19,off=2,fi=.6); A('classr',2,-.2,4,-.1,-12,off=2); A('palm',4,-.2,7,-.1,-15,off=6); A('library',7,-.2,7,2.6,-12,off=2); add('pencil',s(7,2.7),s(7,4.6),-11,off=2,fi=.03,fo=.1); A('watch',8,-.2,9,-.2,-17,off=0)
+A('palm',9,-.4,23,-.3,-17,fi=.8); A('birds',9,-.2,10,0,-20,off=5); A('steps',9,0,10,-.2,-19,off=1); add('pencil',s(11,.3),s(11,.95),-13,off=4,fi=.03,fo=.08); A('steps',12,.1,13,-.2,-18,off=3); A('birds',14,0,17,-.3,-20,off=9); add('pour',s(22,2.0),s(23,-.3),-27,off=3)
+A('classr',23,-.2,24,-.1,-17,off=8); add('pencil',s(23,0),s(23,2.2),-15,off=6,fi=.1); A('palm',24,-.1,25,-.2,-18,off=2); A('classr',25,-.2,27,-.1,-12,off=5); A('watch',27,-.1,30,-.1,-14,off=0); add('pencil',s(28,.1),s(29,-.1),-14,off=2,fi=.05); add('paperwind',s(30,-.1),s(32,-.1),-16,off=1); add('thud',s(31,.5),s(31,1.4),-15,fi=.01); A('classr',32,-.1,33,-.1,-17,off=1); A('watch',32,-.1,33,0,-12,off=1)
+A('watch',44,.4,46,-.2,-16,off=0); A('birds',44,.2,46,-.1,-21,off=3); A('steam',44,.3,46,0,-20,off=2); A('under',46,-.2,47,0,-18,off=1); A('tape',47,-.2,48,0,-16,off=1); add('pencil',s(48,.0),s(48,1.0),-13,off=3,fi=.03); 
+for i in range(5): add('pencil',s(48,1.8+i*.2),s(48,1.98+i*.2),-12,off=1+i,fi=.02,fo=.05)
+add('pencil',s(49,.2),s(49,.6),-10,off=2,fi=.03); add('pencil',s(49,1.6),s(49,2.05),-10,off=5,fi=.03)
+for i in range(10): tap(s(50,-.05+i*.12),-26,320)
+A('tape',51,-.1,53,-.1,-15,off=2); A('under',53,-.2,54,0,-17,off=3); A('under',55,-.1,56,0,-15,off=5)
+for i in range(25): tap(s(56,1.4+i*.075),-27,420)
+add('pencil',s(57,2.3),s(57,3.3),-10,off=4,fi=.03); A('steam',61,-.2,63,-.2,-15,off=1); A('birds',61,0,63,-.1,-18,off=6); A('library',64,-.1,65,-.2,-12,off=4); A('classr',65,-.2,66,-.1,-12,off=1); add('pencil',s(66,0),s(66,1.0),-11,off=3,fi=.03); A('watch',67,-.1,69,-.2,-12,off=0); A('classr',69,-.2,70,0,-17,off=4); add('pencil',s(69,.1),s(70,-.1),-13,off=1); A('wind',71,-.1,72,-.1,-18,off=3)
+for i in range(4): add('pencil',s(72,-.05+i*.36),s(72,.26+i*.36),-10,off=1+i,fi=.02,fo=.05)
+A('classr',72,1.9,73,0,-10,off=7,fi=.1); add('pencil',s(73,.9),s(73,2.2),-12,off=3,fi=.03); add('pencil',s(74,.4),s(74,1.5),-12,off=5,fi=.03); A('watch',75,-.1,76,0,-13,off=1); add('pencil',s(77,.9),s(77,1.5),-11,off=2,fi=.03); add('pencil',s(78,-.2),s(78,1.0),-12,off=4,fi=.03); add('pencil',s(79,.0),s(79,.35),-7,off=3,fi=.02,fo=.05); A('library',80,-.1,80,1.7,-13,off=6); add('paperwind',s(80,1.6),s(81,-.2),-13,off=2); add('whoosh',s(81,1.5),s(81,3.0),-16,off=.6)
+A('watch',82,-.2,83,-.2,-13,off=0); A('library',82,-.2,83,-.2,-18,off=1); A('steps',83,-.1,84,-.1,-11,off=2); A('street',83,-.2,84,-.1,-17,off=3); A('tape',84,-.1,85,-.1,-13,off=3); A('watch',85,-.1,87,-.1,-13,off=1); A('tape',87,-.1,87,1.7,-14,off=1); add('pencil',s(87,1.8),s(87,3.8),-13,off=2,fi=.03); add('pencil',s(88,.1),s(88,1.7),-12,off=4,fi=.03); add('pencil',s(89,.9),s(89,1.5),-10,off=6,fi=.03)
+def keys(k0,d0,k1,d1,db):
+    t=s(k0,d0); r=np.random.default_rng(k0)
+    while t<s(k1,d1): tap(t,db+r.uniform(-3,2),r.uniform(520,760)); t+=r.uniform(.09,.24)
+keys(84,0,85,-.2,-29); keys(87,0,87,1.6,-29); keys(90,0,91,-.3,-29); keys(93,0,94,-.2,-32)
+A('tape',90,-.1,91,-.2,-14,off=2); A('library',91,-.2,93,-.1,-11,off=2); add('thud',s(91,.8),s(91,1.4),-24,fi=.01); A('tape',93,-.1,94,-.1,-15,off=4); A('watch',94,-.1,95,-.2,-13,off=0); A('steam',95,-.2,97,-.1,-18,off=3); A('watch',95,-.2,97,-.1,-18,off=2)
+for i in range(12): tap(s(97,-.1+i*.11),-27,360)
+A('wind',98,-.2,99,0,-14,off=5); A('steps',98,.3,98,2.0,-16,off=4); add('pencil',s(99,0),s(99,.8),-11,off=2,fi=.03); add('pencil',s(99,1.4),s(99,2.3),-11,off=5,fi=.03); A('watch',100,-.2,102,-.1,-18,off=1); A('steps',102,-.1,103,-.1,-13,off=6); A('classr',103,-.1,104,0,-13,off=2)
+A('palm',107,-.3,108,-.1,-18,fi=.8); A('under',108,-.2,109,-.1,-24,off=2); 
+for i in range(4): tap(s(108,.35+i*1.05),-25,620+40*i,1)
+tap(s(110,.2),-24,660,1); A('birds',108,-.2,109,-.1,-19,off=4); A('wind',109,-.2,110,-.1,-16,off=2); A('steps',109,.1,110,-.1,-18,off=2); A('birds',111,-.1,113,-.1,-16,off=1)
+A('birds',114,-.3,117,-.1,-16,off=7); A('soil',116,0,117,-.2,-15,off=1); add('gush',s(117,-.1),s(117,1.6),-9,off=.2,fi=.03,fo=.6); A('pour',117,.5,118,-.2,-12,off=2,fi=.4); add('pour',s(118,0),s(118,2.0),-26,off=5); A('birds',118,-.1,120,-.2,-15,off=3); A('soil',119,0,119,1.8,-19,off=2); A('pour',120,-.2,121,.1,-13,off=6); A('pour',121,-.1,122,-.2,-8,off=1,fi=.2,fo=1.2); add('paperwind',s(121,0),s(122,-.3),-13,off=2)
+A('wind',122,-.3,123,.2,-17,off=6); A('steps',122,.1,123,-.1,-19,off=2); A('heat',123,-.1,124,2.1,-22,off=1) if 1 else None; A('wind',124,1.9,125,0,-13,off=9); A('steps',124,2.0,125,0,-14,off=5); A('steps',126,1.0,127,-.1,-12,off=1); A('wind',126,1.0,127,-.1,-18,off=3); A('street',127,-.2,129,-.2,-22,off=4); A('palm',127,-.2,130,-.1,-16,off=3); A('palm',129,-.2,134,-.3,-19,off=8); A('heat',134,-.2,139,-.2,-22,off=2)
+A('watch',139,-.2,141,-.1,-14,off=0); add('rub',s(140,.1),s(140,1.6),-17,off=.5) ; add('paperwind',s(140,1.7),s(140,2.8),-18,off=1); A('library',141,-.2,142,-.1,-13,off=3); A('watch',142,-.1,144,-.1,-16,off=2); add('paperwind',s(142,0),s(142,1.2),-17,off=3); add('thud',s(143,.2),s(143,1.0),-14,fi=.01)
+A('palm',144,-.2,148,-.2,-17,off=1); A('birds',147,2.3,148,-.1,-18,off=8); 
+for i in range(10): tap(s(146,.55+i*.12),-28,300)
+for i in range(6): tap(s(148,3.0+i*.32),-26,260+30*i)
+A('palm',149,-.2,155,1.1,-18,off=4); A('birds',150,-.1,153,-.1,-19,off=2); A('tape',155,1.1,155,2.4,-16,off=1); add('pencil',s(156,0),s(157,-.2),-12,off=3); A('steam',157,-.2,158,-.1,-16,off=2); A('birds',157,-.2,158,-.1,-19,off=5)
+A('watch',158,-.1,159,-.1,-12,off=0); add('whoosh',s(160,.5),s(160,1.9),-17,off=.6); 
+for i in range(6): tap(s(160,1.15+i*.13),-24,240+25*i)
+A('birds',161,-.2,165,-.1,-17,off=4); add('pencil',s(162,1.5),s(162,2.4),-12,off=2,fi=.03); add('pencil',s(162,2.9),s(162,3.4),-12,off=4,fi=.03); add('pencil',s(162,3.9),s(162,4.7),-12,off=6,fi=.03); add('pencil',s(165,0),s(165,1.0),-11,off=3,fi=.03); A('birds',166,-.1,167,-.1,-17,off=9)
+A('steam',167,-.2,168,-.1,-17,off=1); add('thud',s(168,.3),s(168,1.0),-15,fi=.01); A('watch',169,-.1,170,-.1,-17,off=0); A('under',170,-.2,171,-.1,-19,off=4); add('thud',s(171,1.0),s(171,1.7),-17,fi=.01); A('wind',172,-.1,173,-.1,-17,off=4); A('watch',173,-.1,174,-.1,-13,off=0); add('pencil',s(173,.1),s(174,-.2),-15,off=5); A('steps',174,2.6,175,-.2,-10,off=3,fi=.05); A('birds',174,2.4,175,2.1,-15,off=1)
+add('paperwind',s(175,-.2),s(175,2.0),-18,off=2); A('classr',175,2.0,177,-.1,-12,off=2); A('classr',177,-.1,178,-.2,-17,off=8); A('wind',178,-.3,181,-.2,-18,off=2,fi=.8); A('steps',178,0,178,3.6,-19,off=1); A('palm',178,-.2,185,-.2,-18,off=5); A('tape',182,-.1,183,-.1,-18,off=1); A('tape',185,-.1,185,2.5,-15,off=2); A('under',185,2.3,186,-.2,-18,off=2)
+A('palm',186,-.3,193,-.1,-15,off=2,fi=.8); A('birds',186,-.3,189,0,-17,off=6); A('steps',186,0,189,-.2,-14,off=2); A('birds',190,0,193,-.2,-20,off=1); A('rain',193,-.2,196,-.1,-24,off=3); A('watch',193,-.2,196,-.1,-17,off=0)
+add('vib',s(195,1.36),s(195,1.9),-22,off=.1,fi=.03); A('birds',196,-.1,197,0,-17,off=4); A('watch',197,-.1,198,-.1,-11,off=1); add('thud',s(198,1.6),s(198,2.3),-15,fi=.01); A('watch',199,-.1,200,.2,-17,off=0); A('wind',200,.1,201,0,-18,off=4,fi=.8,fo=2.0) if 0 else add('wind',s(200,.1),T,-18,off=4,fi=.8,fo=2.0)
 # ---- a very quiet air tone under everything: no dead silence between phrases ----
 w=src('wind'); F=np.fft.rfft(w,axis=0); fr=np.fft.rfftfreq(len(w),1/SR)[:,None]; w=np.fft.irfft(F/np.sqrt(1+(fr/420)**4)*(fr>60),len(w),axis=0).astype(np.float32); k=SR//4; e=smooth((w**2).mean(1),k)**.5; _r['air']=w/np.maximum(e,np.percentile(e,20))[:,None]*10**((V-23)/20); add('air',0,T,-23,off=1,fi=.4,fo=1.5)
 def hbed(n): x=src(n)[int(3*SR):int(26*SR)]; k=int(1.5*SR); e=smooth((x**2).mean(1),k)**.5; return x/np.maximum(e,np.percentile(e,15))[:,None]
@@ -65,8 +76,8 @@ def hum_(n,t0,t1,db=0,fi=1.8,fo=1.8):
     b0=HB[n]; N_=int((t1-t0)*SR); x=b0[:N_]; k=int(2.5*SR); u=np.linspace(0,np.pi/2,k)[:,None]
     while len(x)<N_: x=np.concatenate([x[:-k],x[-k:]*np.cos(u)+b0[:k]*np.sin(u),b0[k:]])[:N_]
     x=x*10**((V-10+db)/20); a,b=int(fi*SR),int(fo*SR); x[:a]*=np.sin(np.linspace(0,np.pi/2,a))[:,None]**2; x[-b:]*=np.cos(np.linspace(0,np.pi/2,b))[:,None]**2; p=int(t0*SR); m=min(len(x),N-p); hm[p:p+m]+=x[:m].astype(np.float32)
-for n,a,b,db in (('hum',.2,s(9,-.3),0),('hum2',s(23,-.4),s(34,.9),0),('hum3',s(34,-.9),s(44,.9),-.5),('hum4',s(44,-.9),s(56,.9),0),('hum3',s(56,-.9),s(63,.9),.5),('hum',s(63,-.9),s(67,-.2),0),('hum2',s(85,-.2),s(90,.9),0),('hum3',s(90,-.9),s(100,.9),-.5),('hum4',s(100,-.9),s(108,.9),0),('hum2',s(108,-.9),s(117,.9),0),('hum',s(117,-.9),s(126,.9),0),('hum3',s(126,-.9),s(132,.9),.5),('hum4',s(132,-.9),s(143,.9),.5),('hum2',s(143,-.9),s(154,.9),-.5),('hum',s(154,-.9),s(166,.9),0),('hum4',s(166,-.9),s(172,.9),0),('hum2',s(172,-.9),s(181,.6),0),('hum4',s(188,-1.0),T,1)): hum_(n,a,b,db)
+for n,a,b,db in (('hum',.2,s(9,-.3),0),('hum2',s(23,-.3),s(33,.6),0),('hum4',s(42,.3),s(54,.6),-1),('hum3',s(53,-.9),s(65,.9),-.5),('hum',s(65,-.9),s(78,.9),0),('hum2',s(78,-.9),s(91,.9),-.5),('hum4',s(91,-.9),s(100,.9),0),('hum3',s(100,-.9),s(107,-.3),0),('hum4',s(110,-.1),s(122,-.1),.5),('hum',s(139,-.3),s(145,-.1),0),('hum2',s(148,-.1),s(155,-.1),-.5),('hum3',s(155,1.6),s(167,.9),0),('hum4',s(167,-.9),s(178,-.4),0),('hum2',s(181,-.1),s(186,.2),-.5),('hum',s(192,-.3),T,1)): hum_(n,a,b,db)
 e=np.sqrt(np.maximum(smooth(v**2,4800),0)); act=smooth(smooth((e>10**(-42/20)).astype(np.float32),12000),12000)[:,None]; fx*=1-.28*act; hm*=1-.25*act; out=v[:,None].repeat(2,1)+fx+hm
 for n,x in (('voice',v),('fx',fx),('hum',hm)): print(n,round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1),'peak',round(20*np.log10(np.abs(x).max()+1e-9),1))
-for a,b in ((s(9),s(23,-.6)),(s(67),s(85,-.4))): print('humming under the hadith',np.abs(hm[int(a*SR):int(b*SR)]).max())
+for a,b in ((s(9),s(23,-.4)),(s(107),s(110,-.2)),(s(122),s(139,-.4)),(s(178),s(181,-.2))): print('humming under the hadith',np.abs(hm[int(a*SR):int(b*SR)]).max())
 sp.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_f32le',f'build/mix_{L}.wav'],input=out.astype(np.float32).tobytes(),check=True)
