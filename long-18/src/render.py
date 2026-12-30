@@ -23,8 +23,7 @@ def hands(t,a,b):
         k=1 if t>s_(50) else ss(s_(34+c),s_(34+c)+.35,t); n=max(0,now.get(c,0)); q=scr((TIP[c][0]*2752,TIP[c][1]*1536),cam)
         if t<s_(39): n=max(n,.9*ss(s_(34+c),s_(34+c)+.3,t)*(1-ss(s_(34+c)+.9,s_(34+c)+1.3,t)))
         if k>0:
-            if n>0: f=spot(f,q[0],q[1]+20,95,.55*n,(70,170,255))
-            f=num(f,str(c),104 if n<.25 else 132,q[0]+{1:12,2:0,3:-6,4:-22}[c],q[1]+92,k*(.62+.38*n),(204,240,255) if n<.25 else (150,226,255))
+            x,y=q[0]+{1:10,2:0,3:-5,4:-24}[c],q[1]+84; r=44+10*n; d=np.clip(r-np.hypot(xx-x,yy-y),0,1)[...,None]*k*(.90 if n>0 else .84); f=spot(f,x,y,120,.6*n,(70,170,255)) if n>0 else f; f=f*(1-d)+(C(58,40,30)*(1-n)+C(40,170,255)*n)*d; f=num(f,str(c),64 if n<.25 else 78,x,y-3,k,(230,244,255) if n<.25 else (255,255,255))
     return f
 # ---- the brain repeats the code: four lights ----
 ND={1:(.425,.335),2:(.485,.205),3:(.575,.185),4:(.640,.300)}
@@ -58,7 +57,7 @@ def days(f,cam,lev,k=1,col=BLUE,al=.8,w=78):
     return pw(f,segs,cam,9)
 def one_day(t,a,b): cam=desk(1376,760,1960-90*li(a,b,t)); u=ss(a+.35,a+.95,t); return days(sheet(cam),cam,[0,0,0,.72*u,0,0,0],li(a,a+.9,t))
 def little(d0=.1,st=.13,lv=.17,n_=None):
-    def f(t,a,b): cam=desk(1376,760,1960-120*li(a,b,t)); g=days(sheet(cam),cam,[lv*ss(a+d0+i*st,a+d0+i*st+.35,t) for i in range(7)],1,GRN); return pnum(g,cam,n_[0],230,1376,1270,ss(a+n_[1],a+n_[1]+.35,t)) if n_ else g
+    def f(t,a,b): cam=desk(1376,850 if n_ else 760,(2080 if n_ else 1960)-90*li(a,b,t)); g=days(sheet(cam),cam,[lv*ss(a+d0+i*st,a+d0+i*st+.35,t) for i in range(7)],1,GRN); return pnum(g,cam,n_[0],230,1376,1270,ss(a+n_[1],a+n_[1]+.35,t)) if n_ else g
     return f
 def can_or_not(t,a,b): cam=desk(1376,760,1940-90*li(a,b,t)); u=.5+.5*math.sin((t-a)*4.2); return days(sheet(cam),cam,[.86*ss(a+.05+i*.1,a+.4+i*.1,t) for i in range(7)],1,BLUE,.45+.35*u)
 def spread(t,a,b):
@@ -69,7 +68,7 @@ def spread(t,a,b):
     return f
 def six(t,a,b):
     """the hour of Sunday is cut into six pieces"""
-    cam=desk(1376,760,2010-100*li(a,b,t)); s=s_(160); u=lambda i:ss(s+.55+i*.13,s+1.15+i*.13,t); h=(Y1-Y0-24)*.84; hh=h/6; f=days(sheet(cam),cam,[0]*7,1); k=ss(a+.1,a+.6,t); no=ss(s_(159)+.35,s_(159)+.75,t)*(1-ss(s+.15,s+.5,t))
+    cam=desk(1376,850,2080-80*li(a,b,t)); s=s_(160); u=lambda i:ss(s+.55+i*.13,s+1.15+i*.13,t); h=(Y1-Y0-24)*.84; hh=h/6; f=days(sheet(cam),cam,[0]*7,1); k=ss(a+.1,a+.6,t); no=ss(s_(159)+.35,s_(159)+.75,t)*(1-ss(s+.15,s+.5,t))
     for i in range(6):
         v=u(i); y=(Y1-9-(i+1)*hh)*(1-v)+(Y1-9-hh)*v-170*math.sin(math.pi*v); x=DX[6]*(1-v)+DX[i]*v; f=fill(f,x-69,y+3,x+69,y+hh-3 if t>s+.2 else y+hh,cam,.85*k,GRN if v>.98 else BLUE)
     if no>0: f=pw(f,partm([wob((DX[6]-120,Y0-20),(DX[6]+120,Y1+20),seed=1),wob((DX[6]+120,Y0-20),(DX[6]-120,Y1+20),seed=2)],no)[0],cam,20,no,REDP)
@@ -102,7 +101,7 @@ def same_time(t,a,b):
     cam=desk(1376,760,2060-60*li(a,b,t)); f=sheet(cam); f=mini(f,cam,760,760,250,30,BLUE)
     for i in range(3): f=mini(f,cam,1330+i*370,760,150,10,GRN)
     return f
-def same_words(t,a,b): cam=desk(1376,760,2060-60*li(a,b,t)); k=li(a,a+.5,t)*1.2; return cards(cards(sheet(cam),cam,816,760,20,k,BLUE,.95),cam,1936,760,20,k,GRN,.95)
+def same_words(t,a,b): cam=desk(1376,760,2060-60*li(a,b,t)); k=li(a,a+.5,t)*1.2; return cards(cards(sheet(cam),cam,900,760,20,k,BLUE,.95),cam,1790,760,20,k,GRN,.95)
 def rhythm(at,wd,gp,n,col=BLUE,y=760,h=230,x0=None,num_=None,gapfx=None,w=2000):
     """work, pause, work: blocks on a line; at = second of the first block"""
     tot=n*wd+(n-1)*gp; xs=x0 if x0 is not None else 1376-tot/2
@@ -149,11 +148,11 @@ def luck(t,a,b): cam=desk(1376,760,1700-110*li(a,b,t)); return clover(sheet(cam)
 def notluck(t,a,b): cam=desk(1376,760,1590); f=clover(sheet(cam),cam); return pw(f,partm([wob((1000,360),(1760,1140),seed=1),wob((1750,350),(1010,1150),seed=2)],ss(a+.05,a+.35,t))[0],cam,30,1,REDP)
 def many(n,s,d0=.1,d1=1.9,dn=1.0):
     def f(t,a,b):
-        cam=desk(1450,760,2020-110*li(a,b,t)); g=sheet(cam); k=li(a+d0,a+d1,t)*n; M=mat(cam); m=np.zeros((H,W),np.uint8); e=np.zeros((H,W),np.uint8); c=22
+        cam=desk(1400,760,2060-110*li(a,b,t)); g=sheet(cam); k=li(a+d0,a+d1,t)*n; M=mat(cam); m=np.zeros((H,W),np.uint8); e=np.zeros((H,W),np.uint8); c=22
         for i in range(n):
-            if i<k: x,y=600+(i%c)*54,330+(i//c)*60; p=[np.round((box(x-19,y-24,x+19,y+24)@M[:,:2].T+M[:,2])*8).astype(np.int32)]; cv2.fillPoly(m,p,255,cv2.LINE_AA,3); cv2.polylines(e,p,True,255,2,cv2.LINE_AA,3)
+            if i<k: x,y=520+(i%c)*52,330+(i//c)*60; p=[np.round((box(x-19,y-24,x+19,y+24)@M[:,:2].T+M[:,2])*8).astype(np.int32)]; cv2.fillPoly(m,p,255,cv2.LINE_AA,3); cv2.polylines(e,p,True,255,2,cv2.LINE_AA,3)
         for q,cl,al in ((m,BLUE,.62),(e,INK,.8)): z=(q.astype(np.float32)/255*(.86+.1*grain(cam)))[...,None]*al; g=g*(1-z)+C(*cl)*z
-        return pnum(g,cam,s,300,2060,760,ss(a+dn,a+dn+.45,t))
+        return pnum(g,cam,s,250,2010,560,ss(a+dn,a+dn+.45,t))
     return f
 def clocks(n):
     def f(t,a,b):
@@ -164,12 +163,12 @@ def clocks(n):
 def hours(t,a,b):
     """thirty-five squares against fifty; the difference is fifteen"""
     s1,s2,s3=s_(87),s_(88),s_(89); cam=desk(1376,760,2090-90*li(a,b,t)); f=sheet(cam); d=ss(s3+.9,s3+1.5,t)
-    for x0,n,t0,t1,col in ((650,35,a+.15,s1+3.6,GRN),(1650,50,s2+.1,s2+1.7,BLUE)):
+    for x0,n,t0,t1,col in ((820,35,a+.15,s1+3.6,GRN),(1530,50,s2+.1,s2+1.7,BLUE)):
         k=li(t0,t1,t)*n; sg=[]
         for i in range(n):
-            if i<k: c,r=i%5,i//5; x,y=x0+c*92,1150-r*92; ex=n==50 and i>=35; f=fill(f,x-39,y-39,x+39,y+39,cam,.85,col) if not (ex and d>.5) else fill(f,x-39,y-39,x+39,y+39,cam,.55+.3*math.sin((t-s3)*5)**2,(66,72,214)); sg.append(box(x-39,y-39,x+39,y+39))
+            if i<k: c,r=i%5,i//5; x,y=x0+c*82,1190-r*82; ex=n==50 and i>=35; f=fill(f,x-35,y-35,x+35,y+35,cam,.85,col) if not (ex and d>.5) else fill(f,x-35,y-35,x+35,y+35,cam,.55+.3*math.sin((t-s3)*5)**2,(66,72,214)); sg.append(box(x-35,y-35,x+35,y+35))
         f=pw(f,sg,cam,6)
-    f=pnum(f,cam,'35',230,1190,1050,ss(s1+3.0,s1+3.4,t),1,GRN); f=pnum(f,cam,'50',230,2190,1050,ss(s2+1.4,s2+1.8,t)*(1-d)); return pnum(f,cam,'15',270,2210,420,ss(s3+1.1,s3+1.5,t),1,REDP)
+    f=pnum(f,cam,'35',220,984,500,ss(s1+3.0,s1+3.4,t),1,GRN); f=pnum(f,cam,'50',220,1694,262,ss(s2+1.4,s2+1.8,t)); return pnum(f,cam,'15',250,2110,580,ss(s3+1.1,s3+1.5,t),1,REDP)
 def less15(t,a,b):
     """two roads of study, one is shorter"""
     cam=desk(1376,760,2050-120*li(a,b,t)); f=sheet(cam); q=ss(a+.2,a+1.9,t); x0=640
