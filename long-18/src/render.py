@@ -8,15 +8,37 @@ import ch1_render as c1
 from ch23_render import pnum,scr,zoom,sat,through
 from ch49_render import lerp,soft,partm,pw,arc,pl,dens,RED,HEART
 K,P,wash,circ,arrow,person,sheet,cm,desk=F4.K,F4.P,F4.wash,F4.circ,F4.arrow,F4.person,F4.sheet,F4.cm,F4.desk; BLUE,INK,REDP=F4.BLUE,F4.INK,F4.REDP; GRN=(96,150,72)
-ZZ=json.load(open(HERE+'/../config/times.json')); S,E_,T=ZZ['S'],ZZ['E'],ZZ['T']; FR=round(T*FPS); B=HERE+'/../build'; SC=(W/2,H/2,W); s_=lambda k,d=0:S['s%03d'%k]+d
+ZZ=json.load(open(HERE+'/../config/times.json')); S,E_,T=ZZ['S'],ZZ['E'],ZZ['T']; FR=round(T*FPS); B=HERE+'/../build'; SC=(W/2,H/2,W); s_=lambda k,d=0:S[key(k)]+d
+def key(k):
+    """12 or '12a' -> s012, s012a; a phrase that is gone gives the next one"""
+    m=str(k); n=int(m.rstrip('abc')); q='s%03d'%n+m[len(m.rstrip('abc')):]
+    while q not in S: n+=1; q='s%03d'%n
+    return q
 TP=json.load(open(HERE+f'/../config/taps_{os.environ.get("TAP","ru")}.json'))
 CODE=(4,1,3,2,4)
 # ---- fingers on the table: index 1, middle 2, ring 3, little 4 ----
 TIP={1:(.427,.189),2:(.503,.137),3:(.564,.185),4:(.620,.290)}
 def taps(t): return [(c,x) for k in TP for c,x in zip(CODE*9,TP[k]) if -.05<=t-x<.6]
+T5=[E_['s041b']+.10,E_['s044']+.10]      # the two times five seconds
+def timer(f,t,t0,x,y,col,r=128):
+    k=ss(t0-.3,t0,t)*(1-ss(t0+5.0,t0+5.25,t))
+    if k<=0: return f
+    u=min(5,max(0,t-t0)); d=np.clip(r+26-np.hypot(xx-x,yy-y),0,1)[...,None]*.80*k; f=f*(1-d)+C(38,28,22)*d; f=glow(f,[arc(x,y,r,r,0,360,90)],SC,5,.22*k,**col); e=1-u/5
+    if e>.004: f=glow(f,[arc(x,y,r,r,-90,-90+360*e,90)],SC,15,.95*k,**col)
+    n=max(0,math.ceil(5-u-1e-6)); return num(f,str(n),150,x,y-6,k)
+AMB=dict(col=(40,150,255),core=(170,225,255)); COOL=dict(col=(255,170,70),core=(255,235,200))
+def code(f,t):
+    """4 1 3 2 4 in big numbers beside the hand"""
+    k=ss(s_(39)-.35,s_(39)+.1,t)*(1-ss(s_(42)+.1,s_(42)+.7,t)) if t<s_(50) else ss(s_(58),s_(58)+.4,t)
+    if k<=0: return f
+    for i,c in enumerate(CODE):
+        n=max([0]+[1-(t-x)/.42 for g in TP for j,x in enumerate(TP[g]) if j%5==i and 0<=t-x<.42]); x=1130+i*165; y=380; f=spot(f,x,y,105,.55*n*k,(70,170,255)) if n>0 else f; f=num(f,str(c),190,x,y,k*(.72+.28*n),(204,240,255) if n<=0 else (130,215,255))
+        if i<4: d=np.clip(5-np.abs(yy-y-12),0,1)*np.clip(17-np.abs(xx-x-83),0,1); d=d[...,None]*.5*k; f=f*(1-d)+C(204,240,255)*d
+    return timer(f,t,T5[0],1460,730,AMB)
+def rest(f,t,a,b): return timer(f,t,T5[1],300,290,COOL)
 def hands(t,a,b):
     """one long shot: names of the fingers, then the counting"""
-    u=li(s_(33),s_(42),t); cam=cm((.515,.42,.86-.10*soft(u)),'hand4') if t<s_(50) else cm((.515,.42,.78-.05*li(a,b,t)),'hand4'); f=vig(view('hand4',cam),.26); st=ss(s_(42)-.02,s_(42)+.12,t)*(t<s_(50)); f=sat(f,1-.35*st)*(1-.18*st)
+    v=ss(s_(39)-.9,s_(39)+.3,t); cam=cm((.515+.105*v,.42,.88-.12*v),'hand4') if t<s_(50) else cm((.62,.42,.76),'hand4'); f=vig(view('hand4',cam),.26); st=ss(s_(42)-.02,s_(42)+.12,t)*(t<s_(50)); f=sat(f,1-.35*st)*(1-.18*st)
     now={}
     for c,x in taps(t): now[c]=max(now.get(c,0),1-abs(t-x-.02)/.34 if t>x else 1+(t-x)/.05); q=scr((TIP[c][0]*2752,(TIP[c][1]+.02)*1536),cam); u=li(x,x+.55,t); f=glow(f,[arc(q[0],q[1]+4,30+120*u,30+120*u,0,360,60)],SC,7*(1-u)+2,.9*(1-u))
     for c in (1,2,3,4):
@@ -24,7 +46,7 @@ def hands(t,a,b):
         if t<s_(39): n=max(n,.9*ss(s_(34+c),s_(34+c)+.3,t)*(1-ss(s_(34+c)+.9,s_(34+c)+1.3,t)))
         if k>0:
             x,y=q[0]+{1:10,2:0,3:-5,4:-24}[c],q[1]+84; r=44+10*n; d=np.clip(r-np.hypot(xx-x,yy-y),0,1)[...,None]*k*(.90 if n>0 else .84); f=spot(f,x,y,120,.6*n,(70,170,255)) if n>0 else f; f=f*(1-d)+(C(58,40,30)*(1-n)+C(40,170,255)*n)*d; f=num(f,str(c),64 if n<.25 else 78,x,y-3,k,(230,244,255) if n<.25 else (255,255,255))
-    return f
+    return code(f,t)
 # ---- the brain repeats the code: four lights ----
 ND={1:(.425,.335),2:(.485,.205),3:(.575,.185),4:(.640,.300)}
 def mind(t0,step,digits=True,gap=.5):
@@ -76,8 +98,8 @@ def six(t,a,b):
 def four_days(t,a,b):
     cam=desk(1376,760,1900-100*li(a,b,t)); f=sheet(cam); seg=[]; X=[1376+(i-1.5)*330 for i in range(4)]
     for i,x in enumerate(X):
-        f=pw(f,[box(x-130,620,x+130,900)],cam,10); q=ss(a+.15+i*.36,a+.45+i*.36,t); f=fill(f,x-120,630,x+120,890,cam,.35*q); f=pw(f,partm([pl((x-62,765),(x-14,818),(x+76,696))],q)[0],cam,15,1,GRN) if q>0 else f
-    return pnum(f,cam,'4',240,1376,1130,ss(a+1.3,a+1.6,t))
+        f=pw(f,[box(x-130,620,x+130,900)],cam,10); q=ss(a+.15+i*.26,a+.42+i*.26,t); f=fill(f,x-120,630,x+120,890,cam,.35*q); f=pw(f,partm([pl((x-62,765),(x-14,818),(x+76,696))],q)[0],cam,15,1,GRN) if q>0 else f
+    return pnum(f,cam,'4',240,1376,1130,ss(a+.9,a+1.25,t))
 def cards(f,cam,x,y,n,k,col,s=1.):
     """twenty words, n of them filled"""
     for i in range(20):
@@ -174,6 +196,15 @@ def less15(t,a,b):
     cam=desk(1376,760,2050-120*li(a,b,t)); f=sheet(cam); q=ss(a+.2,a+1.9,t); x0=640
     for y,L,c in ((600,1450,BLUE),(930,1015,GRN)): f=fill(f,x0,y-80,x0+L*min(1,q*1450/L),y+80,cam,.8,c); f=pw(f,[box(x0,y-80,x0+max(4,L*min(1,q*1450/L)),y+80)],cam,9)
     k=ss(a+2.0,a+2.5,t); f=pw(f,partm(arrow((x0+1030,930),(x0+1450,930),36),k)[0],cam,11,1,REDP) if k>0 else f; return pnum(f,cam,'15',250,x0+1240,1110,ss(a+2.2,a+2.6,t),1,REDP)
+def calend(t,a,b):
+    """fewer hours, but more days: hours above, the calendar under them"""
+    s2,s3=s_('90b'),s_('90c'); cam=desk(1376,770,2050-80*li(a,b,t)); f=sheet(cam); hot=ss(s3+.5,s3+1.0,t); q=ss(a+.1,a+.8,t)
+    for x,h,c,n,m,d in ((960,35,GRN,'35',35,1.9),(1700,50,BLUE,'50',13,.7)):
+        y1=690; hh=h*8.4*q; f=fill(f,x-105,y1-hh,x+105,y1,cam,.85,c); f=pw(f,[box(x-105,y1-max(4,hh),x+105,y1)],cam,10); f=pnum(f,cam,n,190,x-250,y1-150,ss(a+.5,a+.9,t),1,c if n=='35' else INK); k=li(s2+.1,s2+.1+d,t)*m; sg=[]
+        for i in range(35): cx,cy=x-176+(i%5)*88,800+(i//5)*70; f=fill(f,cx-36,cy-28,cx+36,cy+28,cam,.8*(1-.45*hot),c) if i<k else f; sg.append(box(cx-36,cy-28,cx+36,cy+28))
+        f=pw(f,sg,cam,5,.8*ss(a+.5,a+1.1,t))
+    if hot>0: f=pw(f,partm(arrow((1870,690-50*8.4),(1870,690-35*8.4),30),hot)[0],cam,14,1,REDP); f=pnum(f,cam,'15',170,2030,330,hot,1,REDP); f=pw(f,[pl((855,690-35*8.4),(1870,690-35*8.4))],cam,5,.6*hot,REDP)
+    return f
 def feel(t,a,b):
     """the feeling goes down, the result goes up"""
     cam=desk(1376,760,1900-90*li(a,b,t)); f=sheet(cam); k1=ss(a+.15,a+1.0,t); k2=ss(a+1.5,a+2.4,t); f=wash(f,HEART*270+pl((900,800)),cam,.75*k1,(84,92,222)); f=pw(f,partm([HEART*270+pl((900,800))],k1)[0],cam,11); f=pw(f,partm([pl((1230,480),(1230,1090)),pl((1170,1020),(1230,1100),(1290,1020))],k1)[0],cam,20,1,REDP)

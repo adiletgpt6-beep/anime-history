@@ -29,7 +29,7 @@ for n in NP:
         cut[q[0]]=g
     z=[g for g in G[n] if g[0]>X[-1][5]-.12]; X[-1][5]=z[0][0] if z else X[-1][5]; z=[g for g in G[n] if g[1]<X[0][4]+.25]; X[0][4]=z[-1][1] if z else X[0][4]
 if MODE=='plan':
-    EN={x[1]:x[2] for x in (l.rstrip('\n').split(' ',2) for l in open('config/phrases_en.txt') if l.strip())}; t=1.0; S={}; O=[]; XG={'s041':4.6,'s044':2.2,'s058':1.4,'s190':.6}      # the viewer taps, rests, tries again
+    EN={x[1]:x[2] for x in (l.rstrip('\n').split(' ',2) for l in open('config/phrases_en.txt') if l.strip())}; t=1.0; S={}; O=[]; XG={'s041b':5.1,'s044':5.0,'s058':1.4}      # five seconds to tap, five to rest, one more try
     for x,b in enumerate(B):
         k=b[0]; S[k]=round(t,2); d=b[5]-b[4]; nx=B[x+1] if x+1<len(B) else None
         if not nx: T=round(t+d+4.2,2); break

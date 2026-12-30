@@ -9,17 +9,18 @@
 4 s009 This teacher's name was Abdullah ibn Masood.
 4 s010 He was a companion of the Prophet Muhammad, peace be upon him, and he taught people on Thursdays.
 4 s011 Once a week.
-4 s012 And when someone asked him to do it every day, he explained his refusal very simply.
+4 s012 And then one man said to him: if only you taught us every day!
+4 s012a Ibn Masood explained his refusal very simply.
 4 s013 I am afraid of tiring you.
 5 s014 A strange answer, isn't it?
-5 s015 People want to learn.
-5 s016 Why stop them?
+5 s015 The man himself asks to be taught more often.
+5 s016 Why refuse?
 6 s017 Ibn Masood said who had taught him this.
 6 s018 The Prophet, peace be upon him, did not teach them constantly either.
 6 s019 He chose the days when people were ready to listen.
 6 s020 And he kept them from growing bored.
 7 s021 There is a book that gathers forty-two teaching methods of the Prophet, peace be upon him.
-7 s022 And this is the third of them: keep the measure, and do not weary people.
+7 s022 And one of them is about exactly this: keep the measure, and do not weary people.
 8 s023 So a good teacher watches more than his own words.
 8 s024 He watches whether people still have the strength to listen.
 9 s025 Now remember our own lessons.
@@ -38,14 +39,16 @@
 11 s038 The little finger, four.
 11 s039 Now tap on the table: four, one, three, two, four.
 11 s040 Once more: four, one, three, two, four.
-11 s041 And faster, while I stay silent.
+11 s041 And now faster, as many times as you can.
+11 s041a You have five seconds.
+11 s041b Go!
 12 s042 Stop.
 12 s043 Take your hand away.
-12 s044 Just sit there and do nothing.
+12 s044 Now, for five seconds, just sit there and do nothing.
 13 s045 It seems that you are resting now.
 13 s046 But your brain may still be tapping.
-14 s047 American scientists ran a similar experiment.
-14 s048 Thirty-three people typed a code of five digits.
+14 s047 I did not make this code up.
+14 s048 People typed the same five digits in an experiment by American scientists.
 14 s049 Ten seconds of work, ten seconds of rest.
 14 s050 And so on, many times.
 14 s051 And a special device watched their brains.
@@ -54,7 +57,7 @@
 15 s054 Without hands.
 15 s055 And about twenty times faster.
 15 s056 In one short pause it managed to replay it about twenty-five times.
-16 s057 Those who had more of these replays improved their results more.
+16 s057 Those who had more of these replays usually improved their results more.
 17 s058 Try again: four, one, three, two, four.
 17 s059 Did it get easier?
 17 s060 If so, part of that work may have been done by the pause.
@@ -69,7 +72,7 @@
 21 s069 Right after the lessons they were tested.
 21 s070 Almost a draw.
 21 s071 So what difference does it make how you learn?
-22 s072 But four days later they were tested again, without warning.
+22 s072 But four days later they were tested again.
 22 s073 Those who had learned it all at once remembered eleven words.
 22 s074 Those who had learned in parts, fifteen.
 23 s075 The time was the same.
@@ -88,12 +91,15 @@
 26 s088 And the second, about fifty.
 27 s089 Those who sat longer spent fifteen more hours.
 27 s090 On the very same thing.
+27 s090a Only do not think that the first ones finished earlier.
+27 s090b By the calendar they took longer, because they practised just one hour a day.
+27 s090c What they saved was not days, but hours of work.
 28 s091 But the most interesting part came later.
 28 s092 The postmen were asked who was happy with their schedule.
 28 s093 And the least happy were the very ones who learned best of all.
 28 s094 One hour at a time.
 29 s095 Do you see the trap?
-29 s096 When we learn a lot at once, it feels good.
+29 s096 When we learn a lot at once, it often feels better.
 29 s097 It seems that things are moving.
 29 s098 And when we learn a little at a time, it seems we are walking in place.
 29 s099 The feeling says one thing, and the result says another.
@@ -121,21 +127,19 @@
 35 s121 It is wrong to pour so much into a person every day that he chokes.
 36 s122 It happened once.
 36 s123 Young Muaadh was leading the evening prayer and began to recite the longest surah of the Quran.
-36 s124 And behind him stood a man who had been carrying water on camels all day.
-36 s125 He was tired.
+36 s124 And behind him stood a man who worked during the day, carrying water on camels.
 36 s126 He could not bear it, prayed on his own and left.
-37 s127 People at once began to speak badly of him.
 37 s128 They said to him: are you perhaps only pretending to believe?
 37 s129 And he went straight to the Prophet and told him everything as it was.
 38 s130 And who do you think was reproached?
-38 s131 Not the tired man.
+38 s131 Not the one who left.
 38 s132 It was Muaadh.
 38 s133 The Prophet, peace be upon him, told him to recite short surahs.
 38 s134 Because behind him stand the old, the weak, and those who have work to do.
 39 s135 Think about it.
-39 s136 Muaadh meant well.
-39 s137 He was giving people the most precious thing he had.
-39 s138 But he forgot to turn around and see who was listening.
+39 s136 Muaadh was reciting the Quran to people.
+39 s137 What could be better, it would seem?
+39 s138 But people do not all have the same strength, and we must remember that.
 40 s139 How many times have we done the same?
 40 s140 A child rubs his eyes, and we say: one more page.
 40 s141 An employee can no longer think, and the meeting is in its third hour.
@@ -145,8 +149,8 @@
 41 s145 The companions had a beautiful answer.
 41 s146 They learned the Quran ten verses at a time.
 41 s147 And they did not take the next ten until they had understood these and begun to live by them.
-42 s148 This is the second method from the same book: teach gradually, step by step.
-43 s149 Notice, they did not stop because they were tired.
+42 s148 The same book has this method too: teach gradually, step by step.
+43 s149 Notice, this is no longer about tiredness.
 43 s150 They stopped so that what they had learned could become action.
 44 s151 A small portion.
 44 s152 Then life.
@@ -171,24 +175,22 @@
 50 s171 And finish a little before you get tired of it.
 50 s172 This is the hardest rule.
 50 s173 You want to push on, to finish, to learn it all.
-50 s174 But if you stop while it is still interesting, tomorrow you will want to come back.
+50 s174 But if you stop while it is still interesting, coming back tomorrow will most likely be easier.
 51 s175 And if you are a parent or a teacher, ask yourself one question.
 51 s176 After my lesson, does the child want more?
 51 s177 Or does he want it to be over soon?
 52 s178 When the Prophet, peace be upon him, sent people on a mission, he would say: bring good news, and do not drive people away.
 52 s179 Make things easy, and do not make them hard.
-52 s180 This was said to people who were going out to teach others.
+52 s180 These words suit everyone who teaches others.
 53 s181 Of course, Ibn Masood ran no experiments.
 53 s182 He did not measure memory or count words.
 53 s183 In that conversation he spoke only of tiredness and boredom.
 53 s184 But he saw living people before him, and he stopped in time.
 53 s185 And many centuries later science showed how much happens in that pause.
-54 s186 Imagine that Thursday.
-54 s187 People are gathering.
-54 s188 A whole week has passed, and they have had time to miss him.
-54 s189 Ibn Masood begins to speak, and everyone listens.
-55 s190 Then he falls silent.
-55 s191 And once again someone wants to say: teach us every day!
+54 s186 And now back to that request.
+54 s187 "Teach us every day!"
+55 s190 When does a person say that?
+55 s191 When the lesson is over, and he wants more.
 56 s192 That means it was just enough.
 57 s193 Try it yourself.
 57 s194 Choose one thing you keep putting off.
