@@ -1,15 +1,15 @@
-"""Pictures of film 2. usage: art.py req OUT.json name...   -> request file for the image batch (prompts in config/art.txt, references by name; F: = film 1)
+"""Pictures of film 3. usage: art.py req OUT.json name...   -> request file for the image batch (prompts in config/art.txt, references by name; F: = film 1, S: = film 2)
                              art.py vid OUT.json name...   -> request file for the 480p clips (config/motion.txt)"""
 import sys,os,json,re
 H=os.path.dirname(os.path.abspath(__file__))+'/..'; JF=os.environ.get('JOBS',H+'/config/jobs.json'); J=json.load(open(JF)) if os.path.exists(JF) else {}
-F1=dict(re.findall(r'"file": "([\w.]+)\.png", "job": "([\w-]+)"',json.dumps(json.load(open(H+'/../long-01/config/costs.json')))))
+JO=lambda f:dict(re.findall(r'"file": "([\w.]+)\.png", "job": "([\w-]+)"',json.dumps(json.load(open(H+f))))); F1=JO('/../long-01/config/costs.json'); F2=json.load(open(H+'/../long-04/config/jobs.json'))
 A={}; OR=[]
 for l in open(H+'/config/art.txt'):
     if l[0]!='#' and l.strip(): n,r,p=[x.strip() for x in l.split('|',2)]; A[n]=(r,p); OR.append(n)
 ST='Finished 16:9 frame of a modern hand-drawn 2D anime feature film: bold clean dark ink outlines, crisp two-tone cel shading with deep shadows, painterly detailed background, cinematic light. '
 RE='The reference pictures show the drawing style and, where the same person, ship or place is named, its look; make a completely new composition. '
 NO=' Everybody is modestly dressed, natural correct hands and faces. The picture fills the whole frame. No text, no letters, no numbers, no signs, no speech bubbles, no logo, no frame, no black bars.'
-ref=lambda x:F1[x[2:]] if x.startswith('F:') else J[x]['png']
+ref=lambda x:F1[x[2:]] if x[:2]=='F:' else F2[x[2:]]['png'] if x[:2]=='S:' else J[x]['png']
 if __name__=='__main__':
     m,o,N=sys.argv[1],sys.argv[2],sys.argv[3:]; R=[]
     if m=='req':
