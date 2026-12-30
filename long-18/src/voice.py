@@ -29,11 +29,11 @@ for n in NP:
         cut[q[0]]=g
     z=[g for g in G[n] if g[0]>X[-1][5]-.12]; X[-1][5]=z[0][0] if z else X[-1][5]; z=[g for g in G[n] if g[1]<X[0][4]+.25]; X[0][4]=z[-1][1] if z else X[0][4]
 if MODE=='plan':
-    EN={x[1]:x[2] for x in (l.rstrip('\n').split(' ',2) for l in open('config/phrases_en.txt') if l.strip())}; t=1.0; S={}; O=[]
+    EN={x[1]:x[2] for x in (l.rstrip('\n').split(' ',2) for l in open('config/phrases_en.txt') if l.strip())}; t=1.0; S={}; O=[]; XG={'s041':4.6,'s044':2.2,'s058':1.4,'s190':.6}      # the viewer taps, rests, tries again
     for x,b in enumerate(B):
         k=b[0]; S[k]=round(t,2); d=b[5]-b[4]; nx=B[x+1] if x+1<len(B) else None
         if not nx: T=round(t+d+4.2,2); break
-        g=(nx[4]-b[5]) if nx[1]==b[1] else .7; g=max(.16,min(g,1.1)); newp=PA[nx[0]]!=PA[k]; g=max(g,.62) if newp else g; en=len(EN[k])/16.; g=max(g,min(en-d+.12,g+.9)); t+=d+g; O.append((k,round(d,2),round(g,2)))
+        g=(nx[4]-b[5]) if nx[1]==b[1] else .7; g=max(.16,min(g,1.1)); newp=PA[nx[0]]!=PA[k]; g=max(g,.62) if newp else g; en=len(EN[k])/16.; g=max(g,min(en-d+.12,g+.9))+XG.get(k,0); t+=d+g; O.append((k,round(d,2),round(g,2)))
     json.dump({'T':T,'S':S,'E':{b[0]:round(S[b[0]]+b[5]-b[4],2) for b in B},'P':PA},open('config/times.json','w')); print('film',T,'pauses',[o for o in O if o[2]>.9 or o[2]<.2]); print(' '.join(f'{k[1:]}:{v}' for k,v in S.items())); sys.exit()
 Z=json.load(open('config/times.json')); S,T=Z['S'],Z['T']
 JO=[k for k,g in cut.items() if g[1]-g[0]<.02]      # spoken in one breath: such a phrase stays with the one before it

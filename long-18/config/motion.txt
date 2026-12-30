@@ -1,0 +1,49 @@
+# name | what moves in the 3 second clip (picture = first frame)
+circle | The teacher speaks calmly and moves one hand a little, the listeners nod slightly, palm shadows sway on the sand.
+faces | The listeners smile and exchange a quick look, the young man leans a little forward, leaves sway.
+askday | The young man speaks and gestures with his open hand, both walk slowly forward, palm leaves sway.
+no | The teacher smiles gently, slowly shakes his head once and lowers his palm a little.
+mas | The teacher walks slowly towards us, his cloak moves, palm leaves sway in the wind.
+dream | The pupils wave their raised hands eagerly, the teacher smiles and points to one of them.
+tired | The teacher draws on the board with chalk, one pupil yawns, another slowly drops his head on the desk.
+homework | The boy writes slowly, his head sinks and rises again, the lamp flickers a little.
+mom | The father shakes his pointing finger, the boy lowers his head.
+restman | The man breathes calmly and blinks, steam rises from the tea, clouds move slowly outside.
+meg | The volunteer presses the keys with his fingers, waves run across the monitor, the scientist watches.
+french | The teacher shows the apple card to the class, the pupils repeat aloud, one points at it.
+quiz | The teacher lays a sheet on a desk, the pupils look at each other in surprise.
+post | The postmen walk along the street, the bicycle wheels turn, mist drifts.
+type | The postmen type on the keyboards with their fingers, envelopes move on the belts.
+rest2 | The researcher asks and writes, postmen answer and raise their hands, steam rises from the cups.
+proud | The man stretches his arms and leans back with a satisfied smile.
+stair | The man lifts his foot, hesitates, puts it back on the same step, clouds drift.
+viewer | The girl raises her finger, tilts her head and says one short word.
+drip | Water drops fall one after another into the hollow, rings run over the water.
+sprout | The water drop slides down the leaf and falls, the sprout sways very slightly.
+load | The man walks calmly along the path, his robe sways, clouds move.
+pour | The water keeps gushing from the bucket over the pot, mud runs down on the floor.
+can | A few drops fall from the watering can on the seedling, its leaves tremble, sunlight flickers.
+flood | Water and sheets of paper keep falling from above on the desk, the water on the floor ripples, the boy covers his head.
+imam | The oil lamps flicker, the robes move very slightly, all men stand still.
+tiredm | The man's eyelids slowly close and open, he sways very slightly, a drop of sweat runs down, he stays upright.
+camels | The man and the camels walk slowly forward, the water skins sway, heat haze trembles.
+leave | The man walks away slowly into the dark street, his shadow moves on the sand.
+gossip | The three men whisper to each other and look sideways at the man in the background.
+tonur | The man speaks sincerely, his hand on his chest, palm leaves sway, the column of light stands completely still.
+turn | The young man slowly looks over the resting people, the lamp flickers, morning light grows.
+rub | The boy rubs his eyes with his fists, the adult hand pushes the book closer.
+meeting | The boss keeps talking and gestures, one employee yawns, another one's head sinks.
+learn | One man speaks, the others repeat after him, small calm movements.
+help | The man hands over the basket, the old man takes it with both hands and smiles.
+gran | The grandmother says a word aloud and laughs, the boy waves the card.
+boy10 | The boy turns the small card in his hand and smiles, sunlight flickers.
+drawer | The hand lays the phone into the drawer and slowly closes the drawer.
+closeb | The boy closes the book with both hands and smiles.
+runb | The boy runs to the desk, sunbeams and dust move.
+send | The camels walk slowly away along the road, people wave after them.
+thu | The men walk to the palm grove, talking and smiling, long shadows move.
+quiet18 | The teacher breathes calmly and smiles, light and leaf shadows move over him.
+jump | The boy jumps up and lands, laughing.
+sip | The boy drinks water, the curtain moves in the wind.
+asleep | The boy sleeps and breathes slowly, the pencil slips out of his fingers.
+bloom | The flower sways slightly in the wind, a sunbeam moves over the petals.
