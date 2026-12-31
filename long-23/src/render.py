@@ -92,7 +92,7 @@ def waves(t,a,b):
     if sh>4: x0=1376-57*0+0; j=1262; f=pw(f,[pl((j,350),(j,1150))],cam,5,.6,REDP); f=pw(f,[pl((j+sh,810),(j+sh,1150))],cam,5,.6,REDP); f=pw(f,arrow((j,1190),(j+sh,1190),24) if sh>70 else [pl((j,1190),(j+sh,1190))],cam,10,1,REDP)
     for i in (1,2,3): v=ss(c+(i-1)*.5-.1,c+(i-1)*.5+.2,t); f=pnum(f,cam,str(i),220 if st==i else 170,1560+(i-1)*180,1240,v,1,REDP if st==i else INK)
     return f
-ND=[(.13,.40),(.17,.30),(.22,.24),(.27,.27),(.29,.36),(.24,.38),(.19,.45)]
+ND=[(.13,.40),(.17,.25),(.23,.20),(.29,.25),(.32,.36),(.25,.34),(.19,.42)]
 def twoheads(sync=True,d0=.3):
     """lights run in the left head, the same lights run a little later in the right one; without understanding they do not"""
     def f(t,a,b):
@@ -101,7 +101,7 @@ def twoheads(sync=True,d0=.3):
             for j in range(int((b-a)/.32)+2):
                 u=t-(a+d0+j*.32+dl); 
                 if not 0<=u<.85: continue
-                i=j*3%len(ND) if side==0 or sync else int(r.integers(len(ND))); x,y=ND[i]; x+=.5*side; q=scr((x*2752,y*1536),cam); al=min(1,u/.08)*(1-u/.85); al*=1 if side==0 or sync else .28; g=spot(g,q[0],q[1],74,.95*al,(90,190,255) if side==0 or sync else (190,150,120)); g=glow(g,[arc(q[0],q[1],12,12,0,360,18)],SC,8,al)
+                i=j*3%len(ND) if side==0 or sync else int(r.integers(len(ND))); x,y=ND[i]; x=.97-x if side else x; q=scr((x*2752,y*1536),cam); al=min(1,u/.08)*(1-u/.85); al*=1 if side==0 or sync else .28; g=spot(g,q[0],q[1],74,.95*al,(90,190,255) if side==0 or sync else (190,150,120)); g=glow(g,[arc(q[0],q[1],12,12,0,360,18)],SC,8,al)
         return g
     return f
 def cent(t,a,b):
