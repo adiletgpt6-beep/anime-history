@@ -17,7 +17,7 @@ def key(k):
 # ---- drawings on the sheet ----
 def box(x0,y0,x1,y1): return pl((x0,y0),(x1,y0),(x1,y1),(x0,y1),(x0,y0))
 def fill(f,x0,y0,x1,y1,cam,al,col=BLUE): return wash(f,box(x0,y0,x1,y1),cam,al,col) if y1-y0>1 and x1-x0>1 and al>0 else f
-def drop(x,y,r): a=np.linspace(math.radians(-52),math.radians(232),46); return np.vstack([pl((x,y-1.75*r)),np.stack([x+r*np.cos(a),y+r*np.sin(a)],1),pl((x,y-1.75*r))]).astype(np.float32)
+def drop(x,y,r): a=np.linspace(math.radians(-35),math.radians(215),52); return np.vstack([pl((x,y-1.75*r)),np.stack([x+r*np.cos(a),y+r*np.sin(a)],1),pl((x,y-1.75*r))]).astype(np.float32)
 def cool(t,a,b):
     """the dog cools down and loses water: the thermometer falls and the water falls with it"""
     s1,s2,s3=s_(21),s_(22),s_(23); cam=desk(1376,760,1900-80*li(a,b,t)); f=sheet(cam); u=ss(s1+.5,s1+2.4,t); w=1-.80*ss(s2+1.0,s2+2.8,t); w*=1-ss(s3+.1,s3+1.1,t)
@@ -46,7 +46,7 @@ def seems(t,a,b):
     cam=desk(1376,760,1960-80*li(a,b,t)); f=sheet(cam); q=ss(a+.1,a+.9,t); f=wash(f,circ(960,760,330),cam,.8*q,(64,70,200)); f=pw(f,partm([circ(960,760,330)],q)[0],cam,12); k=ss(a+1.6,a+2.3,t); r=330-225*k
     if k>0: f=wash(f,circ(1830,760,r),cam,.8,(64,70,200)); f=pw(f,[circ(1830,760,r)],cam,12); f=pw(f,[c[j:j+3] for c in [circ(1830,760,330)] for j in range(0,len(c)-2,6)],cam,7,.55*k)
     d=ss(a+1.1,a+1.6,t); return pw(f,partm([pl((1350,760),(1470,760)),pl((1430,715),(1475,760),(1430,805))],d)[0],cam,13,1,REDP) if d>0 else f
-WX,WT,WB=1376,430,1210
+WX,WT,WB=1376,610,1260
 def well(f,cam,k=1):
     """a well cut open, water at the bottom"""
     r=150; f=wash(f,box(WX-r,WB-130,WX+r,WB),cam,.8*k,BLUE); L=[pl((WX-760,WT),(WX-r-40,WT),(WX-r-40,WT-95),(WX-r,WT-95),(WX-r,WB)),pl((WX+760,WT),(WX+r+40,WT),(WX+r+40,WT-95),(WX+r,WT-95),(WX+r,WB)),pl((WX-r,WB),(WX+r,WB)),np.stack([np.linspace(WX-r,WX+r,30),WB-130+7*np.sin(np.linspace(0,16,30))],1).astype(np.float32)]
@@ -59,22 +59,23 @@ def way(f,cam,x,k0,k1,col):
     if k1>0: y=y1-(y1-y0)*k1; f=pw(f,[pl((x+46,y1),(x+46,y)),pl((x+12,y+42),(x+46,y-4),(x+80,y+42))],cam,17,1,col)
     return f
 def twice(t,a,b):
-    """first time for himself, second time with a boot of water"""
-    s1,s2,s3=s_(66),s_(67),s_(68); cam=desk(1376,790,1960-90*li(a,b,t)); f=well(sheet(cam),cam,ss(a,a+.7,t)); g=ss(s2-.1,s2+.3,t)
-    f=way(f,cam,WX-8,ss(s1+.6,s1+1.7,t),0,(60,110,214)) if t<s2+.0 else f
-    if t>=s2: f=way(f,cam,WX-70,li(s2,s2+.5,t),ss(s2+.4,s2+1.0,t),BLUE); D=drop(WX-460,WT-190,70); k=ss(s2+.7,s2+1.1,t); f=wash(f,D,cam,.85*k,BLUE); f=pw(f,partm([D],k)[0],cam,10)
-    if t>=s3: f=way(f,cam,WX+74,li(s3-.1,s3+.3,t),ss(s3+.4,s3+1.7,t),GRN); k=ss(s3+1.5,s3+2.0,t); BT=bootl(WX+470,WT-190,120); f=wash(f,BT[0],cam,.8*k,(60,96,150)); f=pw(f,partm(BT,k)[0],cam,11)
+    """the first way was for himself (blue); now he goes down again and comes up with a boot of water (green)"""
+    s1,s2,s3=s_(66),s_(67),s_(68); cam=desk(1376,780,1930-80*li(a,b,t)); f=well(sheet(cam),cam,ss(a,a+.5,t)); f=way(f,cam,WX-70,li(s1+.15,s1+.5,t),li(s1+.45,s1+.8,t),BLUE); f=way(f,cam,WX+74,ss(s1+1.0,s1+2.2,t),ss(s3+.3,s3+1.6,t),GRN)
+    k=ss(s2-.05,s2+.45,t); D=drop(WX-460,WT-170,80)
+    if k>0: f=wash(f,D,cam,.85*k,BLUE); f=pw(f,partm([D],k)[0],cam,10)
+    k=ss(s3+.9,s3+1.5,t); BT=bootl(WX+440,WT-170,130)
+    if k>0: f=wash(f,BT[0],cam,.8*k,(60,96,150)); f=pw(f,partm(BT,k)[0],cam,11)
     return f
 def ends(k1,k2,k3):
     """the same well at the end of the film"""
     def f(t,a,b):
-        s1,s2,s3=s_(k1),s_(k2),s_(k3); cam=desk(1376,790,1960-110*li(a,b,t)); f=well(sheet(cam),cam,ss(a,a+.7,t)); f=way(f,cam,WX-70,ss(s1+.5,s1+1.5,t),ss(s2-.1,s2+.8,t),BLUE); D=drop(WX-460,WT-190,70); k=ss(s2+.5,s2+1.0,t); f=wash(f,D,cam,.85*k,BLUE); f=pw(f,partm([D],k)[0],cam,10) if k>0 else f
-        f=way(f,cam,WX+74,ss(s3+.1,s3+.9,t),ss(s3+1.0,s3+1.9,t),GRN); k=ss(s3+1.1,s3+1.8,t); H_=HEART*105+pl((WX+470,WT-190)); f=wash(f,H_,cam,.8*k,(84,92,222)); return pw(f,partm([H_],k)[0],cam,11) if k>0 else f
+        s1,s2,s3=s_(k1),s_(k2),s_(k3); cam=desk(1376,780,1960-110*li(a,b,t)); f=well(sheet(cam),cam,ss(a,a+.7,t)); f=way(f,cam,WX-70,ss(s1+.5,s1+1.5,t),ss(s2-.1,s2+.8,t),BLUE); D=drop(WX-460,WT-170,80); k=ss(s2+.5,s2+1.0,t); f=wash(f,D,cam,.85*k,BLUE); f=pw(f,partm([D],k)[0],cam,10) if k>0 else f
+        f=way(f,cam,WX+74,ss(s3+.1,s3+.9,t),ss(s3+1.0,s3+1.9,t),GRN); k=ss(s3+1.1,s3+1.8,t); H_=HEART*125+pl((WX+460,WT-190)); f=wash(f,H_,cam,.8*k,(84,92,222)); return pw(f,partm([H_],k)[0],cam,11) if k>0 else f
     return f
 def rat(x,y,s,m=1):
     u=np.linspace(0,1,30)[:,None]; bz=lambda a,b,c,d:(1-u)**3*np.array(a)+3*(1-u)**2*u*np.array(b)+3*(1-u)*u*u*np.array(c)+u**3*np.array(d); g=lambda q:np.asarray(q,np.float32)*[s*m,s]+pl((x,y)); body=np.vstack([bz((-.78,.38),(-.95,-.45),(-.1,-.62),(.35,-.28)),bz((.35,-.28),(.62,-.30),(.85,-.05),(1.0,.12)),bz((1.0,.12),(.85,.34),(.5,.40),(-.78,.38))]); return g(body).astype(np.float32),[g(body),g(arc(.42,-.32,.15,.17,0,360,20)),g(bz((-.80,.30),(-1.25,.34),(-1.20,-.18),(-1.55,-.10))),g(arc(.74,-.02,.035,.035,0,360,8))]
 def rats30(t,a,b):
-    cam=desk(1450,760,2060-110*li(a,b,t)); f=sheet(cam); s=s_(78); k=ss(a+.1,a+.9,t)*30; n=li(s+.9,s+3.4,t)*23; M=mat(cam); m=np.zeros((H,W),np.uint8); Q=[(610+(i%6)*205,400+(i//6)*185) for i in range(30)]; Ln=[]
+    cam=desk(1450,760,2060-110*li(a,b,t)); f=sheet(cam); s=s_(78); k=ss(a+.1,a+.9,t)*30; n=li(s+.9,s+3.4,t)*23; M=mat(cam); m=np.zeros((H,W),np.uint8); Q=[(700+(i%6)*196,400+(i//6)*185) for i in range(30)]; Ln=[]
     for i,(x,y) in enumerate(Q):
         if i<k:
             p,l=rat(x,y,78); Ln+=l
@@ -89,7 +90,7 @@ def waves(t,a,b):
     s=s_(136); cam=desk(1376,760,2030-70*li(a,b,t)); f=sheet(cam); X=np.linspace(560,2190,260); w=lambda u:70*np.sin(u/57)+46*np.sin(u/31+1.2)+30*np.sin(u/19+.4); k=ss(a+.05,a+.9,t); n=max(2,int(260*k)); c=s+5.1; st=(0 if t<c else 1 if t<c+.55 else 2 if t<c+1.05 else 3); sh=95*(ss(c-.15,c+.15,t)+ss(c+.45,c+.65,t)+ss(c+.95,c+1.15,t))
     f=pw(f,[np.stack([X[:n],520+w(X[:n])],1).astype(np.float32)],cam,15,1,(40,150,235)); f=pw(f,[np.stack([X[:n],980+w(X[:n]-sh)],1).astype(np.float32)],cam,15,1,BLUE)
     if sh>4: x0=1376-57*0+0; j=1262; f=pw(f,[pl((j,350),(j,1150))],cam,5,.6,REDP); f=pw(f,[pl((j+sh,810),(j+sh,1150))],cam,5,.6,REDP); f=pw(f,arrow((j,1190),(j+sh,1190),24) if sh>70 else [pl((j,1190),(j+sh,1190))],cam,10,1,REDP)
-    for i in (1,2,3): v=ss(c+(i-1)*.5-.1,c+(i-1)*.5+.2,t); f=pnum(f,cam,str(i),220 if st==i else 170,1700+(i-1)*190,1230,v,1,REDP if st==i else INK)
+    for i in (1,2,3): v=ss(c+(i-1)*.5-.1,c+(i-1)*.5+.2,t); f=pnum(f,cam,str(i),220 if st==i else 170,1560+(i-1)*180,1240,v,1,REDP if st==i else INK)
     return f
 ND=[(.13,.40),(.17,.30),(.22,.24),(.27,.27),(.29,.36),(.24,.38),(.19,.45)]
 def twoheads(sync=True,d0=.3):
