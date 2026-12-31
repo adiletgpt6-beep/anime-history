@@ -18,20 +18,6 @@ def key(k):
 def box(x0,y0,x1,y1): return pl((x0,y0),(x1,y0),(x1,y1),(x0,y1),(x0,y0))
 def fill(f,x0,y0,x1,y1,cam,al,col=BLUE): return wash(f,box(x0,y0,x1,y1),cam,al,col) if y1-y0>1 and x1-x0>1 and al>0 else f
 def drop(x,y,r): a=np.linspace(math.radians(-35),math.radians(215),52); return np.vstack([pl((x,y-1.75*r)),np.stack([x+r*np.cos(a),y+r*np.sin(a)],1),pl((x,y-1.75*r))]).astype(np.float32)
-def cool(t,a,b):
-    """the dog cools down and loses water: the thermometer falls and the water falls with it"""
-    s1,s2,s3=s_(21),s_(22),s_(23); cam=desk(1376,760,1900-80*li(a,b,t)); f=sheet(cam); u=ss(s1+.5,s1+2.4,t); w=1-.80*ss(s2+1.0,s2+2.8,t); w*=1-ss(s3+.1,s3+1.1,t)
-    x,y0,y1=960,380,1010; yt=y1-(560-330*u); hot=np.array(REDP)*(1-u)+np.array(BLUE)*u; q=ss(a+.05,a+.6,t); f=fill(f,x-34,yt,x+34,y1+40,cam,.9*q,tuple(hot)); f=wash(f,circ(x,1110,92),cam,.9*q,tuple(hot)); f=pw(f,partm([np.vstack([arc(x,y0,52,52,180,360,20),arc(x,1110,108,108,-60,240,60),pl((x-52,y0))])],q)[0],cam,11); f=pw(f,[pl((x+74,y0+60+i*110),(x+(120 if i%2 else 146),y0+60+i*110)) for i in range(6)],cam,7,q)
-    x,r=1760,250; y=860; D=drop(x,y,r); k=ss(s2-.2,s2+.4,t)
-    if k>0:
-        top=y+r-(2.75*r)*w; M=D[:,1]>=top
-        if w>.02 and M.sum()>2:
-            P_=D[M]; f=wash(f,np.vstack([P_,P_[:1]]),cam,.85*k,BLUE)
-        f=pw(f,partm([D],k)[0],cam,12)
-        if t>s3: f=pw(f,[D],cam,12,.6+.4*math.sin((t-s3)*7),REDP)
-    for i in range(3):
-        d=ss(s1+.2,s1+.6,t)*(1-ss(s2-.4,s2,t)); v=((t-a)*.55+i/3)%1; f=pw(f,[np.stack([1300+i*150+26*np.sin(np.linspace(0,7,30)+t*3+i),np.linspace(1000-v*260,760-v*260,30)],1).astype(np.float32)],cam,9,d*math.sin(math.pi*v),BLUE)
-    return f
 def bars(h1,h2,t1,t2,ico=None):
     """two groups, the second bar is taller; no numbers, the script gives none"""
     def f(t,a,b):
@@ -41,11 +27,25 @@ def bars(h1,h2,t1,t2,ico=None):
             if ico and q>.5: D=ico(x,1130-h-95); k=ss(a+t0+.5,a+t0+.9,t); f=wash(f,D,cam,.8*k,BLUE); f=pw(f,partm([D],k)[0],cam,9)
         return f
     return f
-def seems(t,a,b):
-    """a big trouble, and how small it looks from the warm side"""
-    cam=desk(1376,760,1960-80*li(a,b,t)); f=sheet(cam); q=ss(a+.1,a+.9,t); f=wash(f,circ(960,760,330),cam,.8*q,(64,70,200)); f=pw(f,partm([circ(960,760,330)],q)[0],cam,12); k=ss(a+1.6,a+2.3,t); r=330-225*k
-    if k>0: f=wash(f,circ(1830,760,r),cam,.8,(64,70,200)); f=pw(f,[circ(1830,760,r)],cam,12); f=pw(f,[c[j:j+3] for c in [circ(1830,760,330)] for j in range(0,len(c)-2,6)],cam,7,.55*k)
-    d=ss(a+1.1,a+1.6,t); return pw(f,partm([pl((1350,760),(1470,760)),pl((1430,715),(1475,760),(1430,805))],d)[0],cam,13,1,REDP) if d>0 else f
+def mine(t,a,b):
+    """my trouble measures yours: while mine is big, yours looks big; mine is gone, and yours seems small"""
+    s2=s_(53); cam=desk(1376,760,1980-80*li(a,b,t)); f=sheet(cam); q=ss(a+.1,a+.8,t); k=ss(a+.9,a+1.7,t); u=ss(s2+.2,s2+1.1,t); v=ss(s2+1.5,s2+2.5,t); R_=300; c1_,c2_=(40,130,225),(64,70,200)
+    r1=R_*(1-.93*u); r2=R_*(1-.72*v); f=wash(f,circ(900,760,r1),cam,.8*q,c1_); f=pw(f,partm([circ(900,760,r1)],q)[0],cam,12)
+    if u>0: f=pw(f,[c[j:j+3] for c in [circ(900,760,R_)] for j in range(0,len(c)-2,6)],cam,6,.4*u)
+    if k>0:
+        f=wash(f,circ(1850,760,r2),cam,.8*k,c2_); f=pw(f,partm([circ(1850,760,r2)],k)[0],cam,12)
+        if v>0: f=pw(f,[c[j:j+3] for c in [circ(1850,760,R_)] for j in range(0,len(c)-2,6)],cam,7,.6*v)
+        f=pw(f,partm([pl((1280,760),(1470,760)),pl((1425,712),(1475,760),(1425,808))],k)[0],cam,13,1,REDP)
+    return f
+def trap(snap=None,d0=0.):
+    """a box on a stick with something nice under it; snap = second when it falls"""
+    def f(t,a,b):
+        cam=desk(1376,780,1900-90*li(a,b,t)); q=ss(a+d0,a+d0+.9,t); f=pw(sheet(cam),[pl((560,1130),(2200,1130))],cam,10); g=0. if snap is None else li(a+snap,a+snap+.16,t)**2; bounce=0 if snap is None or t<a+snap+.16 else 26*abs(math.sin((t-a-snap-.16)*16))*math.exp(-(t-a-snap-.16)*7)
+        D=drop(1350,1050,74); f=wash(f,D,cam,.85*q,BLUE); f=pw(f,partm([D],q)[0],cam,10)
+        an=math.radians(-27*(1-g)); L0,H0=1040,470; P0=np.float32((860,1126-bounce)); rot=lambda p:P0+np.float32(((p[0]*math.cos(an)-p[1]*math.sin(an)),(p[0]*math.sin(an)+p[1]*math.cos(an)))); bx=np.stack([rot(p) for p in ((0,0),(0,-H0),(L0,-H0),(L0,0),(0,0))]).astype(np.float32); f=wash(f,bx,cam,.42*q,(60,96,150)); f=pw(f,partm([bx],q)[0],cam,13); f=pw(f,[np.stack([rot((L0*u,0)),rot((L0*u,-H0))]).astype(np.float32) for u in (.25,.5,.75)],cam,6,.5*q)
+        e=rot((L0-60,0)); st=pl((e[0],e[1]),(e[0]-10,1128)) if g<=0 else pl((2030,1118),(2170,1040))
+        return pw(f,[st],cam,18,q,(50,90,150))
+    return f
 WX,WT,WB=1376,610,1260
 def well(f,cam,k=1):
     """a well cut open, water at the bottom"""
@@ -58,14 +58,6 @@ def way(f,cam,x,k0,k1,col):
     if k0>0: y=y0+(y1-y0)*k0; f=pw(f,[pl((x-36,y0),(x-36,y)),pl((x-70,y-42),(x-36,y+4),(x-2,y-42))],cam,17,1,col)
     if k1>0: y=y1-(y1-y0)*k1; f=pw(f,[pl((x+46,y1),(x+46,y)),pl((x+12,y+42),(x+46,y-4),(x+80,y+42))],cam,17,1,col)
     return f
-def twice(t,a,b):
-    """the first way was for himself (blue); now he goes down again and comes up with a boot of water (green)"""
-    s1,s2,s3=s_(66),s_(67),s_(68); cam=desk(1376,780,1930-80*li(a,b,t)); f=well(sheet(cam),cam,ss(a,a+.5,t)); f=way(f,cam,WX-70,li(s1+.15,s1+.5,t),li(s1+.45,s1+.8,t),BLUE); f=way(f,cam,WX+74,ss(s1+1.0,s1+2.2,t),ss(s3+.3,s3+1.6,t),GRN)
-    k=ss(s2-.05,s2+.45,t); D=drop(WX-460,WT-170,80)
-    if k>0: f=wash(f,D,cam,.85*k,BLUE); f=pw(f,partm([D],k)[0],cam,10)
-    k=ss(s3+.9,s3+1.5,t); BT=bootl(WX+440,WT-170,130)
-    if k>0: f=wash(f,BT[0],cam,.8*k,(60,96,150)); f=pw(f,partm(BT,k)[0],cam,11)
-    return f
 def ends(k1,k2,k3):
     """the same well at the end of the film"""
     def f(t,a,b):
@@ -75,7 +67,7 @@ def ends(k1,k2,k3):
 def rat(x,y,s,m=1):
     u=np.linspace(0,1,30)[:,None]; bz=lambda a,b,c,d:(1-u)**3*np.array(a)+3*(1-u)**2*u*np.array(b)+3*(1-u)*u*u*np.array(c)+u**3*np.array(d); g=lambda q:np.asarray(q,np.float32)*[s*m,s]+pl((x,y)); body=np.vstack([bz((-.78,.38),(-.95,-.45),(-.1,-.62),(.35,-.28)),bz((.35,-.28),(.62,-.30),(.85,-.05),(1.0,.12)),bz((1.0,.12),(.85,.34),(.5,.40),(-.78,.38))]); return g(body).astype(np.float32),[g(body),g(arc(.42,-.32,.15,.17,0,360,20)),g(bz((-.80,.30),(-1.25,.34),(-1.20,-.18),(-1.55,-.10))),g(arc(.74,-.02,.035,.035,0,360,8))]
 def rats30(t,a,b):
-    cam=desk(1450,760,2060-110*li(a,b,t)); f=sheet(cam); s=s_(78); k=ss(a+.1,a+.9,t)*30; n=li(s+.9,s+3.4,t)*23; M=mat(cam); m=np.zeros((H,W),np.uint8); Q=[(700+(i%6)*196,400+(i//6)*185) for i in range(30)]; Ln=[]
+    cam=desk(1450,760,2060-110*li(a,b,t)); f=sheet(cam); s=s_(81); k=ss(a+.1,a+.9,t)*30; n=li(s+.9,s+3.4,t)*23; M=mat(cam); m=np.zeros((H,W),np.uint8); Q=[(700+(i%6)*196,400+(i//6)*185) for i in range(30)]; Ln=[]
     for i,(x,y) in enumerate(Q):
         if i<k:
             p,l=rat(x,y,78); Ln+=l
@@ -86,11 +78,24 @@ def twoweeks(t,a,b):
     for i in range(14): c,r=i%7,i//7; x,y=1376+(c-3)*200,620+r*250; q=ss(a+.15+i*.13,a+.40+i*.13,t); f=fill(f,x-82,y-100,x+82,y+100,cam,.8*q,GRN); sg.append(box(x-82,y-100,x+82,y+100))
     f=pw(f,sg,cam,9); return pnum(f,cam,'14',230,1376,1150,ss(a+1.7,a+2.1,t))
 def waves(t,a,b):
-    """the brain of the storyteller and the brain of the listener: the same line, one, two, three seconds later"""
-    s=s_(136); cam=desk(1376,825,2030-70*li(a,b,t)); f=sheet(cam); X=np.linspace(560,2190,260); w=lambda u:70*np.sin(u/57)+46*np.sin(u/31+1.2)+30*np.sin(u/19+.4); k=ss(a+.05,a+.9,t); n=max(2,int(260*k)); c=s+5.1; st=(0 if t<c else 1 if t<c+.55 else 2 if t<c+1.05 else 3); sh=95*(ss(c-.15,c+.15,t)+ss(c+.45,c+.65,t)+ss(c+.95,c+1.15,t))
-    f=pw(f,[np.stack([X[:n],520+w(X[:n])],1).astype(np.float32)],cam,15,1,(40,150,235)); f=pw(f,[np.stack([X[:n],980+w(X[:n]-sh)],1).astype(np.float32)],cam,15,1,BLUE)
-    if sh>4: x0=1376-57*0+0; j=1262; f=pw(f,[pl((j,350),(j,1150))],cam,5,.6,REDP); f=pw(f,[pl((j+sh,810),(j+sh,1150))],cam,5,.6,REDP); f=pw(f,arrow((j,1190),(j+sh,1190),24) if sh>70 else [pl((j,1190),(j+sh,1190))],cam,10,1,REDP)
-    for i in (1,2,3): v=ss(c+(i-1)*.5-.1,c+(i-1)*.5+.2,t); f=pnum(f,cam,str(i),220 if st==i else 170,1560+(i-1)*180,1240,v,1,REDP if st==i else INK)
+    """the brain of the storyteller and the brain of the listener: the same line, a couple of seconds later"""
+    cam=desk(1376,825,2030-70*li(a,b,t)); f=sheet(cam); X=np.linspace(560,2190,260); w=lambda u:70*np.sin(u/57)+46*np.sin(u/31+1.2)+30*np.sin(u/19+.4); k=ss(a-.1,a+.5,t); n=max(2,int(260*k)); c=s_(159)+.45; st=(0 if t<c else 1 if t<c+.55 else 2); sh=120*(ss(c-.15,c+.15,t)+ss(c+.45,c+.65,t))
+    f=pw(f,[np.stack([X[:n],520+w(X[:n])],1).astype(np.float32)],cam,15,1,(40,150,235)); f=pw(f,[np.stack([X[:n],980+w(X[:n]-sh)],1).astype(np.float32)],cam,15,1,BLUE); j=1262
+    if sh>4: f=pw(f,[pl((j,350),(j,1150))],cam,5,.6,REDP); f=pw(f,[pl((j+sh,810),(j+sh,1150))],cam,5,.6,REDP); f=pw(f,arrow((j,1190),(j+sh,1190),24) if sh>70 else [pl((j,1190),(j+sh,1190))],cam,10,1,REDP)
+    for i in (1,2): v=ss(c+(i-1)*.5-.1,c+(i-1)*.5+.2,t); f=pnum(f,cam,str(i),220 if st==i else 170,1640+(i-1)*190,1240,v,1,REDP if st==i else INK)
+    return f
+def choc(mode):
+    """five pieces of chocolate: 0 they appear, 1 alone she eats almost all, 2 with a locked neighbour only three and a half, the rest is for him"""
+    BR=(38,62,104)
+    def f(t,a,b):
+        cam=desk(1376,760,1950-90*li(a,b,t)); f=sheet(cam); n=(0,4.8,3.5)[mode]; e=0 if mode==0 else li(a+.9,a+3.0,t)*n; sh=0 if mode<2 else ss(a+3.3,a+4.1,t)
+        for i in range(5):
+            x=1376+(i-2)*300; q=ss(a+.05+i*.14,a+.3+i*.14,t) if mode==0 else 1; bx=box(x-115,620,x+115,850); g=min(1,max(0,e-i)); f=pw(f,[bx[j:j+2] for j in range(4)],cam,8,.55*q)
+            if g<1: x1=x-115+230*g; y=-0*sh; f=fill(f,x1,620,x+115,850,cam,.95*q,BR if sh==0 or i<3 else tuple(np.array(BR)*(1-sh)+np.array(GRN)*sh)); f=pw(f,[box(x1,620,x+115,850)],cam,10,q); f=pw(f,[pl((max(x1,x),640),(max(x1,x),830))],cam,6,.5*q)
+        if mode==0: return pnum(f,cam,'5',270,1376,1080,ss(a+.6,a+1.0,t))
+        p,l=rat(1376-2*300-60+min(e,n)*300,1060,120); f=wash(f,p,cam,.25,INK); f=pw(f,l,cam,9)
+        if sh>0: p,l=rat(1376+2*300+40,1060,120,-1); f=wash(f,p,cam,.75*sh,GRN); f=pw(f,partm(l,sh)[0],cam,9)
+        return f
     return f
 ND=[(.13,.40),(.17,.25),(.23,.20),(.29,.25),(.32,.36),(.25,.34),(.19,.42)]
 def twoheads(sync=True,d0=.3):
@@ -106,7 +111,7 @@ def twoheads(sync=True,d0=.3):
     return f
 def cent(t,a,b):
     """fourteen centuries, stone by stone"""
-    cam=desk(1376,760,2050-90*li(a,b,t)); f=sheet(cam); s=s_(189); sg=[]
+    cam=desk(1376,760,2050-90*li(a,b,t)); f=sheet(cam); s=s_(10); sg=[]
     for i in range(14): x=1376+(i-6.5)*112; q=ss(s+.2+i*.12,s+.5+i*.12,t); c=circ(x,800+18*math.sin(i*1.7),44); f=wash(f,c,cam,.85*q,(70,130,190)); sg+=partm([c],q)[0] if q>0 else []
     return pnum(pw(f,sg,cam,9),cam,'14',300,1376,500,ss(s+1.5,s+1.9,t))
 C_=(.5,.5,.96); SH=[]; LO=.3
