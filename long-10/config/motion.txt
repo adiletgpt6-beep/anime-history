@@ -1,0 +1,53 @@
+hint1 | Leaves fly in the wind, the glowing outline shimmers softly.
+shh | The boy smiles and holds his finger at his lips, he raises his eyebrows.
+lamps | The flames of the lamps tremble in the light wind, stars twinkle.
+lampsmall | The little flame grows and burns bright, sparks fly up.
+lampdim | The tiny flame trembles, a thin thread of smoke rises.
+lampview | The flames burn calmly and tremble a little.
+nurring | The flames of the lamps tremble softly, the column of light stays completely still.
+acacia | Heat trembles, the branches move a little in the wind.
+tamarisk | The feathery branches wave in the wind, sand drifts.
+palm | The long leaves wave in the wind, rays of light move.
+knows | The boy breathes in, his eyes shine, he opens his mouth.
+heartb | The boy breathes fast, his hand on his chest moves with the breath.
+doubt | The dark shadow on the wall leans closer to the boy, the boy looks aside.
+stares | The pupils look at us and blink, nobody speaks.
+crown | The leaves of the palm wave in the wind, the sun glitters between them.
+dryleaf | The dry leaves sway in the wind but stay on the trunk.
+cutleaf | The gardener moves the knife, the dry leaf comes off and falls down.
+oops | The boy laughs and scratches his head.
+pairs | The psychologist lays a blank card on the table, the student looks at it.
+loosen | The hand rake moves through the soil, the crust breaks into crumbs.
+seed | The seed falls into the soft soil.
+firstgr | The girl nods and smiles proudly.
+roomrow | The young men look forward, one after another moves his head a little.
+turnyou | The young men look at us and blink, one raises his eyebrows, waiting.
+plot | The young men exchange looks, one winks.
+unsure | His eyes move to his neighbours and back, he swallows.
+ally | The dark-haired young man raises his hand higher, the fair-haired one turns to him and smiles.
+speaks | The young man speaks calmly, the others turn to him.
+handhalf | The hand rises a little, trembles, and slowly goes down on the desk.
+classsil | Dust floats in the ray of light, one pupil lowers his eyes.
+twoway | The flames of the two lanterns tremble, sand drifts lightly over the path.
+twonear | The two flames lean towards each other and glow warmer.
+palmfog | Fog drifts slowly between the palms.
+nod | The boss nods, the employees nod after him, the young man in the green shirt nods too.
+kidtalk | The adults talk and gesture, the little boy looks from one to another and lowers his finger.
+wayhome | The boy strikes his forehead with his palm and shakes his head.
+nurone | The flame of the lamp trembles softly, the column of light stays completely still.
+oneflame | The flame rises tall and bright, sparks fly up.
+praise | The teacher nods and smiles, the classmates clap.
+gift | The father gives the present, the boy takes it and jumps with joy.
+boylamp | The boy turns a page, the flame of the lamp trembles.
+rowe | The reels of the tape recorder turn, she writes.
+tasks | The teacher looks at her watch and drops her hand.
+quickh | The three pupils wave their raised hands.
+quietg | The girl opens her lips, then closes them again and looks down.
+waits | The teacher smiles and nods slightly, pupils think.
+gspeaks | The girl speaks, the classmates listen, she smiles.
+asker | The mother waits and nods, the girl thinks and begins to smile.
+second | The man stands up and nods to the woman, the others turn their heads.
+dinner | The girl waves her hands and talks, the father laughs, steam rises.
+dinnerq | The boy blinks, then smiles shyly and opens his mouth.
+chain | The flames tremble one after another into the distance.
+palmnight | The flames tremble, the leaves of the palm wave, stars twinkle.
