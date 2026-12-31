@@ -87,7 +87,7 @@ def twoweeks(t,a,b):
     f=pw(f,sg,cam,9); return pnum(f,cam,'14',230,1376,1150,ss(a+1.7,a+2.1,t))
 def waves(t,a,b):
     """the brain of the storyteller and the brain of the listener: the same line, one, two, three seconds later"""
-    s=s_(136); cam=desk(1376,760,2030-70*li(a,b,t)); f=sheet(cam); X=np.linspace(560,2190,260); w=lambda u:70*np.sin(u/57)+46*np.sin(u/31+1.2)+30*np.sin(u/19+.4); k=ss(a+.05,a+.9,t); n=max(2,int(260*k)); c=s+5.1; st=(0 if t<c else 1 if t<c+.55 else 2 if t<c+1.05 else 3); sh=95*(ss(c-.15,c+.15,t)+ss(c+.45,c+.65,t)+ss(c+.95,c+1.15,t))
+    s=s_(136); cam=desk(1376,825,2030-70*li(a,b,t)); f=sheet(cam); X=np.linspace(560,2190,260); w=lambda u:70*np.sin(u/57)+46*np.sin(u/31+1.2)+30*np.sin(u/19+.4); k=ss(a+.05,a+.9,t); n=max(2,int(260*k)); c=s+5.1; st=(0 if t<c else 1 if t<c+.55 else 2 if t<c+1.05 else 3); sh=95*(ss(c-.15,c+.15,t)+ss(c+.45,c+.65,t)+ss(c+.95,c+1.15,t))
     f=pw(f,[np.stack([X[:n],520+w(X[:n])],1).astype(np.float32)],cam,15,1,(40,150,235)); f=pw(f,[np.stack([X[:n],980+w(X[:n]-sh)],1).astype(np.float32)],cam,15,1,BLUE)
     if sh>4: x0=1376-57*0+0; j=1262; f=pw(f,[pl((j,350),(j,1150))],cam,5,.6,REDP); f=pw(f,[pl((j+sh,810),(j+sh,1150))],cam,5,.6,REDP); f=pw(f,arrow((j,1190),(j+sh,1190),24) if sh>70 else [pl((j,1190),(j+sh,1190))],cam,10,1,REDP)
     for i in (1,2,3): v=ss(c+(i-1)*.5-.1,c+(i-1)*.5+.2,t); f=pnum(f,cam,str(i),220 if st==i else 170,1560+(i-1)*180,1240,v,1,REDP if st==i else INK)
