@@ -84,6 +84,9 @@ def lines(f,cam,k0=1,k3=1,good=0,al=1):
 def asch(t,a,b):
     """76-81: one line on the left, three on the right, two seconds to look, the second one is right"""
     cam=desk(1300,730,1900-70*li(a,b,t)); return lines(sheet(cam),cam,ss(s_(77)+.1,s_(77)+.8,t),ss(s_(78)+.1,s_(78)+1.0,t),ss(s_(81)+.0,s_(81)+.5,t))
+def onlylines(t,a,b):
+    """because of these simple lines"""
+    cam=desk(1230,700,1750-260*li(a,b,t)); return lines(sheet(cam),cam)
 def votes(k=(85,86,87),me=0):
     """the others name the third line one after another; me = our own turn, all the arrows already point there"""
     def f(t,a,b):
