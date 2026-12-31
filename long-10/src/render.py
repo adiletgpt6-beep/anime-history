@@ -21,14 +21,12 @@ def drop(x,y,r): a=np.linspace(math.radians(-35),math.radians(215),52); return n
 FIRE=(40,140,240); ORA=(60,130,226); GREY=(150,150,150)
 def dash(L,n=3): return [np.asarray(c[j:j+n],np.float32) for c in L for j in range(0,len(c)-n+1,2*n-1)]
 def tree(x,y,s):
-    """a tree in general: a round crown of arcs and a trunk; it must not show which tree it is"""
-    A=[]
-    for i in range(9): a=math.radians(100+40*i); A.append(arc(x+math.cos(a)*.62*s,y-.35*s+math.sin(a)*.52*s,.34*s,.32*s,100+40*i-78,100+40*i+78,14))
-    return [np.vstack(A[0:9]+[A[0][:1]]).astype(np.float32),pl((x-.11*s,y+.44*s),(x-.15*s,y+1.25*s)),pl((x+.11*s,y+.44*s),(x+.15*s,y+1.25*s))]
+    """a tree in general: a round wavy crown and a trunk; it must not show which tree it is"""
+    a=np.linspace(0,2*np.pi,150); r=s*(.90+.13*np.abs(np.sin(a*4.5+.5))); return [np.stack([x+r*np.cos(a+1.57),y+.86*r*np.sin(a+1.57)],1).astype(np.float32)]+[np.stack([np.linspace(x+q*.13*s,x+q*.19*s,26),np.linspace(y+.80*s,y+1.75*s,26)],1).astype(np.float32) for q in (-1,1)]
 def riddle(count=False):
     """an empty dashed tree and a question; count = five seconds to think"""
     def f(t,a,b):
-        cam=desk(1376,780,(1900 if count else 2050)-90*li(a,b,t)); f=sheet(cam); X=1000 if count else 1376; q=1 if count else ss(a+.1,a+1.3,t); L=dash(tree(X,700,430)); n=int(len(L)*q); f=pw(f,L[:n],cam,12); f=pnum(f,cam,'?',330,X,560,1 if count else ss(a+1.0,a+1.5,t),1,REDP)
+        cam=desk(1376,780,(1900 if count else 2050)-90*li(a,b,t)); f=sheet(cam); X=1000 if count else 1376; q=1 if count else ss(a+.1,a+1.3,t); L=dash(tree(X,640,330),4); n=int(len(L)*q); f=pw(f,L[:n],cam,12); f=pnum(f,cam,'?',330,X,640,1 if count else ss(a+1.0,a+1.5,t),1,REDP)
         if not count: return f
         s=E_[key(8)]+.15; d=t-s; k=min(5,max(0,d)); c=circ(1800,740,270); f=pw(f,[c],cam,9,.45)
         if k<5: f=pw(f,[arc(1800,740,270,270,-90+72*k,270,90)],cam,20,1,REDP)
@@ -76,24 +74,24 @@ def daynight(t,a,b):
         else: f=wash(f,circ(x,740,96),cam,.9*q,(50,190,240)); f=pw(f,partm(sun(x,740,160),q)[0],cam,10)
         if i: f=pw(f,arrow((x-410,740),(x-190,740),30)[:2] and [pl((x-400,740),(x-200,740)),pl((x-245,700),(x-196,740),(x-245,780))],cam,10,q)
     return f
-LX,L3,LB=760,(1460,1760,2060),1060; LL=430; LH=(300,430,590)
+LX,L3,LB=660,(1180,1440,1700),900; LL=390; LH=(270,390,530)
 def lines(f,cam,k0=1,k3=1,good=0,al=1):
     f=pw(f,partm([pl((LX,LB),(LX,LB-LL))],k0)[0],cam,20,al)
     if k3>0:
-        for i,(x,h) in enumerate(zip(L3,LH)): q=li(i*.25,i*.25+.5,k3); f=pw(f,partm([pl((x,LB),(x,LB-h))],q)[0],cam,20,al); f=pnum(f,cam,str(i+1),170,x,LB+130,q,al)
-        if good>0: f=pw(f,partm([box(L3[1]-105,LB-LL-70,L3[1]+105,LB+225)],good)[0],cam,14,1,GRN)
+        for i,(x,h) in enumerate(zip(L3,LH)): q=li(i*.25,i*.25+.5,k3); f=pw(f,partm([pl((x,LB),(x,LB-h))],q)[0],cam,20,al); f=pnum(f,cam,str(i+1),160,x,LB+115,q,al)
+        if good>0: f=pw(f,partm([box(L3[1]-105,LB-LL-70,L3[1]+105,LB+200)],good)[0],cam,14,1,GRN)
     return f
 def asch(t,a,b):
     """76-81: one line on the left, three on the right, two seconds to look, the second one is right"""
-    cam=desk(1420,790,2060-70*li(a,b,t)); return lines(sheet(cam),cam,ss(s_(77)+.1,s_(77)+.8,t),ss(s_(78)+.1,s_(78)+1.0,t),ss(s_(81)+.0,s_(81)+.5,t))
+    cam=desk(1300,730,1900-70*li(a,b,t)); return lines(sheet(cam),cam,ss(s_(77)+.1,s_(77)+.8,t),ss(s_(78)+.1,s_(78)+1.0,t),ss(s_(81)+.0,s_(81)+.5,t))
 def votes(k=(85,86,87),me=0):
     """the others name the third line one after another; me = our own turn, all the arrows already point there"""
     def f(t,a,b):
-        cam=desk(1420,860,2250-60*li(a,b,t)); f=lines(sheet(cam),cam); f=pw(f,[box(L3[2]-105,LB-LH[2]-60,L3[2]+105,LB+225)],cam,13,.9 if me else ss(s_(k[0])+.5,s_(k[0])+.9,t),REDP)
+        cam=desk(1290,800,2060-60*li(a,b,t)); f=lines(sheet(cam),cam); f=pw(f,[box(L3[2]-105,LB-LH[2]-60,L3[2]+105,LB+200)],cam,13,.9 if me else ss(s_(k[0])+.5,s_(k[0])+.9,t),REDP)
         for i in range(3):
-            x=560+i*230; q=1 if me else ss(s_(k[i]),s_(k[i])+.4,t); p=person(x,1420,170); f=wash(f,p[0],cam,.8*q,GREY); f=pw(f,partm(p,q)[0],cam,9) if q>0 else f; u=1 if me else ss(s_(k[i])+.4,s_(k[i])+.9,t); e=(L3[2]-150,LB+95+i*42); h=(x+70,1300)
+            x=560+i*200; q=1 if me else ss(s_(k[i]),s_(k[i])+.4,t); p=person(x,1210,150); f=wash(f,p[0],cam,.8*q,GREY); f=pw(f,partm(p,q)[0],cam,9) if q>0 else f; u=1 if me else ss(s_(k[i])+.4,s_(k[i])+.9,t); e=(L3[2]-135,LB+165+i*34); h=(x+62,1150)
             if u>0: v=np.array(e)-np.array(h); v=v/np.hypot(*v); n=np.array((-v[1],v[0])); f=pw(f,partm([pl(h,e),pl(tuple(np.array(e)-v*46+n*30),e,tuple(np.array(e)-v*46-n*30))],u)[0],cam,12,1,REDP)
-        if me: q=ss(a+.1,a+.5,t); p=person(1330,1420,200); f=wash(f,p[0],cam,.9*q,(60,190,240)); f=pw(f,partm(p,q)[0],cam,12); f=pnum(f,cam,'?',210,1560,1420,q*(.0+ss(a+.3,a+.7,t)),1,REDP)
+        if me: q=ss(a+.1,a+.5,t); p=person(1230,1250,130); f=wash(f,p[0],cam,.9*q,(60,190,240)); f=pw(f,partm(p,q)[0],cam,12); f=pnum(f,cam,'?',170,1385,1255,q*(.0+ss(a+.3,a+.7,t)),1,REDP)
         return f
     return f
 def hundred1(t,a,b):
@@ -155,16 +153,16 @@ def roles(t,a,b):
 def twice(t,a,b):
     """the knowledge was there the first time too, but the light came with the second question"""
     cam=desk(1376,760,2000-90*li(a,b,t)); f=sheet(cam); s1,s2=s_(140),s_(141)
-    for i,(x,s) in enumerate(((960,s1),(1790,s2))):
+    for i,(x,s) in enumerate(((930,s1),(1700,s2))):
         q=ss(s+(.1 if i==0 else .0),s+.5,t); f=pnum(f,cam,'?',230,x,430,q,1,REDP); f=pw(f,[pl((x,570),(x,680)),pl((x-34,645),(x,684),(x+34,645))],cam,10,q,REDP); L=[np.stack([x+170*np.cos(np.linspace(0,math.pi,30)),1060+90*np.sin(np.linspace(0,math.pi,30))],1).astype(np.float32),pl((x-170,1060),(x+170,1060))]; f=wash(f,np.vstack(L),cam,.7*q,(70,110,170)); f=pw(f,partm(L,q)[0],cam,11); r=(26 if i==0 else 105)*ss(s+.5,s+1.0,t); D=drop(x,1040-r,max(1,r)); f=wash(f,D,cam,1.1,FIRE) if r>2 else f; f=pw(f,[D],cam,9) if r>2 else f
-        if i==1 and r>60: f=pw(f,[pl((x+math.cos(g)*200,890+math.sin(g)*200),(x+math.cos(g)*265,890+math.sin(g)*265)) for g in np.radians([-150,-120,-90,-60,-30])],cam,9,ss(s+.9,s+1.3,t),ORA)
+        if i==1 and r>60: f=pw(f,[pl((x+math.cos(g)*200,890+math.sin(g)*200),(x+math.cos(g)*265,890+math.sin(g)*265)) for g in np.radians([-150,-122,-58,-30])],cam,9,ss(s+.9,s+1.3,t),ORA)
     return f
 def ten(t,a,b):
     """ten people, the last one is the youngest"""
     cam=desk(1376,760,2150-90*li(a,b,t)); f=sheet(cam); s=s_(25)
     for i in range(10):
-        r=88 if i<9 else 48; x=1376+(i-4.5)*158; q=ss(s+.1+i*.09,s+.35+i*.09,t); D=drop(x,880-r,r); u=ss(s+1.9,s+2.3,t) if i==9 else 0; f=wash(f,D,cam,.9*q,FIRE if i<9 else (70,170,250)); f=pw(f,partm([D],q)[0],cam,9)
-        if i==9: f=pw(f,partm([circ(x,810,118)],u)[0],cam,11,1,REDP) if u>0 else f
+        r=64 if i<9 else 36; x=1290+(i-4.5)*138; q=ss(s+.1+i*.09,s+.35+i*.09,t); D=drop(x,880-r,r); u=ss(s+1.9,s+2.3,t) if i==9 else 0; f=wash(f,D,cam,.9*q,FIRE if i<9 else (70,170,250)); f=pw(f,partm([D],q)[0],cam,9)
+        if i==9: f=pw(f,partm([circ(x,832,86)],u)[0],cam,11,1,REDP) if u>0 else f
     return pnum(f,cam,'10',260,1376,1130,ss(s+.9,s+1.3,t))
 def cent(t,a,b):
     """fourteen centuries, stone by stone"""
