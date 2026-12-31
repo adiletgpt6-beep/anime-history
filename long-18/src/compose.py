@@ -15,6 +15,12 @@ def edge(n,t,side):          # how much of the silence at time t can be kept
     e,th=A[n][2],A[n][3]; j=int(t*100); m=0; s=1 if side>0 else -1
     while m<45 and 0<=j+s*(m+3)<len(e) and e[j+s*(m+3)]<th: m+=1
     return min(m+3,45)/100
+def endt(n,b):               # true end of word b-1: a soft last sound (-сь, -ce) may stand behind a tiny pause
+    w,e,th=A[n][1],A[n][2],A[n][3]; t=w[b-1][2]; lim=min((w[b][1]-.06) if b<len(w) else len(e)/100,t+.6); j=last=int(t*100)
+    while j<int(lim*100) and j-last<=30:
+        if e[j]>=th: last=j
+        j+=1
+    return max(t,(last+1)/100) if last>int(t*100) else t
 g=1; P={}
 for p,k,t in N: g=PT.get(int(p),g); P.setdefault(g,[]).append((k,)+W[('old' if src[k]=='old' else 'new',k)])
 for g,L in P.items():
@@ -24,6 +30,6 @@ for g,L in P.items():
         else: R.append([n,a,b])
     o=[]; J=[]; pos=0; ref=A[str(g)][4]
     for x,(n,a,b) in enumerate(R):
-        s,w=A[n][0],A[n][1]; t0,t1=w[a][1],w[b-1][2]; l=edge(n,t0,-1) if x else min(t0,.5); r=edge(n,t1,1); l,r=max(.03,min(l,.30)),max(.05,min(r,.30)); y=s[max(0,int((t0-l)*SR)):int((t1+r)*SR)]*(1 if n==str(g) else ref/A[n][4]); f=int(.025*SR); y=y.copy(); y[:f]*=np.linspace(0,1,f); y[-f:]*=np.linspace(1,0,f)
+        s,w=A[n][0],A[n][1]; t0,t1=w[a][1],endt(n,b); l=edge(n,t0,-1) if x else min(t0,.5); r=edge(n,t1,1); l,r=max(.03,min(l,.30)),max(.05,min(r,.30)); y=s[max(0,int((t0-l)*SR)):int((t1+r)*SR)]*(1 if n==str(g) else ref/A[n][4]); f=int(.025*SR); y=y.copy(); y[:f]*=np.linspace(0,1,f); y[-f:]*=np.linspace(1,0,f)
         pad=max(0,.5-l-(0 if not x else rr)) if x else 0; o+=[np.zeros(int(pad*SR),np.float32),y]; pos+=pad; J+=[[q[0],round(q[1]-t0+l+pos,3),round(q[2]-t0+l+pos,3)] for q in w[a:b]]; pos+=len(y)/SR; rr=r
     y=np.concatenate(o+[np.zeros(SR//3,np.float32)]); sp.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-c:a','libmp3lame','-b:a','192k',f'{OUT}/{g}.mp3'],input=y.astype(np.float32).tobytes(),check=True); json.dump(J,open(f'{OUT}/{g}.json','w'),ensure_ascii=False); print(g,round(len(y)/SR,1),R)

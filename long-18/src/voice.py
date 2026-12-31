@@ -27,7 +27,7 @@ for n in NP:
         if z: g=max(z,key=lambda g:min(g[1]-g[0],.4)-abs((g[0]+g[1])/2-m)*.6); p[5],q[4]=g
         else: e=A[n][int((m-.12)*SR):int((m+.12)*SR)]; h=np.convolve(e**2,np.ones(480)/480,'same'); x=m-.12+int(h.argmin())/SR; p[5]=q[4]=x; g=(x,x)
         cut[q[0]]=g
-    z=[g for g in G[n] if g[0]>X[-1][5]-.12]; X[-1][5]=z[0][0] if z else X[-1][5]; z=[g for g in G[n] if g[1]<X[0][4]+.25]; X[0][4]=z[-1][1] if z else X[0][4]
+    z=[g for g in G[n] if g[0]>X[-1][5]-.12]; X[-1][5]=z[-1][0] if z else X[-1][5]; z=[g for g in G[n] if g[1]<X[0][4]+.25]; X[0][4]=z[-1][1] if z else X[0][4]
 if MODE=='plan':
     EN={x[1]:x[2] for x in (l.rstrip('\n').split(' ',2) for l in open('config/phrases_en.txt') if l.strip())}; t=1.0; S={}; O=[]; XG={'s041b':5.1,'s044':5.0,'s058':1.4}      # five seconds to tap, five to rest, one more try
     for x,b in enumerate(B):
