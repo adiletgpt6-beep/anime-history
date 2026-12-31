@@ -42,7 +42,7 @@ def trap(snap=None,d0=0.):
     def f(t,a,b):
         cam=desk(1376,780,1900-90*li(a,b,t)); q=ss(a+d0,a+d0+.9,t); f=pw(sheet(cam),[pl((560,1130),(2200,1130))],cam,10); g=0. if snap is None else li(a+snap,a+snap+.16,t)**2; bounce=0 if snap is None or t<a+snap+.16 else 26*abs(math.sin((t-a-snap-.16)*16))*math.exp(-(t-a-snap-.16)*7)
         D=drop(1350,1050,74); f=wash(f,D,cam,.85*q,BLUE); f=pw(f,partm([D],q)[0],cam,10)
-        an=math.radians(-27*(1-g)); L0,H0=1040,470; P0=np.float32((860,1126-bounce)); rot=lambda p:P0+np.float32(((p[0]*math.cos(an)-p[1]*math.sin(an)),(p[0]*math.sin(an)+p[1]*math.cos(an)))); bx=np.stack([rot(p) for p in ((0,0),(0,-H0),(L0,-H0),(L0,0),(0,0))]).astype(np.float32); f=wash(f,bx,cam,.42*q,(60,96,150)); f=pw(f,partm([bx],q)[0],cam,13); f=pw(f,[np.stack([rot((L0*u,0)),rot((L0*u,-H0))]).astype(np.float32) for u in (.25,.5,.75)],cam,6,.5*q)
+        an=math.radians(-27*(1-g)); L0,H0=1040,390; P0=np.float32((860,1126-bounce)); rot=lambda p:P0+np.float32(((p[0]*math.cos(an)-p[1]*math.sin(an)),(p[0]*math.sin(an)+p[1]*math.cos(an)))); bx=np.stack([rot(p) for p in ((0,0),(0,-H0),(L0,-H0),(L0,0),(0,0))]).astype(np.float32); f=wash(f,bx,cam,.42*q,(60,96,150)); f=pw(f,partm([bx],q)[0],cam,13); f=pw(f,[np.stack([rot((L0*u,0)),rot((L0*u,-H0))]).astype(np.float32) for u in (.25,.5,.75)],cam,6,.5*q)
         e=rot((L0-60,0)); st=pl((e[0],e[1]),(e[0]-10,1128)) if g<=0 else pl((2030,1118),(2170,1040))
         return pw(f,[st],cam,18,q,(50,90,150))
     return f
@@ -93,7 +93,7 @@ def choc(mode):
             x=1376+(i-2)*300; q=ss(a+.05+i*.14,a+.3+i*.14,t) if mode==0 else 1; bx=box(x-115,620,x+115,850); g=min(1,max(0,e-i)); f=pw(f,[bx[j:j+2] for j in range(4)],cam,8,.55*q)
             if g<1: x1=x-115+230*g; y=-0*sh; f=fill(f,x1,620,x+115,850,cam,.95*q,BR if sh==0 or i<3 else tuple(np.array(BR)*(1-sh)+np.array(GRN)*sh)); f=pw(f,[box(x1,620,x+115,850)],cam,10,q); f=pw(f,[pl((max(x1,x),640),(max(x1,x),830))],cam,6,.5*q)
         if mode==0: return pnum(f,cam,'5',270,1376,1080,ss(a+.6,a+1.0,t))
-        p,l=rat(1376-2*300-60+min(e,n)*300,1060,120); f=wash(f,p,cam,.25,INK); f=pw(f,l,cam,9)
+        p,l=rat(min(1376-2*300-60+min(e,n)*300,1840),1060,120); f=wash(f,p,cam,.25,INK); f=pw(f,l,cam,9)
         if sh>0: p,l=rat(1376+2*300+40,1060,120,-1); f=wash(f,p,cam,.75*sh,GRN); f=pw(f,partm(l,sh)[0],cam,9)
         return f
     return f
