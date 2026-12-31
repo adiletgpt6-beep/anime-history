@@ -87,11 +87,11 @@ def asch(t,a,b):
 def votes(k=(85,86,87),me=0):
     """the others name the third line one after another; me = our own turn, all the arrows already point there"""
     def f(t,a,b):
-        cam=desk(1290,800,2060-60*li(a,b,t)); f=lines(sheet(cam),cam); f=pw(f,[box(L3[2]-105,LB-LH[2]-60,L3[2]+105,LB+200)],cam,13,.9 if me else ss(s_(k[0])+.5,s_(k[0])+.9,t),REDP)
+        cam=desk(1290,800,2060-60*li(a,b,t)); f=lines(sheet(cam),cam); f=pw(f,[box(L3[2]-105,LB-LH[2]-60,L3[2]+105,LB+275)],cam,13,.9 if me else ss(s_(k[0])+.5,s_(k[0])+.9,t),REDP)
         for i in range(3):
-            x=560+i*200; q=1 if me else ss(s_(k[i]),s_(k[i])+.4,t); p=person(x,1210,150); f=wash(f,p[0],cam,.8*q,GREY); f=pw(f,partm(p,q)[0],cam,9) if q>0 else f; u=1 if me else ss(s_(k[i])+.4,s_(k[i])+.9,t); e=(L3[2]-135,LB+165+i*34); h=(x+62,1150)
+            x=610+i*200; q=1 if me else ss(s_(k[i]),s_(k[i])+.4,t); p=person(x,1255,150); f=wash(f,p[0],cam,.8*q,GREY); f=pw(f,partm(p,q)[0],cam,9) if q>0 else f; u=1 if me else ss(s_(k[i])+.4,s_(k[i])+.9,t); e=(L3[2]-130,LB+195+i*30); h=(x+16,1138)
             if u>0: v=np.array(e)-np.array(h); v=v/np.hypot(*v); n=np.array((-v[1],v[0])); f=pw(f,partm([pl(h,e),pl(tuple(np.array(e)-v*46+n*30),e,tuple(np.array(e)-v*46-n*30))],u)[0],cam,12,1,REDP)
-        if me: q=ss(a+.1,a+.5,t); p=person(1230,1250,130); f=wash(f,p[0],cam,.9*q,(60,190,240)); f=pw(f,partm(p,q)[0],cam,12); f=pnum(f,cam,'?',170,1385,1255,q*(.0+ss(a+.3,a+.7,t)),1,REDP)
+        if me: q=ss(a+.1,a+.5,t); p=person(1260,1290,130); f=wash(f,p[0],cam,.9*q,(60,190,240)); f=pw(f,partm(p,q)[0],cam,12); f=pnum(f,cam,'?',170,1410,1290,q*(.0+ss(a+.3,a+.7,t)),1,REDP)
         return f
     return f
 def hundred1(t,a,b):
