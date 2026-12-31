@@ -3,7 +3,7 @@
 -> build/voice_SHORT_NAME.wav, config/words_NAME.json"""
 import sys,os,json,re,subprocess as sp,numpy as np
 D=sys.argv[1]; os.chdir(os.path.dirname(os.path.abspath(__file__))+'/..'); os.makedirs('build',exist_ok=True); SR=48000; V=(('alex','ru'),('alexen','en')); nm=lambda w:re.sub(r'\W','',w).lower()
-BIG={'no':.45,'thu':.5,'tire':.4,'nur':.6,'lab':.65,'drop':.6,'you':.6,'out':.45,'hund':.5,'cmp':.45,'win':.4,'same':.45,'hour':.6,'mas':.6,'cut':.65,'twenty':.4,'do':.55,'ten':.4,'timer':.45,'five':.5,'again':.4,'tom':.6,'closed':.4,'stop':.55,'lying':.4,'back':.5}      # pause before a phrase; the others .24
+BIG={k:float(v) for k,v in (x.split(':') for x in '1back:.45 1thirst:.55 1dog:.45 1same:.5 1fill:.55 1drink:.45 1forgive:.55 1ask:.5 1every:.45 1once:.7 1second:.4 1you:.7 2share:.35 2chic:.65 2learn:.45 2both:.55 2argue:.6 2know:.45 2you:.65 3sat:.35 3help:.5 3second:.6 3first:.5 3world:.65 3shoe:.6 3you:.65 4stones:.4 4hang:.5 4teeth:.45 4water:.35 4jaw:.45 4top:.7 4alive:.35 4drunk:.35 4free:.35 4back:.6 4who:.55 4none:.6 4did:.7 4we:.65'.split())}      # pause before a phrase; the others .24
 TAIL=1.5; X={}
 for N,l in V:
     P=[x.rstrip('\n').split(' ',2) for x in open(f'config/phrases_{l}.txt')]; a=np.frombuffer(sp.run(['ffmpeg','-v','error','-i',f'{D}/{N}.mp3','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32); W=json.load(open(f'{D}/{N}.json')); K=480; e=np.array([np.sqrt((a[i:i+K]**2).mean()) for i in range(0,len(a)-K,K)]); th=max(10**(-42/20),np.percentile(e,8)*3); q=np.r_[e<th,False]; s=None; G=[]
@@ -23,7 +23,7 @@ for N,l in V:
 if '--times' in sys.argv:
     C={}; b0=[X[N][2] for N,_ in V]
     for x in range(len(b0[0])):
-        n,k=b0[0][x]['n'],b0[0][x]['k']; d=[b[x]['b']-b[x]['a'] for b in b0]; c=C.setdefault(n,{'S':{},'t':.45}); c['t']+=BIG.get(k,.24) if c['S'] else 0; c['S'][k]=round(c['t'],2); c['t']+=max(d); print(n,k,'at',c['S'][k],[round(v,2) for v in d])
+        n,k=b0[0][x]['n'],b0[0][x]['k']; d=[b[x]['b']-b[x]['a'] for b in b0]; c=C.setdefault(n,{'S':{},'t':.45}); c['t']+=BIG.get(n+k,.24) if c['S'] else 0; c['S'][k]=round(c['t'],2); c['t']+=max(d); print(n,k,'at',c['S'][k],[round(v,2) for v in d])
     json.dump({n:{'S':c['S'],'T':round((c['t']+TAIL)*24)/24} for n,c in C.items()},open('config/times.json','w'),indent=1)
 Z=json.load(open('config/times.json'))
 for N,_ in V:
