@@ -1,12 +1,12 @@
-"""Shorts 18.1-18.3, 1080x1920. usage: GEN=dir render.py SHORT OUT.mp4 [first last] | render.py SHORT --stills t... | render.py SHORT --mid 0.6
-Pictures and living pictures come from the long film 3 (long-18), the engine from long-04. Phrase times: config/times.json, common for both languages. Only numbers and drawings on screen."""
+"""Shorts 23.1-23.4, 1080x1920. usage: GEN=dir render.py SHORT OUT.mp4 [first last] | render.py SHORT --stills t... | render.py SHORT --mid 0.6
+Pictures and living pictures come from the long film 4 (long-23), the engine from long-04. Phrase times: config/times.json, common for both languages. Only numbers and drawings on screen."""
 import sys,os,math,json,subprocess,importlib.util
 os.environ['WH']='1080x1920'; HERE=os.path.dirname(os.path.abspath(__file__)); _p=importlib.util.spec_from_file_location('film2',HERE+'/../../../long-04/src/render.py'); F4=importlib.util.module_from_spec(_p); _p.loader.exec_module(F4)
 import numpy as np,cv2
 from ch1_render import *
 import ch1_render as c1
 from ch23_render import pnum,scr,zoom,sat,through
-from ch49_render import lerp,soft,partm,pw,arc,pl,dens
+from ch49_render import lerp,soft,partm,pw,arc,pl,dens,HEART
 live,wash,circ,arrow,INK,REDP,BLUE=F4.live,F4.wash,F4.circ,F4.arrow,F4.INK,F4.REDP,F4.BLUE; GRN=(96,150,72)
 N=sys.argv[1]; Z=json.load(open(HERE+'/../config/times.json'))[N]; S,T=Z['S'],Z['T']; FR=round(T*FPS); OUTD=HERE+'/../build'
 c1._i['deskv']=np.ascontiguousarray(cv2.imread(f'{G}/desk.png').transpose(1,0,2))
@@ -33,77 +33,54 @@ def cp(y,w): return fit('deskv',(MX+4,y,w*.955))
 def sheet(cam,v=.36): return vig(view('deskv',cam),v)
 def box(x0,y0,x1,y1): return pl((x0,y0),(x1,y0),(x1,y1),(x0,y1),(x0,y0))
 def fill(f,x0,y0,x1,y1,cam,al,col=BLUE): return wash(f,box(x0,y0,x1,y1),cam,al,col) if y1-y0>1 and x1-x0>1 and al>0 else f
-def grid(n,s,d1,dn,c=13):
+def drop(x,y,r): a=np.linspace(math.radians(-35),math.radians(215),52); return np.vstack([pl((x,y-1.75*r)),np.stack([x+r*np.cos(a),y+r*np.sin(a)],1),pl((x,y-1.75*r))]).astype(np.float32)
+def bootl(x,y,z): return np.array([(-.42,-1),(.42,-1),(.38,.18),(.95,.45),(1.02,.86),(-.44,.86),(-.36,.1),(-.42,-1)],np.float32)*z+pl((x,y))
+def twice(t1,t2):
+    """one way down and up for himself, the second one for the dog"""
+    WT,WB,r=1080,2060,175
     def f(t,a,b):
-        cam=cp(1325,1400-90*li(a,b,t)); g=sheet(cam); k=li(a,a+d1,t)*n; M=mat(cam); m=np.zeros((H,W),np.uint8); e=np.zeros((H,W),np.uint8)
-        for i in range(n):
-            if i<k: x,y=MX-456+(i%c)*76,(890 if s else 640)+(i//c)*52; p=[np.round((box(x-29,y-19,x+29,y+19)@M[:,:2].T+M[:,2])*8).astype(np.int32)]; cv2.fillPoly(m,p,255,cv2.LINE_AA,3); cv2.polylines(e,p,True,255,2,cv2.LINE_AA,3)
-        for q,cl,al in ((m,BLUE,.62),(e,INK,.8)): z=(q.astype(np.float32)/255*(.86+.1*grain(cam)))[...,None]*al; g=g*(1-z)+C(*cl)*z
-        return pnum(g,cam,s,310,MX,715,ss(a+dn,a+dn+.4,t)) if s else g
-    return f
-def breaks(t0,t1,winner=None):
-    """one long piece, and the same work with pauses"""
-    def f(t,a,b):
-        cam=cp(1325,1400-90*li(a,b,t)); g=sheet(cam); q=ss(t0,t0+.7,t); w=ss(winner,winner+.4,t) if winner else 0; x0,x1=MX-240,MX+240; dm=1-.55*w
-        g=fill(g,x0-240,850,x0-240+330,850+930*q,cam,.85*dm,BLUE); g=pw(g,[box(x0-240,850,x0-240+330,850+930*max(q,.01))],cam,12,dm)
-        for i in range(3):
-            k=ss(t1+i*.28,t1+i*.28+.4,t); y=680+i*470; g=fill(g,x1-90,y,x1+240,y+310*k,cam,.85,GRN); g=pw(g,[box(x1-90,y,x1+240,y+310*k)],cam,12,k) if k>0 else g
-            if i<2: d=ss(t1+.9+i*.2,t1+1.2+i*.2,t)*(.7+.3*math.sin((t-t1)*6)); g=pw(g,arrow((x1+75,y+325),(x1+75,y+455),26),cam,13,d,REDP)
-        if w>0: g=pw(g,partm([pl((x1-60,2060),(x1+50,2170),(x1+250,1930))],w)[0],cam,30,1,GRN)
+        cam=cp(1325,1400-90*li(a,b,t)); g=sheet(cam); q=ss(a,a+.5,t); g=wash(g,box(MX-r,WB-170,MX+r,WB),cam,.8*q,BLUE); LN=[pl((MX-560,WT),(MX-r-45,WT),(MX-r-45,WT-110),(MX-r,WT-110),(MX-r,WB)),pl((MX+560,WT),(MX+r+45,WT),(MX+r+45,WT-110),(MX+r,WT-110),(MX+r,WB)),pl((MX-r,WB),(MX+r,WB)),np.stack([np.linspace(MX-r,MX+r,30),WB-170+8*np.sin(np.linspace(0,16,30))],1).astype(np.float32)]; g=pw(g,partm(LN,q)[0],cam,14); g=pw(g,[pl((MX+z*(r+10),y),(MX+z*(r+66),y)) for z in (-1,1) for y in range(WT+100,WB,130)],cam,7,.6*q)
+        def way(g,x,k0,k1,c):
+            y0,y1=WT-50,WB-210
+            if k0>0: y=y0+(y1-y0)*k0; g=pw(g,[pl((x-40,y0),(x-40,y)),pl((x-78,y-48),(x-40,y+4),(x-2,y-48))],cam,21,1,c)
+            if k1>0: y=y1-(y1-y0)*k1; g=pw(g,[pl((x+44,y1),(x+44,y)),pl((x+6,y+48),(x+44,y-4),(x+82,y+48))],cam,21,1,c)
+            return g
+        g=way(g,MX-84,ss(t1+.3,t1+.9,t),ss(t1+1.0,t1+1.6,t),BLUE); g=way(g,MX+84,ss(t2-.1,t2+.6,t),ss(t2+.7,t2+1.5,t),GRN); k=ss(t1+1.3,t1+1.8,t); D=drop(MX-370,800,115)
+        if k>0: g=wash(g,D,cam,.85*k,BLUE); g=pw(g,partm([D],k)[0],cam,13)
+        k=ss(t2+1.1,t2+1.7,t); D=bootl(MX+340,790,165)
+        if k>0: g=wash(g,D,cam,.8*k,(60,96,150)); g=pw(g,partm([D],k)[0],cam,14)
         return g
     return f
-DX=[MX+(i-3)*166 for i in range(7)]; Y0,Y1=880,1700
-def days(f,cam,q=1):
-    s=[]
-    for i,x in enumerate(DX): s+=partm([pl((x-66,Y0),(x-66,Y1),(x+66,Y1),(x+66,Y0))],ss(i*.09,i*.09+.4,q) if q<1 else 1)[0]
-    return pw(f,s,cam,10)
-def thursday(t,a,b): cam=cp(1325,1400-80*li(a,b,t)); f=sheet(cam); f=fill(f,DX[3]-58,Y1-8-560*ss(a+.3,a+.85,t),DX[3]+58,Y1-8,cam,.85); return days(f,cam,li(a,a+.7,t))
-def six(tc):
-    """the hour of Sunday against six days of ten minutes"""
+def week(t,a,b):
+    """day after day"""
+    cam=cp(1325,1380-80*li(a,b,t)); g=sheet(cam); sg=[]
+    for i in range(7): y=640+i*200; q=ss(a+.1+i*.17,a+.34+i*.17,t); g=fill(g,MX-250,y,MX+250,y+165,cam,.8*q,GRN); sg.append(box(MX-250,y,MX+250,y+165)); g=pw(g,partm([pl((MX-60,y+84),(MX-10,y+130),(MX+80,y+36))],q)[0],cam,15) if q>0 else g
+    return pw(g,sg,cam,11)
+def cent(t0):
+    """fourteen centuries, stone by stone"""
     def f(t,a,b):
-        cam=cp(1325,1420-80*li(a,b,t)); g=sheet(cam); hh=112; k=ss(a+.1,a+.6,t)
-        for i in range(6): v=ss(tc+i*.12,tc+.6+i*.12,t); y=(Y1-8-(i+1)*hh)*(1-v)+(Y1-8-hh)*v-230*math.sin(math.pi*v); x=DX[6]*(1-v)+DX[i]*v; g=fill(g,x-58,y+3,x+58,y+hh-3 if v>0 else y+hh,cam,.85*k,GRN if v>.98 else BLUE)
-        return pnum(days(g,cam),cam,'6 × 10',250,MX,1960,ss(tc+1.0,tc+1.45,t))
+        cam=cp(1325,1400-90*li(a,b,t)); g=sheet(cam); sg=[]
+        for i in range(14): c_,r=i%4,i//4; x=MX+(c_-1.5)*235+(235 if r==3 else 0); y=1080+r*235; q=ss(t0+i*.11,t0+.28+i*.11,t); c=circ(x,y,88); g=wash(g,c,cam,.85*q,(70,130,190)); sg+=partm([c],q)[0] if q>0 else []
+        return pnum(pw(g,sg,cam,12) if sg else g,cam,'14',380,MX,740,ss(t0+1.3,t0+1.7,t))
     return f
-def longer(t,a,b):
-    """the same start, but one memory lasts longer"""
-    cam=cp(1325,1380-80*li(a,b,t)); f=sheet(cam); q=ss(a+.9,a+2.6,t)
-    for x,L_,c in ((MX-230,430,BLUE),(MX+230,1050,GRN)): h=40+max(0,min(L_,1050*q)-40) if q>0 else 40; f=fill(f,x-130,1900-h,x+130,1900,cam,.85,c); f=pw(f,[box(x-130,1900-h,x+130,1900)],cam,12)
-    return pw(f,[pl((MX-470,1906),(MX+470,1906))],cam,11)
-def cutup(tc):
-    def f(t,a,b):
-        cam=cp(1325,1390-90*li(a,b,t)); g=sheet(cam); h=170
-        for i in range(6): v=ss(tc+i*.09,tc+.5+i*.09,t); y=850+i*h+(i-2.5)*46*v; x=MX+((-1)**i)*70*v; g=fill(g,x-260,y,x+260,y+h,cam,.85,GRN if v>.98 else BLUE); g=pw(g,[box(x-260,y,x+260,y+h)],cam,11,v) if v>0 else g
-        return pw(g,[box(MX-260,850,MX+260,850+6*h)],cam,12,1-ss(tc,tc+.2,t)) if t<tc+.2 else g
-    return f
-def clock(mins,t0,t1,s=None,col=GRN,ring=None):
-    def f(t,a,b):
-        cam=cp(1325,1330-70*li(a,b,t)); g=sheet(cam); y=1200 if s else 1325; m=mins*ss(t0,t1,t); x=MX+(9*math.sin(t*70) if ring and ring<t<ring+.75 else 0); r=400
-        if m>.2: g=wash(g,np.vstack([pl((x,y)),arc(x,y,r,r,-90,-90+m*6,60)]),cam,.8,col)
-        tk=[pl((x+math.cos(i*math.pi/6)*r*.90,y+math.sin(i*math.pi/6)*r*.90),(x+math.cos(i*math.pi/6)*r*.98,y+math.sin(i*math.pi/6)*r*.98)) for i in range(12)]; h=math.radians(-90+m*6); g=pw(g,[circ(x,y,r)]+tk,cam,13); g=pw(g,[pl((x,y),(x,y-r*.78)),pl((x,y),(x+math.cos(h)*r*.84,y+math.sin(h)*r*.84))],cam,14)
-        if ring and t>ring: d=1-li(ring+.1,ring+.9,t); g=pw(g,[arc(x,y,r+60+j*46,r+60+j*46,a_,a_+34,16) for j in range(2) for a_ in (-152,-62)],cam,15,d,REDP)
-        return pnum(g,cam,s,330,MX,1860,ss(t0+.2,t0+.6,t)) if s else g
-    return f
-def ninth(t0):
-    """three hours in pieces of twenty minutes, one of them is study"""
-    def f(t,a,b):
-        cam=cp(1325,1380-90*li(a,b,t)); g=sheet(cam); sg=[]
-        for i in range(9): c,r=i%3,i//3; x,y=MX+(c-1)*330,850+r*330; g=fill(g,x-145,y-145,x+145,y+145,cam,.85*ss(t0,t0+.4,t) if i==4 else .22,GRN if i==4 else (120,116,112)); sg.append(box(x-145,y-145,x+145,y+145))
-        return pnum(pw(g,sg,cam,11),cam,'20',330,MX,1960,ss(t0+.2,t0+.6,t))
-    return f
+def dark(k0,k1): return lambda f,t,a,b:f*(k0+(k1-k0)*ss(a,b,t))
 s_=lambda k,d=0:S[k]+d; X=[]
 def add(fn,k,d,x=.28): X.append((fn,s_(k,d) if k else 0,x))
 if N=='1':
-    add(L('askday',(.36,.48,1),(.35,.42,.86)),None,0,0); add(L('faces',(.33,.48,1),(.32,.44,.86)),'beg',1.35); add(L('no',(.50,.48,1),(.51,.42,.84)),'no',-.18,.25); add(L('circle',(.70,.5,1),(.73,.5,.90)),'thu',-.18); add(thursday,'thu',1.55); add(P('mas',(.55,.45,1),(.55,.40,.84)),'lazy',-.15); add(L('no',(.52,.40,.80),(.52,.38,.68),off=24),'tire',-.15)
-    add(N_(P('med',(.5,.5,1),(.5,.52,.94))),'nur',-.3,.6); add(L('psych',(.50,.5,1),(.50,.46,.90)),'lab',-.2,.6); add(grid(312,None,1.3,0),'lab',1.35); add(breaks(s_('gap',2.0) if 0 else s_('gap',1.7),s_('gap',.0)),'gap',-.2)
-    add(L('can',(.52,.5,1),(.50,.52,.88)),'drop',-.2,.3); add(L('pour',(.42,.5,1),(.40,.5,.90)),'pail',-.18); add(L('flood',(.50,.5,1),(.51,.56,.80)),'you',-.25,.3)
+    add(L('climbout',(.51,.48,1),(.51,.38,.84)),None,0,0); add(L('goback',(.66,.5,1),(.68,.46,.88),end=44),'back',-.18); add(L('road',(.50,.52,1),(.50,.56,.80)),'thirst',-.2); add(L('drink',(.50,.5,1),(.50,.50,.84)),'thirst',1.75); add(L('dog',(.56,.5,1),(.54,.48,.88)),'dog',-.2,.3); add(L('lick',(.44,.55,.96),(.46,.66,.76)),'earth',-.18)
+    add(L('feelsame',(.56,.5,1),(.56,.44,.84),end=46),'same',-.2,.3); add(P('fill',(.55,.5,1),(.57,.56,.86)),'fill',-.18); add(L('teethface',(.50,.5,1),(.50,.46,.90),end=40),'teeth',-.15); add(L('teeth',(.55,.5,1),(.55,.42,.90)),'up',-.15); add(L('dogdrink',(.53,.52,1),(.53,.56,.84)),'drink',-.2,.3); add(L('dawnwell',(.56,.5,1),(.56,.6,.74)),'forgive',-.2,.4)
+    add(N_(P('med',(.5,.5,1),(.5,.52,.94))),'ask',-.3,.6); add(L('sah',(.44,.5,1),(.42,.46,.88)),'ask',2.0,.6); add(L('animals',(.36,.52,1),(.62,.58,.92)),'every',-.2,.35); add(twice(s_('once'),s_('second')),'once',-.25,.35); add(L('edge',(.55,.5,1),(.55,.56,.84)),'you',-.25,.4)
 if N=='2':
-    add(grid(317,'317',1.6,.5),None,0,0); add(L('latenight',(.53,.5,1),(.52,.46,.86)),'out',-.2); add(L('students',(.50,.5,1),(.50,.56,.86)),'hund',-.2,.3); add(P('lang',(.30,.5,1),(.42,.5,.94)),'hund',1.9); add(breaks(s_('cmp',.75),s_('cmp',1.75),s_('win',.05)),'cmp',-.2); add(longer,'same',-.18); add(six(s_('hour',1.75)),'hour',-.2,.3)
-    add(P('mas',(.55,.45,1),(.55,.40,.86)),'mas',-.22,.3); add(L('circle',(.70,.5,1),(.73,.5,.88)),'mas',1.75); add(P('pile',(.53,.55,1),(.57,.45,.90)),'cut',-.25,.3); add(cutup(s_('cut',2.35)),'cut',1.75)
+    add(L('choco',(.42,.5,1),(.41,.55,.86)),None,0,0); add(L('open',(.50,.5,1),(.52,.55,.86)),'open',-.18); add(L('share',(.505,.5,1),(.505,.56,.88)),'share',-.18); add(P('ratlab',(.55,.5,1),(.55,.5,.92),num_=('2011',270,.5,.13,s_('chic',.8))),'chic',-.22,.3); add(P('tube',(.67,.55,.96),(.68,.62,.70)),'lock',-.18); add(L('tube',(.44,.55,1),(.42,.60,.80)),'free',-.18)
+    add(week,'learn',-.18); add(L('open',(.48,.5,1),(.52,.55,.84),off=16),'learn',1.65); add(P('friends',(.49,.52,1),(.49,.58,.82)),'let',-.18); add(P('choco',(.40,.55,.90),(.42,.52,1)),'both',-.2); add(L('open',(.50,.52,.94),(.52,.55,.80),off=20),'both',1.75); add(L('share',(.505,.54,.94),(.505,.60,.76),off=10),'both',3.7)
+    add(L('ratlab',(.56,.5,1),(.56,.46,.88)),'argue',-.22,.3); add(L('watcher',(.60,.5,1),(.60,.44,.84)),'know',-.2,.3); add(L('courier',(.57,.5,1),(.56,.46,.88)),'you',-.25,.35)
 if N=='3':
-    add(L('homework',(.37,.5,1),(.35,.48,.86)),None,0,0); add(ninth(s_('twenty',.25)),'twenty',-.2); add(L('boy10',(.45,.5,1),(.45,.46,.86)),'do',-.18,.25); add(clock(10,s_('ten',0),s_('timer',.05),'10',GRN,s_('timer',.12)),'ten',-.15,.25)
-    add(L('jump',(.50,.45,1),(.50,.44,.90),num_=('5',380,.5,.17,s_('five',.1))),'five',-.18,.2); add(L('sip',(.42,.5,1),(.44,.46,.86)),'five',2.05,.18); add(P('sip',(.72,.45,.90),(.76,.42,.78)),'five',2.65,.18); add(clock(10,s_('again',.0),s_('again',.9),'10',GRN),'again',-.12,.2)
-    add(P('think',(.46,.5,1),(.46,.44,.84)),'tom',-.22,.3); add(P('think',(.60,.66,.72),(.62,.70,.60)),'closed',-.15); add(L('closeb',(.42,.5,1),(.42,.46,.84)),'stop',-.22,.3); add(L('asleep',(.38,.5,1),(.38,.48,.86)),'lying',-.15); add(L('runb',(.36,.5,1),(.56,.5,.94)),'back',-.18); add(L('restman',(.68,.48,1),(.70,.42,.80)),'you',-.25,.3)
+    add(L('sofa',(.55,.5,1),(.56,.48,.92)),None,0,0); add(P('sofa',(.58,.36,.72),(.58,.30,.62)),'sat',-.15); add(L('courier',(.36,.5,1),(.38,.46,.88)),'help',-.18); add(L('goback',(.66,.5,1),(.69,.46,.84),end=44),'second',-.22,.3); add(L('drink',(.50,.5,1),(.50,.50,.86)),'first',-.18); add(P('man',(.53,.48,1),(.53,.36,.82)),'feat',-.15); add(P('city',(.50,.5,1),(.50,.48,.90)),'world',-.22,.3)
+    add(L('bowl',(.55,.52,1),(.54,.60,.90)),'bowl',-.18); add(P('lift',(.46,.5,.96),(.70,.5,.96)),'lift',-.18); add(P('message',(.46,.5,1),(.46,.42,.84)),'msg',-.15); add(P('boot',(.55,.5,1),(.52,.44,.84)),'shoe',-.2,.3); add(P('putbowl',(.62,.5,1),(.62,.50,.90)),'hand',-.18); add(L('edge',(.55,.5,1),(.55,.56,.82)),'you',-.22,.35)
+if N=='4':
+    add(P('shaft',(.5,.42,1),(.5,.38,.92),fx=dark(.12,.55)),None,0,0); add(P('teeth',(.13,.62,.80),(.15,.52,.74)),'stones',-.15,.35); add(L('teeth',(.50,.52,1),(.55,.42,.88)),'hang',-.2,.35); add(L('teethface',(.50,.5,1),(.50,.46,.90),end=40),'teeth',-.18); add(P('teethface',(.49,.74,.60),(.49,.76,.48)),'water',-.12); add(P('teethface',(.50,.42,.80),(.50,.36,.68)),'jaw',-.12)
+    add(L('climbout',(.51,.48,1),(.51,.40,.88)),'top',-.22,.35); add(P('man',(.53,.36,.80),(.53,.30,.70)),'alive',-.12); add(L('drink',(.50,.5,.96),(.50,.48,.84)),'drunk',-.12); add(P('longroad',(.55,.5,1),(.56,.48,.92)),'free',-.12); add(L('goback',(.66,.5,1),(.69,.46,.84),end=44),'back',-.2,.3); add(P('dogwait',(.58,.5,1),(.55,.42,.84)),'who',-.15)
+    add(P('nightwell',(.5,.56,1),(.5,.50,.90)),'none',-.18,.3); add(P('longroad',(.44,.46,.92),(.46,.42,.78)),'pay',-.15); add(P('dawnwell',(.56,.55,1),(.56,.60,.84)),'know',-.15); add(L('teller',(.48,.5,1),(.48,.50,.88)),'did',-.22,.35); add(cent(s_('told',.1)),'told',-.18); add(L('shaft',(.5,.45,1),(.5,.32,.70),end=44),'we',-.25,.4)
 SH=X; ST=[x[1] for x in SH]; assert ST==sorted(ST),ST; LI=[i for i,x in enumerate(SH) if getattr(x[0],'nur',0)]; THR=set(LI)|set(i+1 for i in LI)
 def shot(i,t): fn,a,_=SH[i]; b=SH[i+1][1] if i+1<len(SH) else T; return fn(t,a,b)
 def frame(t):
