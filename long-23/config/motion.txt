@@ -59,3 +59,5 @@ goaway | The traveller walks away along the road, the dog wags its tail and look
 nightwell | The stars twinkle, a shooting star flies across the sky.
 edge | The young man holds out his hand, the teenager raises his head.
 sofa | The man breathes out heavily, his head sinks to the side.
+fellown | The friends run up to the fallen boy, one gives him a hand, he looks up.
+dogpov | The dog pants, its tongue moves, it tilts its head and looks at us.
