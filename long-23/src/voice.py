@@ -29,7 +29,7 @@ for n in NP:
         cut[q[0]]=g
     z=[g for g in G[n] if g[0]>X[-1][5]-.12]; X[-1][5]=z[0][0] if z else X[-1][5]; z=[g for g in G[n] if g[1]<X[0][4]+.25]; X[0][4]=z[-1][1] if z else X[0][4]
 if MODE=='plan':
-    EN={x[1]:x[2] for x in (l.rstrip('\n').split(' ',2) for l in open('config/phrases_en.txt') if l.strip())}; t=1.0; S={}; O=[]; XG={'s003':.35,'s026':.5,'s064':.45,'s071':.6,'s103':.5,'s105':.4,'s126':.4,'s185':.5,'s191':.6}      # a longer breath after the strong phrases
+    EN={x[1]:x[2] for x in (l.rstrip('\n').split(' ',2) for l in open('config/phrases_en.txt') if l.strip())}; t=1.0; S={}; O=[]; XG={'s005':.25,'s011':.4,'s017':.4,'s023':.35,'s034':.8,'s042':1.5,'s060':.35,'s065':.35,'s069':.6,'s086':.9,'s096':.4,'s125':.5,'s127':.4,'s150':.4,'s173':.9,'s186':.4,'s197':.5,'s198':1.1}      # time to answer a question, a longer breath after the strong phrases
     for x,b in enumerate(B):
         k=b[0]; S[k]=round(t,2); d=b[5]-b[4]; nx=B[x+1] if x+1<len(B) else None
         if not nx: T=round(t+d+4.2,2); break
