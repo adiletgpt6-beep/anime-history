@@ -102,7 +102,7 @@ def hundred1(t,a,b):
     z=(m.astype(np.float32)/255*(.8+.1*grain(cam)))[...,None]*.8; f=f*(1-z)+C(*BLUE)*z; x,y=Q[73]; q=ss(a+.7,a+1.1,t); f=wash(f,circ(x,y,30),cam,1.6*q,REDP); f=pw(f,partm([circ(x,y,58)],q)[0],cam,9,1,REDP); return f
 def third(t,a,b):
     """more than a third"""
-    cam=desk(1376,760,1700-80*li(a,b,t)); f=sheet(cam); R_=390; q=ss(a+.1,a+.7,t); k=ss(a+2.4,a+3.6,t)*.37; c=(1376,760); sec=lambda u:np.vstack([pl(c),arc(c[0],c[1],R_,R_,-90,-90+360*u,80),pl(c)]).astype(np.float32)
+    cam=desk(1376,760,1700-80*li(a,b,t)); f=sheet(cam); R_=390; q=ss(a+.1,a+.7,t); k=ss(a+1.2,a+2.3,t)*.37; c=(1376,760); sec=lambda u:np.vstack([pl(c),arc(c[0],c[1],R_,R_,-90,-90+360*u,80),pl(c)]).astype(np.float32)
     f=wash(f,circ(c[0],c[1],R_),cam,.5*q,BLUE); f=wash(f,sec(k),cam,1.1,REDP) if k>.01 else f; f=pw(f,partm([circ(c[0],c[1],R_)],q)[0],cam,12); return pw(f,[pl(c,(c[0]+math.cos(math.radians(-90+i*120))*R_,c[1]+math.sin(math.radians(-90+i*120))*R_)) for i in range(3)],cam,9,ss(a+.8,a+1.3,t))
 def of4(last=False):
     """three of four agreed at least once; the fourth never"""
