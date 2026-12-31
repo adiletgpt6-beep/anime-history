@@ -1,0 +1,61 @@
+# name | what moves in the 3 second clip (picture = first frame)
+man | The man breathes deeply and blinks, water drops run down his face, his robe moves in the wind.
+climbout | The man pulls himself up over the edge, breathes heavily, water drops fall from his beard.
+goback | The man lowers himself slowly into the well, his hands hold the stones.
+shaft | The silhouette climbs slowly down, a few drops of water fall towards us.
+road | The man walks slowly forward, staggers a little, heat haze trembles over the sand.
+drink | The man drinks from his hands, water drops fall and rings run over the water.
+dog | The dog pants fast, its tongue and sides move, it blinks slowly.
+lick | The dog licks the damp earth with its tongue again and again.
+heat | The young man wipes the sweat from his forehead and breathes out, leaves sway.
+tongue | The dog pants, the tongue moves up and down, light vapour rises from it.
+meet | The dog pants and looks up, the man slowly bends his head towards it, his robe moves in the wind.
+feelsame | The man blinks slowly, his face becomes softer, he swallows.
+feast | The man inside eats and laughs, snow falls outside, the man outside shivers a little.
+gymtwo | People run on the treadmills, the two scientists look and write.
+hikers | One hiker shakes the empty flask, another looks around, fog drifts.
+after | The man breathes heavily, sweat runs down, he looks at the sheet.
+healthy | The cheerful man walks past and talks on the phone, the man on the bench coughs.
+exam | The hands with the pen tremble, she swallows.
+cafe | Steam rises from the cup, the woman smiles, rain runs down the glass, the man outside rubs his shoulders.
+wayleave | The dog breathes heavily and slowly lowers its head, the man's robe moves in the wind.
+fill | The hands move the boot in the water, the water runs into it, rings spread.
+teeth | The man moves one hand higher on the stones and pulls himself up, the boot in his teeth swings a little, drops fall.
+teethface | The man breathes hard through the nose, his eyes look up, water drops run down the boot.
+dogwait | The dog looks down and tilts its head, its ears move, the tail moves a little.
+dogdrink | The dog drinks eagerly from the boot, splashes fly, the man smiles.
+dawnwell | The rays of light move slowly, clouds drift, the dog wags its tail.
+ratlab | The scientists lean closer and exchange a look, the free white rat walks around the tube.
+tube | The free white rat sniffs along the tube, the rat inside turns and moves its whiskers.
+open | The white rat pushes with its nose, the small door swings open.
+apart | The white rat sniffs at the clear wall, the other one looks around.
+toy | The living rat walks away from the tube, the toy does not move.
+choco | The free rat turns its head from the chocolate to the closed rat and back, whiskers move.
+share | Both rats nibble the chocolate chips in their paws, whiskers move.
+patched | The patched rat moves inside the tube and looks out, the white rat outside cleans its face, turned away.
+twoweeks | Both rats breathe in their sleep, one moves its ear.
+rescue2 | The patched rat comes out of the tube, both rats sniff each other.
+animals | The animals drink, birds flutter up and sit down again, the water glitters.
+woman | The dog walks slowly around the well, the woman takes a step and stops, her dress moves in the wind.
+womanboot | The dog drinks from the shoe, the woman holds it still, her scarf moves in the wind.
+catdark | The cat looks up and slowly blinks, dust floats in the ray of light.
+watcher | The light of the screen flickers on her face, she blinks and breathes in.
+teller | The old man speaks and moves his hand, the fire flickers, the children listen.
+inbook | The young man looks around in amazement, sand drifts in the wind, a page turns.
+mri | The young woman speaks into the microphone and smiles, the pictures on the screen change.
+headph | The man listens with closed eyes, his eyebrows move, soft light passes over his face.
+pens | The pens fall and jump on the floor, the researcher throws up a hand.
+pick | The young man picks up pens and gives them to the researcher.
+nadr | The man in the rich robe speaks and sweeps his arm, the listeners look at him.
+persia | The horse rears, the cape flies in the wind, clouds whirl.
+getup | The young man puts his arm into the sleeve and steps towards the door.
+alone | The children behind chat and laugh, the boy in orange slowly lowers his head.
+city | People with umbrellas hurry past, rain falls, the young man looks around.
+beside | The red-haired boy sits down and holds out the sandwich, the other boy looks up and smiles.
+courier | Rain pours, the courier takes the steaming cup with both hands and smiles.
+bowl | The cat drinks, the sparrows splash in the water.
+away | The dog drinks from the bowl, the father and the girl stand still and watch.
+goaway | The traveller walks away along the road, the dog wags its tail and looks after him.
+nightwell | The stars twinkle, a shooting star flies across the sky.
+edge | The young man holds out his hand, the teenager raises his head.
+sofa | The man breathes out heavily, his head sinks to the side.
