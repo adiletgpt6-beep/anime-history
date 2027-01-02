@@ -1218,5 +1218,12 @@
    1034,
    807
   ]
+ },
+ "film_ALEX_en": {
+  "spent": {
+   "higgsfield": 0,
+   "elevenlabs": 3980
+  },
+  "note": "from prompt length, 0.5 credit per character"
  }
 }
